@@ -164,3 +164,50 @@
   padding-left: 1rem;
   color: var(--muted-foreground);
 }
+
+/* Post detail styles */
+.post-header h1 {
+  margin-bottom: 0.25rem;
+}
+.post-header img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.prose h1,
+.prose h2,
+.prose h3 {
+  scroll-margin-top: 4rem;
+}
+
+.prose pre {
+  background: color-mix(in srgb, var(--card) 80%, black 5%);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow: auto;
+}
+
+.prose code {
+  background: color-mix(in srgb, var(--card) 80%, black 5%);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.35rem;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.prose th,
+.prose td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+}
+
+.prose a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .post-header h1 { font-size: 2.25rem; }
+}

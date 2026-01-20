@@ -53,6 +53,26 @@ function stripHtml(s){
 
 const description = post ? (stripHtml(post.excerpt?.rendered || post.content?.rendered).slice(0,160)) : '';
 const canonical = urlObj && urlObj.href ? urlObj.href : (typeof Astro.request !== 'undefined' && Astro.request?.url) ? Astro.request.url : '/blog/post';
+
+function estimateReadingMinutes(html){
+  try{
+    const text = stripHtml(html || '');
+    const words = text.split(/\s+/).filter(Boolean).length;
+    const minutes = Math.max(1, Math.round(words / 200));
+    return minutes;
+  }catch(e){return 1}
+}
+
+function extractFirstImage(html){
+  try{
+    if(!html) return null;
+    const m = html.match(/<img[^>]+src=["']?([^"' >]+)["']?[^>]*>/i);
+    return m && m[1] ? m[1] : null;
+  }catch(e){return null}
+}
+
+const readingMinutes = post ? estimateReadingMinutes(post.content?.rendered || post.excerpt?.rendered) : 0;
+const featuredImage = post ? extractFirstImage(post.content?.rendered || post.excerpt?.rendered) : null;
 ---
 
 <Layout title={post?.title?.rendered || 'Publicación'} description={description} url={canonical}>
@@ -62,12 +82,15 @@ const canonical = urlObj && urlObj.href ? urlObj.href : (typeof Astro.request !=
     </div>
     {post ? (
       <article className="bg-card text-card-foreground rounded-xl border py-6 px-6">
-        <header className="mb-4">
-          <h1 className="text-2xl font-bold mb-2" set:html={post.title.rendered} />
-          <p className="text-sm text-muted-foreground">{new Date(post.date).toLocaleDateString()}</p>
+        <header className="mb-6 post-header">
+          {featuredImage ? (
+            <img src={featuredImage} alt={post.title?.rendered || 'Imagen'} className="w-full object-cover rounded-md mb-4 max-h-96" />
+          ) : null}
+          <h1 className="text-3xl md:text-4xl font-extrabold leading-tight mb-2" set:html={post.title.rendered} />
+          <p className="text-sm text-muted-foreground">{new Date(post.date).toLocaleDateString()} · {readingMinutes} min lectura</p>
         </header>
 
-        <div className="prose dark:prose-invert mt-4" set:html={post.content?.rendered || post.excerpt?.rendered} />
+        <div className="prose dark:prose-invert mt-4 max-w-none" set:html={post.content?.rendered || post.excerpt?.rendered} />
       </article>
     ) : (
       <div id="astro-post-container" class="text-center text-muted-foreground">
