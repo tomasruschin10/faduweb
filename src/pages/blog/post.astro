@@ -2,25 +2,36 @@
 import Layout from '../../layouts/Layout.astro';
 import { getPostById } from '@/services/blog.service';
 
-const req = Astro.request;
-// Robustly build a URL from Astro.request: prefer req.url, otherwise use host+path
+// Enable server-side rendering for this page so we can access the request
+export const ssr = true;
+// Disable prerender so this route is rendered per-request and can read query params
+export const prerender = false;
+
+// Prefer Astro.url (URL instance) when available — it's reliable in SSR.
 let idParam = null;
 try {
-  const host = req?.headers && typeof req.headers.get === 'function' ? req.headers.get('host') : undefined;
-  const base = host ? `http://${host}` : 'http://localhost';
-  const raw = typeof req?.url === 'string' && req.url ? req.url : `${base}${req?.path || ''}`;
-  const reqUrl = raw.startsWith('/') ? `${base}${raw}` : raw;
-  console.log('blog/post parsed reqUrl =', reqUrl);
-  const parsed = new URL(reqUrl);
-  idParam = parsed.searchParams.get('id');
-  // Fallback: try to extract numeric id from the pathname (e.g. /blog/post/280 or /blog/280)
+  // Debug: log Astro.url and request info to server console
+  try { console.log('ASTRO DEBUG - Astro.url =', typeof Astro.url, Astro.url); } catch(e){}
+  try { console.log('ASTRO DEBUG - request.url =', typeof Astro.request?.url, Astro.request?.url); } catch(e){}
+  try { console.log('ASTRO DEBUG - request.path =', typeof Astro.request?.path, Astro.request?.path); } catch(e){}
+  try { console.log('ASTRO DEBUG - host header =', typeof Astro.request?.headers?.get, Astro.request?.headers?.get && Astro.request.headers.get('host')); } catch(e){}
+  const urlObj = typeof Astro.url === 'object' && Astro.url ? Astro.url : (() => {
+    const req = Astro.request;
+    const host = req?.headers && typeof req.headers.get === 'function' ? req.headers.get('host') : 'localhost';
+    const base = `http://${host}`;
+    const raw = typeof req?.url === 'string' && req.url ? req.url : (req?.path || '/');
+    const full = raw.startsWith('http') ? raw : `${base}${raw}`;
+    return new URL(full);
+  })();
+
+  idParam = urlObj.searchParams.get('id') || (Astro.params && Astro.params.id) || null;
   if (!idParam) {
-    const parts = parsed.pathname.split('/').filter(Boolean);
+    const parts = urlObj.pathname.split('/').filter(Boolean);
     const last = parts[parts.length - 1];
     if (last && /^\d+$/.test(last)) idParam = last;
   }
 } catch (e) {
-  console.log('blog/post parse error:', String(e), { request: typeof req, hasUrl: !!req?.url, path: req?.path });
+  console.log('blog/post parse error:', String(e));
 }
 
 let post = null;
