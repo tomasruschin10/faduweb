@@ -4,11 +4,24 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 import react from '@astrojs/react';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://astro.build/config
 export default defineConfig({
   vite: {
-    plugins: [tailwindcss()]
+    resolve: {
+      // Use standard resolution for `react` and `react-dom` so Vite
+      // can properly prebundle / transform them for SSR.
+      // Avoid forcing aliases to the package folder which may cause
+      // the CJS entrypoint to be executed directly.
+    },
+    plugins: [tailwindcss()],
+    // Let Vite treat React normally (externalize for SSR) so Node
+    // executes the package's CommonJS entrypoint rather than Vite
+    // attempting to evaluate the CJS file in an ESM wrapper.
   },
 
   integrations: [react()],
