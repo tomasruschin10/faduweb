@@ -1,7 +1,39 @@
-<!-- Para iOS -->
-<meta name="apple-itunes-app" content="app-id=1642521024">
+---
+interface Props {
+  title?: string;
+  description?: string;
+  url?: string;
+  image?: string;
+}
 
-<!-- Para Android y Desktop -->
+const { title, description, url, image } = Astro.props as Props || {};
+const siteName = 'MuyFadu';
+const safeTitle = title || siteName;
+const safeDesc = description ? description.replace(/\n+/g, ' ').trim() : 'Plataforma de opiniones estudiantiles sobre materias, profesores y carreras universitarias.';
+const safeUrl = url || (typeof location !== 'undefined' ? location.href : undefined) || '/';
+const safeImage = image || '/logo.png';
+---
+
+<!-- App & SEO meta tags -->
+<meta name="apple-itunes-app" content="app-id=1642521024">
+<meta name="description" content={safeDesc} />
+<link rel="canonical" href={safeUrl} />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={safeTitle} />
+<meta property="og:description" content={safeDesc} />
+<meta property="og:url" content={safeUrl} />
+<meta property="og:type" content="article" />
+<meta property="og:image" content={safeImage} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={safeTitle} />
+<meta name="twitter:description" content={safeDesc} />
+<meta name="twitter:image" content={safeImage} />
+
+<!-- Small script: show app banner for non-iOS devices -->
 <script>
   if (!/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
     document.addEventListener('DOMContentLoaded', (event) => {

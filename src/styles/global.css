@@ -147,3 +147,20 @@
     @apply bg-primary/10 hover:bg-primary/20 text-primary transition-colors cursor-pointer;
   }
 }
+
+/* Blog content improvements */
+.prose img,
+.prose video,
+.prose iframe {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+.prose figure {
+  margin: 1.25rem 0;
+}
+.prose blockquote {
+  border-left: 2px solid var(--border);
+  padding-left: 1rem;
+  color: var(--muted-foreground);
+}

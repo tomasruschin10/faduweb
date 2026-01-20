@@ -2,9 +2,25 @@
 import Layout from '../layouts/Layout.astro';
 import BlogView from '@/components/blog/BlogView';
 
+let urlObj = null;
+try {
+  urlObj = typeof Astro.url === 'object' && Astro.url ? Astro.url : (() => {
+    const req = Astro.request;
+    const host = req?.headers && typeof req.headers.get === 'function' ? req.headers.get('host') : 'localhost';
+    const base = `http://${host}`;
+    const raw = typeof req?.url === 'string' && req.url ? req.url : (req?.path || '/');
+    const full = raw.startsWith('http') ? raw : `${base}${raw}`;
+    return new URL(full);
+  })();
+} catch (e) {
+  urlObj = null;
+}
+
+const canonical = urlObj && urlObj.href ? urlObj.href : (typeof Astro.request !== 'undefined' && Astro.request?.url) ? Astro.request.url : '/blog';
+const description = 'Entradas y novedades del blog de MuyFadu sobre opiniones estudiantiles, materias y carreras.';
 ---
 
-<Layout title="Blog - MuyFadu">
+<Layout title="Blog - MuyFadu" description={description} url={canonical}>
   <main>
     <BlogView client:load />
   </main>

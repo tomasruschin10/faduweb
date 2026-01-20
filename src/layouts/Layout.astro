@@ -13,9 +13,12 @@ import GoogleAnalytics from '@/components/shared/GoogleAnalytics.astro';
 
 interface Props {
     title: string;
+    description?: string;
+    url?: string;
+    image?: string;
 }
 
-const { title } = Astro.props;
+const { title, description, url, image } = Astro.props as Props;
 ---
 
 <!DOCTYPE html>
@@ -28,7 +31,7 @@ const { title } = Astro.props;
         <!-- <meta name="generator" content={Astro.generator} /> -->
         <GoogleAnalytics />
         <title>{title}</title>
-        <AppMetaTags />
+        <AppMetaTags title={title} description={description} url={url} image={image} />
     </head>
     <body>
         <AuthInitializer client:load/>

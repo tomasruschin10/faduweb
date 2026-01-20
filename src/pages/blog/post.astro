@@ -9,13 +9,14 @@ export const prerender = false;
 
 // Prefer Astro.url (URL instance) when available — it's reliable in SSR.
 let idParam = null;
+let urlObj = null;
 try {
   // Debug: log Astro.url and request info to server console
   try { console.log('ASTRO DEBUG - Astro.url =', typeof Astro.url, Astro.url); } catch(e){}
   try { console.log('ASTRO DEBUG - request.url =', typeof Astro.request?.url, Astro.request?.url); } catch(e){}
   try { console.log('ASTRO DEBUG - request.path =', typeof Astro.request?.path, Astro.request?.path); } catch(e){}
   try { console.log('ASTRO DEBUG - host header =', typeof Astro.request?.headers?.get, Astro.request?.headers?.get && Astro.request.headers.get('host')); } catch(e){}
-  const urlObj = typeof Astro.url === 'object' && Astro.url ? Astro.url : (() => {
+  urlObj = typeof Astro.url === 'object' && Astro.url ? Astro.url : (() => {
     const req = Astro.request;
     const host = req?.headers && typeof req.headers.get === 'function' ? req.headers.get('host') : 'localhost';
     const base = `http://${host}`;
@@ -45,9 +46,16 @@ if (!idParam) {
     errorMessage = String(err || 'fetch error');
   }
 }
+
+function stripHtml(s){
+  try{ return s ? String(s).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim() : ''; }catch(e){return ''}
+}
+
+const description = post ? (stripHtml(post.excerpt?.rendered || post.content?.rendered).slice(0,160)) : '';
+const canonical = urlObj && urlObj.href ? urlObj.href : (typeof Astro.request !== 'undefined' && Astro.request?.url) ? Astro.request.url : '/blog/post';
 ---
 
-<Layout title={post?.title?.rendered || 'Publicación'}>
+<Layout title={post?.title?.rendered || 'Publicación'} description={description} url={canonical}>
   <main class="container mx-auto p-4 max-w-3xl">
     <div class="mb-6">
       <a href="/blog" class="text-primary underline">&larr; Volver al blog</a>
