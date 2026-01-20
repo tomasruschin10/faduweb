@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BlogView from '@/components/blog/BlogView';
+
+---
+
+<Layout title="Blog - MuyFadu">
+  <main>
+    <BlogView client:load />
+  </main>
+</Layout>
