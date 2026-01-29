@@ -35,7 +35,12 @@ const OpinionDetailModal: React.FC<OpinionDetailModalProps> = ({ isOpen, onClose
             <AvatarFallback>{opinion.student.name.charAt(0)}</AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
-            <h2 className="text-2xl font-semibold text-foreground">{opinion.title}</h2>
+            <div className="flex items-center gap-2">
+              <h2 className="text-2xl font-semibold text-foreground">{opinion.title}</h2>
+              {opinion.isNew && (
+                <Badge className="text-xs bg-green-600 text-white animate-pulse">Nuevo</Badge>
+              )}
+            </div>
             <p className="text-sm text-muted-foreground">
               {opinion.student.name} - {opinion.subject.name}
             </p>

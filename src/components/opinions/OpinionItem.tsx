@@ -19,8 +19,13 @@ export default function OpinionItem({ opinion, onViewDetails }: Props) {
             <AvatarImage src={opinion.student?.image?.url ?? ''} alt={opinion.student.name} />
             <AvatarFallback>{opinion.student.name.charAt(0)}</AvatarFallback>
           </Avatar>
-          <div>
-            <h3 className="font-semibold text-foreground">{opinion.student.name}</h3>
+          <div className="flex flex-col gap-1">
+            <div className="flex items-center gap-2">
+              <h3 className="font-semibold text-foreground">{opinion.student.name}</h3>
+              {opinion.isNew && (
+                <Badge className="text-xs bg-green-600 text-white animate-pulse">Nuevo</Badge>
+              )}
+            </div>
             <p className="text-sm text-muted-foreground">{opinion.subject.name}</p>
           </div>
         </div>

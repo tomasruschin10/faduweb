@@ -4,8 +4,9 @@ import { Button } from "@/components/ui/button";
 import { isAuthenticated, logout, getCurrentUser } from '@/stores/authStore';
 import LoginModal from './LoginModal';
 import RegisterModal from './RegisterModal';
-import { LogOut } from 'lucide-react'; // Importamos el icono de LogOut de lucide-react
+import { LogOut } from 'lucide-react';
 import { openLoginModal } from '@/stores/modalStore';
+import ClientOnly from './ClientOnly';
 
 const AuthButton: React.FC = () => {
   const $isAuthenticated = useStore(isAuthenticated);
@@ -39,4 +40,10 @@ const AuthButton: React.FC = () => {
   );
 };
 
-export default AuthButton;
+const AuthButtonClientOnly: React.FC = (props) => (
+  <ClientOnly>
+    <AuthButton {...props} />
+  </ClientOnly>
+);
+
+export default AuthButtonClientOnly;

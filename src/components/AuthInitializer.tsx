@@ -6,10 +6,12 @@ export function AuthInitializer() {
   const $authToken = useStore(authToken);
 
   useEffect(() => {
-    const token = localStorage.getItem('authToken');
-    if (token) {
-      authToken.set(token);
-      isAuthenticated.set(true);
+    if (typeof window !== 'undefined') {
+      const token = localStorage.getItem('authToken');
+      if (token) {
+        authToken.set(token);
+        isAuthenticated.set(true);
+      }
     }
   }, []);
 

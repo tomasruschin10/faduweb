@@ -7,7 +7,7 @@ export interface WPPost {
   link?: string;
 }
 
-export async function getPosts(limit = 10, page = 1, search = '', category?: number | null, after?: string | null, before?: string | null): Promise<{ data: WPPost[]; total: number }> {
+export async function getPosts(limit = 10, page = 1, search = '', category?: number | null, after?: string | null, before?: string | null): Promise<{ data: WPPost[]; total: number; proxyUrl?: string; proxyIncoming?: string }> {
   try {
     const params = new URLSearchParams();
     params.set('per_page', String(limit));
@@ -18,15 +18,19 @@ export async function getPosts(limit = 10, page = 1, search = '', category?: num
     if (before) params.set('before', String(before));
     params.set('_fields', 'id,date,title,excerpt,content,link');
 
-    // If running in the browser, call the local proxy to avoid CORS.
+    // If running in the browser, try calling the WP API directly (avoids the local proxy which
+    // in this dev setup is losing querystring/headers). If CORS blocks this, we should run
+    // the app behind a proxy that preserves request data or implement a server-side solution.
     if (typeof window !== 'undefined') {
+      // Browser: call local proxy endpoint to avoid CORS and WAF issues.
       const url = `/api/wp-posts?${params.toString()}`;
-      try { console.debug('[blog.service] fetching', url); } catch(e){}
       const res = await fetch(url);
       if (!res.ok) throw new Error(`Proxy error: ${res.status} ${res.statusText}`);
       const data = (await res.json()) as WPPost[];
-      const total = Number(res.headers.get('X-WP-Total') || '0');
-      return { data, total };
+      const total = Number(res.headers.get('X-WP-Total') || String(data.length || 0));
+      const proxyUrl = res.headers.get('x-proxy-url') || undefined;
+      const proxyIncoming = res.headers.get('x-proxy-incoming') || undefined;
+      return { data, total, proxyUrl, proxyIncoming };
     }
 
     // Server-side: call WP directly
@@ -34,8 +38,16 @@ export async function getPosts(limit = 10, page = 1, search = '', category?: num
     const base = String(envNode || 'https://muyfadu.com/wp-json/wp/v2');
     const apiBase = String(base).replace(/\/$/, '');
     const url = `${apiBase}/posts?${params.toString()}`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`WP API error: ${res.status} ${res.statusText}`);
+    const res = await fetch(url, { headers: { 'accept': 'application/json', 'user-agent': 'Mozilla/5.0 (compatible; MuyFaduBot/1.0)' } });
+    const contentType = String(res.headers.get('content-type') || '');
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`WP API error: ${res.status} ${res.statusText} - ${txt.slice(0,200)}`);
+    }
+    if (!contentType.includes('application/json')) {
+      const txt = await res.text();
+      throw new Error(`WP API returned non-JSON: ${txt.slice(0,300)}`);
+    }
     const data = (await res.json()) as WPPost[];
     const total = Number(res.headers.get('X-WP-Total') || '0');
     return { data, total };
@@ -64,7 +76,8 @@ export async function getCategories(): Promise<Array<{ id: number; name: string;
   try {
     // browser: use local proxy
     if (typeof window !== 'undefined') {
-      const res = await fetch(`/api/wp-categories?per_page=100&_fields=id,name,count`);
+      const url = `/api/wp-categories?per_page=100&_fields=id,name,count`;
+      const res = await fetch(url);
       if (!res.ok) throw new Error(`Proxy error: ${res.status} ${res.statusText}`);
       const data = await res.json();
       return data;
@@ -74,8 +87,16 @@ export async function getCategories(): Promise<Array<{ id: number; name: string;
     const base = String(envNode || 'https://muyfadu.com/wp-json/wp/v2');
     const apiBase = String(base).replace(/\/$/, '');
     const url = `${apiBase}/categories?per_page=100&_fields=id,name,count`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`WP API error: ${res.status} ${res.statusText}`);
+    const res = await fetch(url, { headers: { 'accept': 'application/json', 'user-agent': 'Mozilla/5.0 (compatible; MuyFaduBot/1.0)' } });
+    const contentType = String(res.headers.get('content-type') || '');
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`WP API error: ${res.status} ${res.statusText} - ${txt.slice(0,200)}`);
+    }
+    if (!contentType.includes('application/json')) {
+      const txt = await res.text();
+      throw new Error(`WP API returned non-JSON: ${txt.slice(0,300)}`);
+    }
     const data = await res.json();
     return data;
   } catch (err) {

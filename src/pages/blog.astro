@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import BlogView from '@/components/blog/BlogView';
+import { getPosts, getCategories } from '@/services/blog.service';
 
 let urlObj = null;
 try {
@@ -18,10 +19,31 @@ try {
 
 const canonical = urlObj && urlObj.href ? urlObj.href : (typeof Astro.request !== 'undefined' && Astro.request?.url) ? Astro.request.url : '/blog';
 const description = 'Entradas y novedades del blog de MuyFadu sobre opiniones estudiantiles, materias y carreras.';
+
+// server-side initial posts to avoid CORS in dev — respect incoming querystring for filters/pagination
+const initial = await (async () => {
+  try {
+    // determine incoming URL and search params (we built `urlObj` above)
+    const u = urlObj || (typeof Astro.request !== 'undefined' && Astro.request?.url ? new URL(Astro.request.url, 'http://localhost') : null);
+    const sp = u ? u.searchParams : new URL('http://localhost').searchParams;
+    const page = Number(sp.get('page') || '1');
+    const search = sp.get('search') || '';
+    const categoriesParam = sp.get('categories') || '';
+    const categories = categoriesParam ? Number(categoriesParam) : undefined;
+    const after = sp.get('after') || undefined;
+    const before = sp.get('before') || undefined;
+
+    const postsRes = await getPosts(10, page, search, categories, after, before);
+    const catsRes = await getCategories();
+    return { posts: postsRes.data || [], total: postsRes.total || 0, categories: catsRes || [] };
+  } catch (e) {
+    return { posts: [], total: 0, categories: [], error: String(e) };
+  }
+})();
 ---
 
 <Layout title="Blog - MuyFadu" description={description} url={canonical}>
   <main>
-    <BlogView client:load />
+    <BlogView client:load initialPosts={initial.posts} initialTotal={initial.total} initialCategories={initial.categories} />
   </main>
 </Layout>

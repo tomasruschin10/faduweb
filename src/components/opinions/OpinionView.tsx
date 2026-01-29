@@ -83,9 +83,15 @@ export const OpinionView: React.FC<OpinionViewProps> = () => {
     fetchData();
   }, [$selectedFaculty])
 
+
   useEffect(() => {
-    fetchOpinions(false);
-  }, [page, $selectedFaculty])
+    // Si la página es 1, recargar opiniones (por filtro/búsqueda), si no, agregar más
+    if (page === 1) {
+      fetchOpinions(true, searchText, filterCareer, filterSubject);
+    } else {
+      fetchOpinions(false, searchText, filterCareer, filterSubject);
+    }
+  }, [page, $selectedFaculty, filterCareer, filterSubject, searchText]);
 
   useEffect(() => {
     setShowCreateModal($isCreateOpinionModalOpen)
@@ -101,16 +107,14 @@ export const OpinionView: React.FC<OpinionViewProps> = () => {
   const handleFilterChange = async (careerId: string | null, subjectId: string | null, search: string) => {
     const newFilterCareer = careerId === "0" ? null : parseInt(careerId || '0');
     const newFilterSubject = subjectId === "0" ? null : parseInt(subjectId || '0');
-    
+
     setFilterCareer(newFilterCareer);
     setFilterSubject(newFilterSubject);
     setSearchText(search);
     setPage(1);
     setCanLoadMore(true);
     setOpinions([]);
-    
-    // Usa los nuevos valores directamente en lugar de los estados
-    fetchOpinions(true, search, newFilterCareer, newFilterSubject);
+    // No llamar a fetchOpinions aquí, dejar que useEffect lo haga
   }
 
   const openModal = (opinion:Opinion) => {

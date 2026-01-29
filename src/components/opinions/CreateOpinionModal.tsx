@@ -55,10 +55,20 @@ const CreateOpinionModal: React.FC<CreateOpinionModalProps> = ({ isOpen, onClose
 
   const fetchSubjects = async () => {
     const user = getCurrentUser();
-    console.log(user)
-    if (!user) return;
+    console.log('Usuario actual:', user);
+    if (!user) {
+      console.warn('No hay usuario logueado.');
+      return;
+    }
+    // Usar career_id directo o el id de career si existe
+    const careerId = user.career_id || (user.career && user.career.id);
+    console.log('career_id usado para materias:', careerId);
+    if (!careerId || isNaN(careerId)) {
+      console.warn('El usuario no tiene career_id definido.');
+      return;
+    }
     try {
-      const data = await getSubjectsByCareer(user.career_id);
+      const data = await getSubjectsByCareer(careerId);
       setSubjects(data);
     } catch (error) {
       console.error('Error fetching subjects', error);
