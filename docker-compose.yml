@@ -1,9 +1,13 @@
-version: '3'
+version: '3.8'
 services:
   web:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: muyfaduweb:latest
     ports:
-      - "80:80"
-    volumes:
-      - .:/app
-      - /app/node_modules
+      - "4321:4321"
+    environment:
+      - NODE_ENV=production
+      - PORT=4321
+    restart: unless-stopped

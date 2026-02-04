@@ -1,24 +1,30 @@
-# Etapa de construcción
-FROM node:20.16 AS build
+FROM node:20.16.0-slim AS builder
 
 WORKDIR /app
 
+# Install pnpm via corepack and prepare
 COPY package.json pnpm-lock.yaml ./
-RUN npm install -g pnpm
-RUN pnpm install
+RUN corepack enable && corepack prepare pnpm@9.6.0 --activate
 
+# Copy sources and build
 COPY . .
-RUN pnpm run build
+RUN pnpm install --frozen-lockfile
+RUN pnpm build
 
-# Etapa de producción
-FROM nginx:alpine
+FROM node:20.16.0-slim AS runner
 
-# Copia los archivos estáticos generados
-COPY --from=build /app/dist /usr/share/nginx/html
+WORKDIR /app
+ENV NODE_ENV=production
+ENV PORT=4321
 
-# Copia la configuración personalizada de Nginx si es necesario
-# COPY nginx.conf /etc/nginx/nginx.conf
+# Install only production deps
+COPY package.json pnpm-lock.yaml ./
+RUN corepack enable && corepack prepare pnpm@9.6.0 --activate \
+  && pnpm install --frozen-lockfile --prod
 
-EXPOSE 80
+# Copy built output
+COPY --from=builder /app/dist ./dist
 
-CMD ["nginx", "-g", "daemon off;"]
+EXPOSE 4321
+
+CMD ["node", "dist/server/entry.mjs"]

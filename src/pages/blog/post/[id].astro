@@ -2,47 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import { getPostById } from '@/services/blog.service';
 
-// Disable prerender for this dynamic route so Astro doesn't require getStaticPaths
 export const prerender = false;
-export const ssr = true;
-
-const { id } = Astro.params || {};
-let post = null;
-let errorMessage = '';
-if (!id) {
-  errorMessage = 'id missing';
-} else {
-  try {
-    post = await getPostById(Number(id));
-  } catch (err) {
-    errorMessage = String(err || 'fetch error');
-  }
-}
----
-
-<Layout title={post?.title?.rendered || 'Publicación'}>
-  <main class="container mx-auto p-4 max-w-3xl">
-    <div class="mb-6">
-      <a href="/blog" class="text-primary underline">&larr; Volver al blog</a>
-    </div>
-    {post ? (
-      <article className="bg-card text-card-foreground rounded-xl border py-6 px-6">
-        <header className="mb-4">
-          <h1 className="text-2xl font-bold mb-2" set:html={post.title.rendered} />
-          <p className="text-sm text-muted-foreground">{new Date(post.date).toLocaleDateString()}</p>
-        </header>
-
-        <div className="prose dark:prose-invert mt-4" set:html={post.content?.rendered || post.excerpt?.rendered} />
-      </article>
-    ) : (
-      <div class="text-center text-muted-foreground">Error cargando publicación: {errorMessage}</div>
-    )}
-  </main>
-</Layout>
----
-import Layout from '../../../layouts/Layout.astro';
-import { getPostById } from '@/services/blog.service';
-
 export const ssr = true;
 
 const id = Astro.params.id;
@@ -65,16 +25,16 @@ if (!id || !/^\d+$/.test(id)) {
       <a href="/blog" class="text-primary underline">&larr; Volver al blog</a>
     </div>
     {post ? (
-      <article className="bg-card text-card-foreground rounded-xl border py-6 px-6">
-        <header className="mb-4">
-          <h1 className="text-2xl font-bold mb-2" set:html={post.title.rendered} />
-          <p className="text-sm text-muted-foreground">{new Date(post.date).toLocaleDateString()}</p>
+      <article class="bg-card text-card-foreground rounded-xl border py-6 px-6">
+        <header class="mb-4">
+          <h1 class="text-2xl font-bold mb-2" set:html={post.title.rendered}></h1>
+          <p class="text-sm text-muted-foreground">{new Date(post.date).toLocaleDateString()}</p>
         </header>
 
-        <div className="prose dark:prose-invert mt-4" set:html={post.content?.rendered || post.excerpt?.rendered} />
+        <div class="prose dark:prose-invert mt-4" set:html={post.content?.rendered || post.excerpt?.rendered}></div>
       </article>
     ) : (
-      <div className="text-center text-muted-foreground">Error cargando publicación: {errorMessage}</div>
+      <div class="text-center text-muted-foreground">Error cargando publicación: {errorMessage}</div>
     )}
   </main>
 </Layout>
