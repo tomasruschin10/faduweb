@@ -4,13 +4,11 @@ import Api from "@/services";
 
 export async  function getOpinions(limit: number, page: number, search:string, faculty_id: null | number, career_id?:number, subject_id?:number): Promise<PaginatedEp<Opinion[]>> {
   try {
-    const response = await Api.get<PaginatedEp<Opinion[]>>('/opinion/all/web', { params: {
-      limit, page, search,
-      ...((career_id && career_id > 0) ? { career_id }: {}),
-      ...((subject_id && subject_id > 0) ? { subject_id }: {}),
-      ...((faculty_id && faculty_id > 0) ? { faculty_id }: {})
-      }}
-    )
+    const params: any = { limit, page, search };
+    if (faculty_id && faculty_id > 0) params.faculty_id = faculty_id;
+    if (career_id && career_id > 0) params.career_id = career_id;
+    if (subject_id && subject_id > 0) params.subject_id = subject_id;
+    const response = await Api.get<PaginatedEp<Opinion[]>>('/opinion/all/web', { params });
     return response;
   } catch (error) {
     throw error;

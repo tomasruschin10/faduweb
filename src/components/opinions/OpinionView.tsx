@@ -35,6 +35,14 @@ export const OpinionView: React.FC<OpinionViewProps> = () => {
   const [searchText, setSearchText] = useState('');
   const [totalResults, setTotalResults] = useState<number>(0);
 
+  useEffect(() => {
+    if (!loading && opinions.length === 0 && totalResults > 0) {
+      // Si hay resultados pero el array está vacío, recargar
+      fetchOpinions(true, searchText, filterCareer, filterSubject);
+      console.log('Recargando opiniones automáticamente porque desaparecieron');
+    }
+  }, [opinions, loading, totalResults, searchText, filterCareer, filterSubject]);
+
   const $isAuthenticated = useStore(isAuthenticated);
   const $isCreateOpinionModalOpen = useStore(isCreateOpinionModalOpen);
   const $selectedFaculty = useStore(selectedFaculty);
@@ -63,6 +71,7 @@ export const OpinionView: React.FC<OpinionViewProps> = () => {
         career === null ? 0 : career || 0, 
         subject === null ? 0 : subject || 0
       );
+      console.log('Opiniones recargadas:', { reload, page, text, facultyId: faculty? faculty.id : null, career, subject, opiniones: newOpinions.data });
       if (newOpinions.data.length < 10) {
         setCanLoadMore(false);
       }
@@ -108,12 +117,13 @@ export const OpinionView: React.FC<OpinionViewProps> = () => {
     const newFilterCareer = careerId === "0" ? null : parseInt(careerId || '0');
     const newFilterSubject = subjectId === "0" ? null : parseInt(subjectId || '0');
 
+    setCanLoadMore(true);
+    // Agrupar cambios para evitar doble render
+    setPage(1);
     setFilterCareer(newFilterCareer);
     setFilterSubject(newFilterSubject);
     setSearchText(search);
-    setPage(1);
-    setCanLoadMore(true);
-    setOpinions([]);
+    // No borrar opiniones, solo actualizarlas cuando llegue la nueva respuesta
     // No llamar a fetchOpinions aquí, dejar que useEffect lo haga
   }
 
