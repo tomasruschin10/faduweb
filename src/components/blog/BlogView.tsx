@@ -111,8 +111,8 @@ export const BlogView: React.FC<{ initialPosts?: WPPost[]; initialTotal?: number
   return (
     <div className="container mx-auto p-4">
       <div className="max-w-2xl mx-auto">
-        <div className="flex flex-col md:flex-row items-center gap-3 mb-4">
-          <div className="flex-1 w-full md:w-auto">
+        <div className="flex flex-col gap-3 mb-4 md:flex-row md:gap-4 md:items-center">
+          <div className="flex-1">
             <input
               className="w-full input input-bordered"
               placeholder="Buscar publicaciones..."
@@ -120,38 +120,36 @@ export const BlogView: React.FC<{ initialPosts?: WPPost[]; initialTotal?: number
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
-          <div className="flex gap-2 items-center">
-            <select className="select select-bordered" value={selectedCategory ?? ''} onChange={(e)=>{ setSelectedCategory(e.target.value ? Number(e.target.value) : null ); }}>
-              <option value="">Todas las categorías</option>
-              {categories.map(c=> (<option key={c.id} value={c.id}>{c.name}</option>))}
-            </select>
-            <select className="select select-bordered" value={dateFilter} onChange={(e)=> setDateFilter(e.target.value as any)}>
-              <option value="all">Todas las fechas</option>
-              <option value="30">Últimos 30 días</option>
-              <option value="90">Últimos 90 días</option>
-              <option value="365">Último año</option>
-            </select>
-            <Button onClick={() => {
-              // navigate to server-rendered blog with querystring so SSR returns filtered posts
-              const qp = new URLSearchParams();
-              qp.set('per_page', String(limit));
-              qp.set('page', '1');
-              if (search) qp.set('search', search);
-              if (selectedCategory) qp.set('categories', String(selectedCategory));
-              if (dateFilter !== 'all') {
-                const days = Number(dateFilter);
-                const d = new Date();
-                d.setDate(d.getDate() - days);
-                qp.set('after', d.toISOString());
-              }
-              window.location.href = `/blog?${qp.toString()}`;
-            }}>
-              Filtrar
-            </Button>
-            <Button variant="ghost" onClick={() => { setSearch(''); setSelectedCategory(null); setDateFilter('all'); setPage(1); setCanLoadMore(true); setPosts([]); fetch(true); }}>
-              Limpiar
-            </Button>
-          </div>
+          <select className="select select-bordered" value={selectedCategory ?? ''} onChange={(e)=>{ setSelectedCategory(e.target.value ? Number(e.target.value) : null ); }}>
+            <option value="">Todas las categorías</option>
+            {categories.map(c=> (<option key={c.id} value={c.id}>{c.name}</option>))}
+          </select>
+          <select className="select select-bordered" value={dateFilter} onChange={(e)=> setDateFilter(e.target.value as any)}>
+            <option value="all">Todas las fechas</option>
+            <option value="30">Últimos 30 días</option>
+            <option value="90">Últimos 90 días</option>
+            <option value="365">Último año</option>
+          </select>
+          <Button onClick={() => {
+            // navigate to server-rendered blog with querystring so SSR returns filtered posts
+            const qp = new URLSearchParams();
+            qp.set('per_page', String(limit));
+            qp.set('page', '1');
+            if (search) qp.set('search', search);
+            if (selectedCategory) qp.set('categories', String(selectedCategory));
+            if (dateFilter !== 'all') {
+              const days = Number(dateFilter);
+              const d = new Date();
+              d.setDate(d.getDate() - days);
+              qp.set('after', d.toISOString());
+            }
+            window.location.href = `/blog?${qp.toString()}`;
+          }}>
+            Filtrar
+          </Button>
+          <Button variant="ghost" onClick={() => { setSearch(''); setSelectedCategory(null); setDateFilter('all'); setPage(1); setCanLoadMore(true); setPosts([]); fetch(true); }}>
+            Limpiar
+          </Button>
         </div>
 
         <p className="text-sm text-muted-foreground mb-4 text-center">Total de resultados: {total}</p>

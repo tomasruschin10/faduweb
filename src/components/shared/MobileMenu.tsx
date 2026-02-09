@@ -1,0 +1,54 @@
+import React, { useState } from "react";
+import { Button } from "@/components/ui/button";
+import CreateOpinionButton from "../shared/CreateOpinionButton";
+import AuthButton from "../shared/AuthButton";
+
+const menuItems = [
+  { label: "Inicio", href: "/" },
+  { label: "Blog", href: "/blog" },
+  { label: "Mis Opiniones", href: "/mis-opiniones" },
+  { label: "Onboarding", href: "/onboarding" },
+];
+
+export default function MobileMenu() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="relative">
+      <Button
+        className="size-9 flex items-center justify-center"
+        onClick={() => setOpen((v) => !v)}
+        aria-label="Abrir menú móvil"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-menu !h-8 !w-8" aria-hidden="true"><path d="M4 12h16"></path><path d="M4 18h16"></path><path d="M4 6h16"></path></svg>
+      </Button>
+      {open && (
+        <div className="fixed inset-0 z-40 bg-transparent" onClick={() => setOpen(false)} />
+      )}
+      <div
+        className={`absolute right-0 top-12 z-50 bg-white dark:bg-zinc-900 rounded-lg shadow-lg transition-all duration-300 ${open ? "scale-100 opacity-100" : "scale-95 opacity-0 pointer-events-none"}`}
+        style={{ minWidth: 180 }}
+      >
+        <ul className="flex flex-col p-4 gap-2">
+          {menuItems.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                className="block px-3 py-2 rounded-md hover:bg-accent hover:text-accent-foreground transition"
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <CreateOpinionButton />
+          </li>
+          <li>
+            <AuthButton />
+          </li>
+        </ul>
+      </div>
+    </div>
+  );
+}

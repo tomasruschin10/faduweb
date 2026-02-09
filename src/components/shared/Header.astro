@@ -6,7 +6,7 @@ import image from "../../../public/new-logo.png";
 import { isAuthenticated } from '@/stores/authStore';
 import CreateOpinionButton from "./CreateOpinionButton";
 import NavigationLinks from "./NavigationLinks";
-import { Menu } from "lucide-react";
+import MobileMenu from "./MobileMenu";
 import FacultySelector from "./FacultySelector";
 ---
 
@@ -23,9 +23,7 @@ import FacultySelector from "./FacultySelector";
       </nav>
       <div class="flex items-center gap-2">
         <div class="md:hidden">
-          <Button variant="ghost" size="icon" id="mobileMenuButton">
-            <Menu className="!h-8 !w-8"/>
-          </Button>
+          <MobileMenu client:load />
         </div>
         <div class="hidden md:flex gap-2">
           <!-- <FacultySelector client:load /> -->
@@ -35,18 +33,8 @@ import FacultySelector from "./FacultySelector";
       </div>
     </div>
   </div>
-  <div id="mobileMenu" class="hidden md:hidden">
-    <div class="px-4 py-2 space-y-2 flex flex-col gap-2">
-      <NavigationLinks client:load />
-      <div class="flex flex-col gap-2">
-        <FacultySelector client:load />
-        <div class="flex justify-between">
-          <CreateOpinionButton client:load />
-          <AuthButton client:load/>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- El menú móvil ahora está gestionado por MobileMenu -->
+  <!-- FacultySelector is only shown where needed, not globally -->
 </header>
 
 <script>

@@ -1,3 +1,35 @@
+/* Filtros horizontal scroll para mobile */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-horizontal {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+  margin-bottom: 1rem;
+}
+.filter-horizontal > * {
+  min-width: 120px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 640px) {
+  .filter-horizontal {
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+  }
+  .filter-horizontal > * {
+    min-width: 100px;
+    font-size: 0.95rem;
+  }
+}
 @import "tailwindcss";
 @import "tw-animate-css";
 

@@ -68,49 +68,38 @@ export const FilterOpinions: React.FC<FilterOpinionsProps> = ({ careers, subject
   };
 
   return (
-    <div className="flex flex-col md:flex-row items-stretch md:items-center justify-center gap-4 mb-6 w-full px-4">
-      <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto md:flex-1 md:max-w-2xl">
-        <FacultySelector />
-        
-        <Select
-          onValueChange={handleCareerChange}
-          value={selectedCareer}
-        >
-          <SelectTrigger className="w-full sm:flex-1">
-            <SelectValue placeholder="Seleccionar Carrera" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="0">Todas las Carreras</SelectItem>
-            {careers.map((career) => (
-              <SelectItem key={career.id} value={career.id.toString()}>
-                {career.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
-        <Select
-          onValueChange={handleSubjectChange}
-          value={selectedSubject}
-        >
-          <SelectTrigger className="w-full sm:flex-1">
-            <SelectValue placeholder="Seleccionar Materia" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="0">Todas las Materias</SelectItem>
-            {subjects.map((subject) => (
-              <SelectItem key={subject.id} value={subject.id.toString()}>
-                {subject.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
+    <div className="flex flex-col gap-3 w-full px-2 md:flex-row md:gap-4 md:items-center">
+      <FacultySelector />
+      <Select onValueChange={handleCareerChange} value={selectedCareer}>
+        <SelectTrigger className="w-full">
+          <SelectValue placeholder="Seleccionar Carrera" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="0">Todas las Carreras</SelectItem>
+          {careers.map((career) => (
+            <SelectItem key={career.id} value={career.id.toString()}>
+              {career.name}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <Select onValueChange={handleSubjectChange} value={selectedSubject}>
+        <SelectTrigger className="w-full">
+          <SelectValue placeholder="Seleccionar Materia" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="0">Todas las Materias</SelectItem>
+          {subjects.map((subject) => (
+            <SelectItem key={subject.id} value={subject.id.toString()}>
+              {subject.name}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
       <Input
         type="text"
         placeholder="Buscar..."
-        className="w-full md:w-64"
+        className="w-full"
         value={searchTerm}
         onChange={handleSearchChange}
       />
