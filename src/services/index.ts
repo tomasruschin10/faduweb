@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 
 // Configuración base para todas las peticiones
 const baseConfig: AxiosRequestConfig = {
-  baseURL: import.meta.env.PUBLIC_API_URL || 'https://qa.masfadu.com/api',
+  baseURL: import.meta.env.PUBLIC_API_URL || 'https://api.masfadu.com',
   // timeout: 10000, // 10 segundos
 };
 
