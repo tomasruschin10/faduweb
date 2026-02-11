@@ -96,23 +96,22 @@ const FacultySelector: React.FC = () => {
   }
 
   return (
-    <div className="w-full md:w-[180px] flex items-center gap-2 h-10 px-3 py-2 border rounded-md">
-      <select
-        className="border-input flex w-full items-center gap-2 h-10 px-3 py-2 rounded-md text-sm bg-transparent"
-        value={clientValue ?? ''}
-        disabled={clientDisabled || !hasFaculties}
-        onChange={(e) => handleFacultyChange(e.target.value, true)}
-        aria-label="Seleccionar facultad"
-      >
-        <option value="">Seleccionar facultad</option>
-        {hasFaculties &&
-          $faculties.map((faculty) => (
-            <option key={faculty.id} value={faculty.id.toString()}>
-              {faculty.title}
-            </option>
-          ))}
-      </select>
-    </div>
+    <select
+      className="border-input w-full h-9 min-w-0 rounded-md border bg-transparent px-3 py-2 text-sm text-foreground shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50"
+      style={{ color: 'var(--foreground)' }}
+      value={clientValue ?? ''}
+      disabled={clientDisabled || !hasFaculties}
+      onChange={(e) => handleFacultyChange(e.target.value, true)}
+      aria-label="Seleccionar facultad"
+    >
+      <option value="">Seleccionar facultad</option>
+      {hasFaculties &&
+        $faculties.map((faculty) => (
+          <option key={faculty.id} value={faculty.id.toString()}>
+            {faculty.title}
+          </option>
+        ))}
+    </select>
   );
 };
 
