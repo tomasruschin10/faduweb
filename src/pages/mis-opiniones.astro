@@ -1,10 +1,242 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import MyOpinionsView from "@/components/opinions/MyOpinionsView";
+import {
+  FACULTY_SLUGS,
+  getFacultySlugById,
+} from "@/lib/faculty-slug";
+import {
+  fetchCareersByFaculty,
+  fetchOpinions,
+  type WebOpinion,
+} from "@/lib/ssr-api";
+
+export const prerender = false;
+
+const url = new URL(Astro.request.url);
+const facultyParam = url.searchParams.get("facultad");
+const careerParam = url.searchParams.get("carrera");
+const searchParam = (url.searchParams.get("q") || "").trim();
+const pageParam = Number(url.searchParams.get("page") || "1");
+
+const facultySlug = facultyParam
+  ? FACULTY_SLUGS.find((f) => f.slug === facultyParam)
+  : undefined;
+const facultyId = facultySlug?.id;
+const careerId = careerParam ? Number(careerParam) : undefined;
+const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
+const perPage = 20;
+
+const [careersForSelect, opinions] = await Promise.all([
+  facultyId ? fetchCareersByFaculty(facultyId) : Promise.resolve([]),
+  fetchOpinions({
+    facultyId,
+    careerId: careerId && !Number.isNaN(careerId) ? careerId : undefined,
+    search: searchParam || undefined,
+    page,
+    limit: perPage,
+  }),
+]);
+
+function preview(input: string | null | undefined, max = 200): string {
+  if (!input) return "";
+  const clean = input.replace(/\s+/g, " ").trim();
+  return clean.length > max ? `${clean.slice(0, max)}…` : clean;
+}
+
+function buildHref(overrides: Record<string, string | number | undefined>) {
+  const params = new URLSearchParams();
+  if (facultySlug?.slug) params.set("facultad", facultySlug.slug);
+  if (careerId) params.set("carrera", String(careerId));
+  if (searchParam) params.set("q", searchParam);
+  for (const [k, v] of Object.entries(overrides)) {
+    if (v === undefined || v === "") params.delete(k);
+    else params.set(k, String(v));
+  }
+  const qs = params.toString();
+  return `/mis-opiniones${qs ? `?${qs}` : ""}`;
+}
+
+const seoTitleParts = ["Opiniones de cátedras UBA"];
+if (facultySlug) seoTitleParts.push(facultySlug.shortName);
+const seoTitle = `${seoTitleParts.join(" — ")} — Muy App`;
 ---
 
-<Layout title="Mis Opiniones - MuyApp">
-  <main>
-    <MyOpinionsView client:load/>
+<Layout
+  title={seoTitle}
+  description="Leé opiniones reales de cátedras y materias de la UBA escritas por estudiantes. Filtrá por facultad y carrera."
+  url="https://muyapp.com/mis-opiniones"
+>
+  <main class="bg-white">
+    <!-- HERO -->
+    <section class="bg-gradient-to-br from-orange-50 via-white to-orange-50 py-14">
+      <div class="mx-auto max-w-6xl px-6">
+        <nav class="text-xs text-neutral-500">
+          <a href="/" class="hover:text-[#EB5E29]">Inicio</a>
+          <span class="mx-2">›</span>
+          <span class="text-neutral-900">Opiniones</span>
+        </nav>
+        <h1 class="mt-6 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Opiniones de cátedras UBA
+        </h1>
+        <p class="mt-4 max-w-2xl text-neutral-600">
+          Leé qué dicen los estudiantes sobre las cátedras antes de inscribirte.
+          Filtrá por facultad y carrera.
+        </p>
+      </div>
+    </section>
+
+    <!-- FILTROS -->
+    <section class="border-b border-neutral-200 bg-white py-6">
+      <div class="mx-auto max-w-6xl px-6">
+        <form method="get" action="/mis-opiniones" class="flex flex-col gap-4 md:flex-row md:items-end">
+          <div class="flex-1">
+            <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-500">
+              Buscar
+            </label>
+            <input
+              type="text"
+              name="q"
+              value={searchParam}
+              placeholder="Título, materia, cátedra…"
+              class="w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-900 focus:border-[#EB5E29] focus:outline-none"
+            />
+          </div>
+          <div class="md:w-56">
+            <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-500">
+              Facultad
+            </label>
+            <select
+              name="facultad"
+              class="w-full rounded-xl border border-neutral-200 bg-white px-3 py-3 text-sm text-neutral-900 focus:border-[#EB5E29] focus:outline-none"
+            >
+              <option value="">Todas</option>
+              {FACULTY_SLUGS.map((f) => (
+                <option value={f.slug} selected={facultySlug?.slug === f.slug}>
+                  {f.shortName}
+                </option>
+              ))}
+            </select>
+          </div>
+          {facultyId && careersForSelect.length > 0 && (
+            <div class="md:w-56">
+              <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                Carrera
+              </label>
+              <select
+                name="carrera"
+                class="w-full rounded-xl border border-neutral-200 bg-white px-3 py-3 text-sm text-neutral-900 focus:border-[#EB5E29] focus:outline-none"
+              >
+                <option value="">Todas</option>
+                {careersForSelect.map((c) => (
+                  <option value={c.id} selected={careerId === c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+          <button
+            type="submit"
+            class="rounded-xl bg-[#EB5E29] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]"
+          >
+            Filtrar
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- LISTA -->
+    <section class="bg-neutral-50 py-14">
+      <div class="mx-auto max-w-6xl px-6">
+        {opinions.length === 0 ? (
+          <div class="rounded-2xl border border-dashed border-neutral-300 bg-white p-10 text-center">
+            <div class="text-sm font-semibold text-neutral-900">
+              No encontramos opiniones con esos filtros.
+            </div>
+            <p class="mx-auto mt-2 max-w-md text-sm text-neutral-500">
+              Probá con otros filtros o descargá Muy App para ver todo.
+            </p>
+          </div>
+        ) : (
+          <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {opinions.map((op: WebOpinion) => {
+              const facultyBadge = op.subject?.career_id
+                ? // subject.career_id → we don't have faculty, so skip.
+                  null
+                : null;
+              return (
+                <a
+                  href={
+                    op.subject_id
+                      ? `/materia/${op.subject_id}`
+                      : "/mis-opiniones"
+                  }
+                  class="block rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md"
+                >
+                  <div class="text-xs font-semibold uppercase tracking-wide text-[#EB5E29]">
+                    {op.subject?.name || "Materia"}
+                  </div>
+                  {op.professor && (
+                    <div class="mt-1 text-xs text-neutral-500">
+                      Cátedra: {op.professor}
+                    </div>
+                  )}
+                  <h3 class="mt-3 line-clamp-2 font-semibold text-neutral-900">
+                    {op.title}
+                  </h3>
+                  <p class="mt-2 line-clamp-3 text-sm text-neutral-600">
+                    {preview(op.description, 200)}
+                  </p>
+                  <div class="mt-4 text-xs text-neutral-400">
+                    {new Date(op.created_at).toLocaleDateString("es-AR", {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                    })}
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        )}
+
+        {opinions.length >= perPage && (
+          <div class="mt-10 flex justify-center gap-3">
+            {page > 1 && (
+              <a
+                href={buildHref({ page: page - 1 })}
+                class="rounded-xl border border-neutral-200 bg-white px-5 py-3 text-sm font-semibold text-neutral-700 hover:border-[#EB5E29]/50"
+              >
+                ‹ Anterior
+              </a>
+            )}
+            <a
+              href={buildHref({ page: page + 1 })}
+              class="rounded-xl border border-neutral-200 bg-white px-5 py-3 text-sm font-semibold text-neutral-700 hover:border-[#EB5E29]/50"
+            >
+              Siguiente ›
+            </a>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="bg-gradient-to-br from-[#EB5E29] to-[#D85A30] py-16 text-white">
+      <div class="mx-auto max-w-4xl px-6 text-center">
+        <h2 class="text-3xl font-bold">
+          Sumá tu opinión
+        </h2>
+        <p class="mx-auto mt-3 max-w-xl text-white/90">
+          Descargá Muy App para leer todas las opiniones y dejar la tuya.
+        </p>
+        <a
+          href="/download"
+          class="mt-8 inline-flex items-center justify-center rounded-2xl bg-white px-8 py-4 font-semibold text-[#EB5E29] shadow-lg transition hover:bg-neutral-100"
+        >
+          Descargar gratis
+        </a>
+      </div>
+    </section>
   </main>
 </Layout>
