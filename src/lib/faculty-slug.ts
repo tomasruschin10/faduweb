@@ -90,6 +90,29 @@ export const FACULTY_SLUGS: FacultySlug[] = [
     seoName: "Facultad de Odontología UBA",
     description: "Opiniones y recursos para estudiantes de Odontología.",
   },
+  {
+    id: 11,
+    slug: "psicologia",
+    shortName: "Psicología",
+    seoName: "Facultad de Psicología UBA",
+    description: "Opiniones y materiales para estudiantes de Psicología.",
+  },
+  {
+    id: 12,
+    slug: "farmacia",
+    shortName: "Farmacia y Bioquímica",
+    seoName: "Facultad de Farmacia y Bioquímica UBA",
+    description:
+      "Opiniones y recursos para estudiantes de Farmacia y Bioquímica.",
+  },
+  {
+    id: 13,
+    slug: "veterinaria",
+    shortName: "Ciencias Veterinarias",
+    seoName: "Facultad de Ciencias Veterinarias UBA",
+    description:
+      "Opiniones y recursos para estudiantes de Ciencias Veterinarias.",
+  },
 ];
 
 export function getFacultyBySlug(slug: string): FacultySlug | undefined {
