@@ -1,6 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import { FACULTY_SLUGS, getFacultySlugById } from "@/lib/faculty-slug";
+import { getFacultySlugById } from "@/lib/faculty-slug";
 import {
   fetchBlogPosts,
   type WebBlogPost,
@@ -8,18 +8,11 @@ import {
 
 
 const url = new URL(Astro.request.url);
-const facultyParam = url.searchParams.get("facultad");
 const pageParam = Number(url.searchParams.get("page") || "1");
 const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
 const perPage = 12;
 
-const facultySlug = facultyParam
-  ? FACULTY_SLUGS.find((f) => f.slug === facultyParam)
-  : undefined;
-const facultyId = facultySlug?.id;
-
 const { data: posts, total } = await fetchBlogPosts({
-  facultyId,
   limit: perPage,
   offset: (page - 1) * perPage,
 });
@@ -34,15 +27,12 @@ function formatDate(iso?: string | null): string {
 }
 
 function buildHref(nextPage: number): string {
-  const params = new URLSearchParams();
-  if (facultySlug?.slug) params.set("facultad", facultySlug.slug);
-  params.set("page", String(nextPage));
-  return `/blog?${params.toString()}`;
+  return `/blog?page=${nextPage}`;
 }
 ---
 
 <Layout
-  title={`Blog Muy App${facultySlug ? ` — ${facultySlug.shortName}` : ""}`}
+  title="Blog Muy App"
   description="Guías, consejos y novedades para estudiantes de la UBA. Cómo cursar, cómo inscribirte, plan de estudios y más."
   url="https://muyapp.com/blog"
 >
@@ -64,45 +54,13 @@ function buildHref(nextPage: number): string {
       </div>
     </section>
 
-    <!-- FILTROS -->
-    <section class="border-b border-neutral-200 bg-white py-6">
-      <div class="mx-auto max-w-6xl px-6">
-        <div class="flex flex-wrap items-center gap-2">
-          <a
-            href="/blog"
-            class:list={[
-              "rounded-full border px-4 py-2 text-sm font-medium transition",
-              !facultyId
-                ? "border-[#EB5E29] bg-[#EB5E29] text-white"
-                : "border-neutral-200 bg-white text-neutral-700 hover:border-[#EB5E29]/50",
-            ]}
-          >
-            Todos
-          </a>
-          {FACULTY_SLUGS.map((f) => (
-            <a
-              href={`/blog?facultad=${f.slug}`}
-              class:list={[
-                "rounded-full border px-4 py-2 text-sm font-medium transition",
-                facultyId === f.id
-                  ? "border-[#EB5E29] bg-[#EB5E29] text-white"
-                  : "border-neutral-200 bg-white text-neutral-700 hover:border-[#EB5E29]/50",
-              ]}
-            >
-              {f.shortName}
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
     <!-- LISTA -->
     <section class="bg-neutral-50 py-14">
       <div class="mx-auto max-w-6xl px-6">
         {posts.length === 0 ? (
           <div class="rounded-2xl border border-dashed border-neutral-300 bg-white p-10 text-center">
             <div class="text-sm font-semibold text-neutral-900">
-              Todavía no hay artículos {facultySlug ? `de ${facultySlug.shortName}` : "publicados"}.
+              Todavía no hay artículos publicados.
             </div>
             <p class="mx-auto mt-2 max-w-md text-sm text-neutral-500">
               Estamos escribiendo, volvé pronto.
