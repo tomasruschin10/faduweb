@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /api/
+Disallow: /well-known/
+
+Sitemap: https://muyapp.com/sitemap.xml

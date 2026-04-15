@@ -1,0 +1,207 @@
+/**
+ * Server-side API helpers for Astro SSR pages. Uses fetch directly so
+ * we don't drag the client-side axios instance (which reads nanostores
+ * that aren't available on the server) into SSR routes.
+ *
+ * All helpers point at the public /web endpoints — no JWT required.
+ * Endpoints protected by JWT (job-offers, subject/career/:id,
+ * subject-category/all/:id) are intentionally not exposed here and
+ * their callers degrade gracefully.
+ */
+
+const RAW_BASE =
+  import.meta.env.PUBLIC_API_URL || "https://api.masfadu.com/";
+const API_BASE = RAW_BASE.endsWith("/") ? RAW_BASE.slice(0, -1) : RAW_BASE;
+
+// Optional server-only JWT (defined as SERVICE_JWT env var) that the
+// deploy can set to unlock JWT-guarded endpoints like /job-offers during
+// SSR. If absent we simply return empty arrays.
+const SERVICE_JWT =
+  (import.meta.env.SERVICE_JWT as string | undefined) || undefined;
+
+export type Faculty = {
+  id: number;
+  title: string;
+  description?: string | null;
+  image?: { url?: string } | null;
+};
+
+export type Career = {
+  id: number;
+  name: string;
+  faculty_id?: number | null;
+};
+
+export type Subject = {
+  id: number;
+  name: string;
+  subject_category_id?: number | null;
+  career_id?: number | null;
+  chairs?: string[] | null;
+  selective?: boolean;
+  subjectCategory?: {
+    id: number;
+    name: string;
+    career_id?: number | null;
+  } | null;
+};
+
+export type WebOpinion = {
+  id: number;
+  title: string;
+  description: string;
+  professor?: string | null;
+  created_at: string;
+  subject_id?: number | null;
+  subject?: {
+    id: number;
+    name: string;
+    career_id?: number | null;
+  } | null;
+  student?: {
+    id: number;
+    name?: string | null;
+    anonymous?: number | boolean;
+  } | null;
+};
+
+export type WebJobOffer = {
+  id: number;
+  title: string;
+  company: string | null;
+  location: string | null;
+  description: string | null;
+  url: string;
+  source: "google_jobs" | "linkedin" | "zonajobs" | "manual";
+  source_id: string | null;
+  faculty_ids: number[] | null;
+  created_at: string;
+};
+
+async function fetchJson<T>(
+  path: string,
+  opts: { facultyId?: number | null; auth?: boolean } = {},
+): Promise<T | null> {
+  try {
+    const headers: Record<string, string> = {
+      Accept: "application/json",
+    };
+    if (opts.facultyId) headers["x-faculty-id"] = String(opts.facultyId);
+    if (opts.auth && SERVICE_JWT) {
+      headers["Authorization"] = `Bearer ${SERVICE_JWT}`;
+    }
+    const res = await fetch(`${API_BASE}${path}`, {
+      headers,
+      // SSR calls shouldn't hang a page request — bail after 6s.
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  } catch (e) {
+    if (import.meta.env.DEV) {
+      console.warn(`ssr-api fetch failed for ${path}:`, (e as Error).message);
+    }
+    return null;
+  }
+}
+
+export async function fetchFaculties(): Promise<Faculty[]> {
+  const data = await fetchJson<Faculty[]>("/faculties");
+  return data ?? [];
+}
+
+export async function fetchFacultyById(id: number): Promise<Faculty | null> {
+  const list = await fetchFaculties();
+  return list.find((f) => f.id === id) ?? null;
+}
+
+export async function fetchCareersByFaculty(
+  facultyId: number,
+): Promise<Career[]> {
+  const data = await fetchJson<Career[] | { data: Career[] }>(
+    "/career/all/web",
+    { facultyId },
+  );
+  if (!data) return [];
+  return Array.isArray(data) ? data : data.data ?? [];
+}
+
+export async function fetchAllCareers(): Promise<Career[]> {
+  const data = await fetchJson<Career[] | { data: Career[] }>(
+    "/career/all/web",
+  );
+  if (!data) return [];
+  return Array.isArray(data) ? data : data.data ?? [];
+}
+
+export async function fetchCareerById(id: number): Promise<Career | null> {
+  const list = await fetchAllCareers();
+  return list.find((c) => c.id === id) ?? null;
+}
+
+export async function fetchAllSubjects(): Promise<Subject[]> {
+  const data = await fetchJson<Subject[] | { data: Subject[] }>(
+    "/subject/all/web",
+  );
+  if (!data) return [];
+  return Array.isArray(data) ? data : data.data ?? [];
+}
+
+export async function fetchSubjectById(id: number): Promise<Subject | null> {
+  const list = await fetchAllSubjects();
+  return list.find((s) => s.id === id) ?? null;
+}
+
+export type OpinionsQuery = {
+  limit?: number;
+  page?: number;
+  search?: string;
+  facultyId?: number;
+  careerId?: number;
+  subjectId?: number;
+};
+
+/**
+ * GET /opinion/all/web — public with rich filters. Returns up to `limit`
+ * opinions, newest first.
+ */
+export async function fetchOpinions(
+  q: OpinionsQuery = {},
+): Promise<WebOpinion[]> {
+  const params = new URLSearchParams();
+  if (q.limit) params.set("limit", String(q.limit));
+  if (q.page) params.set("page", String(q.page));
+  if (q.search) params.set("search", q.search);
+  if (q.facultyId) params.set("faculty_id", String(q.facultyId));
+  if (q.careerId) params.set("career_id", String(q.careerId));
+  if (q.subjectId) params.set("subject_id", String(q.subjectId));
+  const qs = params.toString() ? `?${params.toString()}` : "";
+  const data = await fetchJson<
+    | WebOpinion[]
+    | { data: WebOpinion[]; total?: number }
+  >(`/opinion/all/web${qs}`);
+  if (!data) return [];
+  return Array.isArray(data) ? data : data.data ?? [];
+}
+
+/**
+ * GET /job-offers — JWT-protected. Returns empty if SERVICE_JWT isn't
+ * configured. Pages that call this should render a graceful empty state.
+ */
+export async function fetchJobOffers(q: {
+  facultyId?: number;
+  page?: number;
+  perPage?: number;
+} = {}): Promise<WebJobOffer[]> {
+  if (!SERVICE_JWT) return [];
+  const params = new URLSearchParams();
+  params.set("active", "true");
+  params.set("page", String(q.page ?? 1));
+  params.set("per_page", String(q.perPage ?? 20));
+  if (q.facultyId) params.set("faculty_id", String(q.facultyId));
+  const data = await fetchJson<{ data: WebJobOffer[]; total?: number }>(
+    `/job-offers?${params.toString()}`,
+    { auth: true },
+  );
+  return data?.data ?? [];
+}

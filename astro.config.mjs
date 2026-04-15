@@ -12,6 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://muyapp.com',
   output: 'server',
   adapter: node({ mode: 'standalone' }),
   vite: {
