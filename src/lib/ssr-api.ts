@@ -243,7 +243,7 @@ export async function fetchJobOffers(q: {
   return data?.data ?? [];
 }
 
-/** GET /blog/posts — public list of published posts. */
+/** GET /blog — public list of published posts. */
 export async function fetchBlogPosts(q: {
   facultyId?: number;
   limit?: number;
@@ -257,18 +257,18 @@ export async function fetchBlogPosts(q: {
   const data = await fetchJson<{
     data: WebBlogPost[];
     total?: number;
-  }>(`/blog/posts?${params.toString()}`);
+  }>(`/blog?${params.toString()}`);
   return { data: data?.data ?? [], total: data?.total ?? 0 };
 }
 
-/** GET /blog/posts/:slug — public post detail + related. */
+/** GET /blog/:slug — public post detail + related. */
 export async function fetchBlogPost(
   slug: string,
 ): Promise<{ post: WebBlogPost; related: WebBlogPost[] } | null> {
   const data = await fetchJson<{
     post: WebBlogPost;
     related: WebBlogPost[];
-  }>(`/blog/posts/${encodeURIComponent(slug)}`);
+  }>(`/blog/${encodeURIComponent(slug)}`);
   if (!data?.post) return null;
   return data;
 }
