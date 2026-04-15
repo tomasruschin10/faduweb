@@ -1,6 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import WaitlistForm from "@/components/WaitlistForm.astro";
+import StoreBadges from "@/components/StoreBadges.astro";
 import { FACULTY_SLUGS, type FacultySlug } from "@/lib/faculty-slug";
 import {
   fetchOpinions,
@@ -181,6 +181,11 @@ const fmt = new Intl.NumberFormat("es-AR");
                   Explorar opiniones
                 </a>
               </div>
+
+              <div class="mt-6">
+                <StoreBadges />
+              </div>
+
               <div class="mt-10 flex flex-wrap gap-x-4 gap-y-2 text-sm text-neutral-600">
                 <span>
                   <span class="font-bold text-[#EB5E29]">
@@ -199,29 +204,38 @@ const fmt = new Intl.NumberFormat("es-AR");
             </div>
 
             <div class="relative flex justify-center">
-              <div class="absolute inset-0 translate-x-4 rotate-[4deg] rounded-[40px] bg-gradient-to-br from-[#EB5E29]/25 to-[#D85A30]/25 blur-3xl"></div>
-              <div class="relative w-72 overflow-hidden rounded-[36px] border border-neutral-200 bg-white shadow-2xl">
-                <div class="bg-gradient-to-br from-[#EB5E29] to-[#D85A30] p-6 text-white">
-                  <div class="text-xs uppercase opacity-80">Mi carrera</div>
-                  <div class="mt-1 text-4xl font-bold">14/34</div>
-                  <div class="text-xs opacity-80">materias aprobadas</div>
-                  <div class="mt-4 h-2 rounded-full bg-white/30">
-                    <div class="h-full w-[41%] rounded-full bg-white"></div>
-                  </div>
-                </div>
-                <div class="space-y-3 p-5">
-                  <div class="rounded-xl border border-neutral-200 p-3">
-                    <div class="text-xs uppercase text-neutral-500">Cursando</div>
-                    <div class="mt-1 text-sm font-semibold text-neutral-900">
-                      Diseño 3 · Teoría 2 · Historia 1
+              <div class="absolute inset-0 translate-x-4 rotate-[4deg] rounded-[48px] bg-gradient-to-br from-[#EB5E29]/25 to-[#D85A30]/25 blur-3xl"></div>
+
+              <!-- iPhone frame -->
+              <div class="iphone-frame relative">
+                <!-- bezel notch -->
+                <div class="iphone-notch"></div>
+                <!-- speaker / camera dots over the notch -->
+                <div class="iphone-camera"></div>
+                <!-- screen content -->
+                <div class="iphone-screen">
+                  <div class="bg-gradient-to-br from-[#EB5E29] to-[#D85A30] p-6 pt-10 text-white">
+                    <div class="text-xs uppercase opacity-80">Mi carrera</div>
+                    <div class="mt-1 text-4xl font-bold">14/34</div>
+                    <div class="text-xs opacity-80">materias aprobadas</div>
+                    <div class="mt-4 h-2 rounded-full bg-white/30">
+                      <div class="h-full w-[41%] rounded-full bg-white"></div>
                     </div>
                   </div>
-                  <div class="rounded-xl bg-orange-50 p-3">
-                    <div class="text-xs uppercase text-orange-700">Próximo evento</div>
-                    <div class="mt-1 text-sm font-semibold text-neutral-900">
-                      Parcial Teoría 2
+                  <div class="space-y-3 p-5">
+                    <div class="rounded-xl border border-neutral-200 p-3">
+                      <div class="text-xs uppercase text-neutral-500">Cursando</div>
+                      <div class="mt-1 text-sm font-semibold text-neutral-900">
+                        Diseño 3 · Teoría 2 · Historia 1
+                      </div>
                     </div>
-                    <div class="text-xs text-neutral-500">En 3 días</div>
+                    <div class="rounded-xl bg-orange-50 p-3">
+                      <div class="text-xs uppercase text-orange-700">Próximo evento</div>
+                      <div class="mt-1 text-sm font-semibold text-neutral-900">
+                        Parcial Teoría 2
+                      </div>
+                      <div class="text-xs text-neutral-500">En 3 días</div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -483,16 +497,20 @@ const fmt = new Intl.NumberFormat("es-AR");
           </p>
           <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
-              href="/download"
+              href="https://apps.apple.com/app/id1642521024"
+              target="_blank"
+              rel="noopener"
               class="inline-flex items-center justify-center rounded-2xl bg-[#EB5E29] px-8 py-4 font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:bg-[#D85A30]"
             >
               App Store
             </a>
             <a
-              href="/download"
+              href="https://play.google.com/store/apps/details?id=dev.millionsolutions.faduapp"
+              target="_blank"
+              rel="noopener"
               class="inline-flex items-center justify-center rounded-2xl border border-neutral-300 bg-white px-8 py-4 font-semibold text-neutral-900 transition hover:border-neutral-400"
             >
-              Android (pronto)
+              Google Play
             </a>
           </div>
         </div>
@@ -540,11 +558,12 @@ const fmt = new Intl.NumberFormat("es-AR");
           </div>
 
           <div>
-            <WaitlistForm
-              variant="hero"
-              title="¿Usás Android?"
-              subtitle="Dejá tu email y te avisamos cuando esté lista."
-            />
+            <div class="text-xs font-semibold uppercase text-neutral-500">
+              Descargá la app
+            </div>
+            <div class="mt-4">
+              <StoreBadges />
+            </div>
           </div>
         </div>
 
@@ -560,3 +579,48 @@ const fmt = new Intl.NumberFormat("es-AR");
     </footer>
   </main>
 </Layout>
+
+<style>
+  /* iPhone frame for the hero mockup */
+  .iphone-frame {
+    width: 290px;
+    padding: 12px;
+    background: #0f172a;
+    border-radius: 46px;
+    box-shadow:
+      0 0 0 2px #1e293b,
+      0 25px 60px -15px rgba(15, 23, 42, 0.6),
+      0 10px 30px -10px rgba(235, 94, 41, 0.25);
+  }
+  .iphone-notch {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 26px;
+    background: #0f172a;
+    border-radius: 0 0 18px 18px;
+    z-index: 10;
+  }
+  .iphone-camera {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-28px);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #1e293b;
+    box-shadow:
+      40px 0 0 0 #111827,
+      40px 0 0 1px #1f2937;
+    z-index: 11;
+  }
+  .iphone-screen {
+    position: relative;
+    overflow: hidden;
+    border-radius: 34px;
+    background: #ffffff;
+  }
+</style>
