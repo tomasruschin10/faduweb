@@ -1,19 +1,24 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import WaitlistForm from "@/components/WaitlistForm.astro";
 import { FACULTY_SLUGS } from "@/lib/faculty-slug";
 import {
   fetchOpinions,
   fetchJobOffers,
+  fetchBlogPosts,
   type WebOpinion,
   type WebJobOffer,
+  type WebBlogPost,
 } from "@/lib/ssr-api";
 
 export const prerender = false;
 
-const [recentOpinions, recentOffers] = await Promise.all([
+const [recentOpinions, recentOffers, recentPostsRes] = await Promise.all([
   fetchOpinions({ limit: 6 }),
-  fetchJobOffers({ perPage: 4 }),
+  fetchJobOffers({ limit: 4 }),
+  fetchBlogPosts({ limit: 3 }),
 ]);
+const recentPosts = recentPostsRes.data;
 
 const featuredFaculties = FACULTY_SLUGS.slice(0, 6);
 
@@ -345,6 +350,54 @@ const features: {
       </section>
     )}
 
+    <!-- ÚLTIMOS ARTÍCULOS -->
+    {recentPosts.length > 0 && (
+      <section class="bg-white py-20">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span class="text-sm font-semibold uppercase tracking-wide text-[#EB5E29]">
+                Blog
+              </span>
+              <h2 class="mt-2 text-3xl font-bold text-neutral-900 md:text-4xl">
+                Últimos artículos.
+              </h2>
+            </div>
+            <a href="/blog" class="text-sm font-semibold text-[#EB5E29] hover:underline">
+              Ver todos →
+            </a>
+          </div>
+
+          <div class="mt-10 grid gap-5 md:grid-cols-3">
+            {recentPosts.map((post: WebBlogPost) => (
+              <a
+                href={`/blog/${post.slug}`}
+                class="group block overflow-hidden rounded-2xl border border-neutral-200 bg-white transition hover:border-[#EB5E29]/50 hover:shadow-md"
+              >
+                {post.cover_image_url ? (
+                  <img src={post.cover_image_url} alt={post.title} class="h-40 w-full object-cover" loading="lazy" />
+                ) : (
+                  <div class="flex h-40 w-full items-center justify-center bg-gradient-to-br from-[#EB5E29] to-[#D85A30]">
+                    <span class="text-xl font-bold text-white">Muy App</span>
+                  </div>
+                )}
+                <div class="p-5">
+                  <h3 class="line-clamp-2 text-base font-semibold text-neutral-900 group-hover:text-[#EB5E29]">
+                    {post.title}
+                  </h3>
+                  {post.excerpt && (
+                    <p class="mt-2 line-clamp-2 text-sm text-neutral-600">
+                      {post.excerpt}
+                    </p>
+                  )}
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
     <!-- CTA FINAL -->
     <section class="bg-gradient-to-br from-[#EB5E29] to-[#D85A30] py-20 text-white">
       <div class="mx-auto max-w-4xl px-6 text-center">
@@ -396,6 +449,14 @@ const features: {
               ))}
             </ul>
           </div>
+        </div>
+
+        <div class="mt-12 border-t border-neutral-800 pt-10">
+          <WaitlistForm
+            variant="footer"
+            title="¿Usás Android? Dejá tu email"
+            subtitle="Te avisamos apenas Muy App esté disponible para Android."
+          />
         </div>
         <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-neutral-800 pt-8 text-xs text-neutral-500 md:flex-row">
           <div>© {new Date().getFullYear()} Muy App — Hecho por estudiantes UBA</div>

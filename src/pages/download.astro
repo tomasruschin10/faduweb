@@ -1,5 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import WaitlistForm from "@/components/WaitlistForm.astro";
 
 export const prerender = false;
 
@@ -36,16 +37,12 @@ if (isIOS) {
         </p>
 
         {isAndroid ? (
-          <div class="mt-8 inline-flex items-center gap-3 rounded-2xl border border-orange-200 bg-orange-50 px-5 py-4 text-left">
-            <svg class="h-6 w-6 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <div>
-              <p class="font-semibold text-neutral-900">Próximamente en Android</p>
-              <p class="text-sm text-neutral-600">
-                Estamos terminando la versión. Dejanos tu mail y te avisamos apenas esté lista.
-              </p>
-            </div>
+          <div class="mt-8">
+            <WaitlistForm
+              variant="hero"
+              title="Muy App para Android viene pronto"
+              subtitle="Dejá tu email y te avisamos cuando esté disponible."
+            />
           </div>
         ) : (
           <div class="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center md:justify-start">

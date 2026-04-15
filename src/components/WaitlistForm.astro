@@ -1,0 +1,164 @@
+---
+interface Props {
+  variant?: "hero" | "footer";
+  title?: string;
+  subtitle?: string;
+}
+
+const { variant = "footer", title, subtitle } = Astro.props as Props;
+const isHero = variant === "hero";
+const formId = `waitlist-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<div
+  class:list={[
+    "waitlist-form",
+    isHero ? "waitlist-hero" : "waitlist-footer",
+  ]}
+>
+  {title && (
+    <h3 class="waitlist-title">{title}</h3>
+  )}
+  {subtitle && (
+    <p class="waitlist-subtitle">{subtitle}</p>
+  )}
+  <form id={formId} class="waitlist-inner">
+    <input
+      type="email"
+      name="email"
+      placeholder="tu@email.com"
+      required
+      class="waitlist-input"
+      autocomplete="email"
+    />
+    <button type="submit" class="waitlist-submit">Avisame</button>
+  </form>
+  <div class="waitlist-msg" data-role="msg"></div>
+</div>
+
+<style>
+  .waitlist-form {
+    width: 100%;
+    max-width: 520px;
+  }
+  .waitlist-hero {
+    background: rgba(235, 94, 41, 0.08);
+    border: 1px solid rgba(235, 94, 41, 0.25);
+    border-radius: 18px;
+    padding: 22px;
+  }
+  .waitlist-footer {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .waitlist-title {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #111;
+  }
+  .waitlist-footer .waitlist-title {
+    color: #fff;
+  }
+  .waitlist-subtitle {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.4;
+  }
+  .waitlist-footer .waitlist-subtitle {
+    color: #b3b3b3;
+  }
+  .waitlist-inner {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .waitlist-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 14px;
+    background: #fff;
+    color: #111;
+  }
+  .waitlist-input:focus {
+    outline: none;
+    border-color: #eb5e29;
+  }
+  .waitlist-submit {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 12px;
+    background: #eb5e29;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 120ms ease;
+  }
+  .waitlist-submit:hover {
+    background: #d85a30;
+  }
+  .waitlist-submit:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .waitlist-msg {
+    margin-top: 10px;
+    font-size: 12px;
+    min-height: 16px;
+  }
+  .waitlist-msg[data-state="ok"] {
+    color: #0f6e56;
+  }
+  .waitlist-msg[data-state="err"] {
+    color: #a32d2d;
+  }
+  .waitlist-footer .waitlist-msg[data-state="ok"] {
+    color: #7ee7c7;
+  }
+</style>
+
+<script define:vars={{ formId }}>
+  const form = document.getElementById(formId);
+  if (form) {
+    const msg = form.parentElement?.querySelector('[data-role="msg"]');
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = form.querySelector('input[name="email"]');
+      const btn = form.querySelector('button[type="submit"]');
+      const email = String(input?.value || "").trim();
+      if (!email) return;
+      if (btn) btn.disabled = true;
+      if (msg) {
+        msg.textContent = "Enviando…";
+        msg.removeAttribute("data-state");
+      }
+      try {
+        const res = await fetch("/api/android-waitlist", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error || "error");
+        if (msg) {
+          msg.textContent = "¡Listo! Te avisamos apenas esté.";
+          msg.setAttribute("data-state", "ok");
+        }
+        input.value = "";
+      } catch (err) {
+        if (msg) {
+          msg.textContent = "No pudimos registrarte. Probá de nuevo.";
+          msg.setAttribute("data-state", "err");
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  }
+</script>

@@ -1,49 +1,199 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import BlogView from '@/components/blog/BlogView';
-import { getPosts, getCategories } from '@/services/blog.service';
+import Layout from "@/layouts/Layout.astro";
+import { FACULTY_SLUGS, getFacultySlugById } from "@/lib/faculty-slug";
+import {
+  fetchBlogPosts,
+  type WebBlogPost,
+} from "@/lib/ssr-api";
 
-let urlObj = null;
-try {
-  urlObj = typeof Astro.url === 'object' && Astro.url ? Astro.url : (() => {
-    const req = Astro.request;
-    const host = req?.headers && typeof req.headers.get === 'function' ? req.headers.get('host') : 'localhost';
-    const base = `http://${host}`;
-    const raw = typeof req?.url === 'string' && req.url ? req.url : (req?.path || '/');
-    const full = raw.startsWith('http') ? raw : `${base}${raw}`;
-    return new URL(full);
-  })();
-} catch (e) {
-  urlObj = null;
+export const prerender = false;
+
+const url = new URL(Astro.request.url);
+const facultyParam = url.searchParams.get("facultad");
+const pageParam = Number(url.searchParams.get("page") || "1");
+const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
+const perPage = 12;
+
+const facultySlug = facultyParam
+  ? FACULTY_SLUGS.find((f) => f.slug === facultyParam)
+  : undefined;
+const facultyId = facultySlug?.id;
+
+const { data: posts, total } = await fetchBlogPosts({
+  facultyId,
+  limit: perPage,
+  offset: (page - 1) * perPage,
+});
+
+function formatDate(iso?: string | null): string {
+  if (!iso) return "";
+  return new Date(iso).toLocaleDateString("es-AR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 }
 
-const canonical = urlObj && urlObj.href ? urlObj.href : (typeof Astro.request !== 'undefined' && Astro.request?.url) ? Astro.request.url : '/blog';
-const description = 'Entradas y novedades del blog de MuyFadu sobre opiniones estudiantiles, materias y carreras.';
-
-// server-side initial posts to avoid CORS in dev — respect incoming querystring for filters/pagination
-const initial = await (async () => {
-  try {
-    // determine incoming URL and search params (we built `urlObj` above)
-    const u = urlObj || (typeof Astro.request !== 'undefined' && Astro.request?.url ? new URL(Astro.request.url, 'http://localhost') : null);
-    const sp = u ? u.searchParams : new URL('http://localhost').searchParams;
-    const page = Number(sp.get('page') || '1');
-    const search = sp.get('search') || '';
-    const categoriesParam = sp.get('categories') || '';
-    const categories = categoriesParam ? Number(categoriesParam) : undefined;
-    const after = sp.get('after') || undefined;
-    const before = sp.get('before') || undefined;
-
-    const postsRes = await getPosts(10, page, search, categories, after, before);
-    const catsRes = await getCategories();
-    return { posts: postsRes.data || [], total: postsRes.total || 0, categories: catsRes || [] };
-  } catch (e) {
-    return { posts: [], total: 0, categories: [], error: String(e) };
-  }
-})();
+function buildHref(nextPage: number): string {
+  const params = new URLSearchParams();
+  if (facultySlug?.slug) params.set("facultad", facultySlug.slug);
+  params.set("page", String(nextPage));
+  return `/blog?${params.toString()}`;
+}
 ---
 
-<Layout title="Blog - MuyFadu" description={description} url={canonical}>
-  <main>
-    <BlogView client:load initialPosts={initial.posts} initialTotal={initial.total} initialCategories={initial.categories} />
+<Layout
+  title={`Blog Muy App${facultySlug ? ` — ${facultySlug.shortName}` : ""}`}
+  description="Guías, consejos y novedades para estudiantes de la UBA. Cómo cursar, cómo inscribirte, plan de estudios y más."
+  url="https://muyapp.com/blog"
+>
+  <main class="bg-white">
+    <!-- HERO -->
+    <section class="bg-gradient-to-br from-orange-50 via-white to-orange-50 py-14">
+      <div class="mx-auto max-w-6xl px-6">
+        <nav class="text-xs text-neutral-500">
+          <a href="/" class="hover:text-[#EB5E29]">Inicio</a>
+          <span class="mx-2">›</span>
+          <span class="text-neutral-900">Blog</span>
+        </nav>
+        <h1 class="mt-6 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Blog Muy App
+        </h1>
+        <p class="mt-4 max-w-2xl text-neutral-600">
+          Guías, consejos y novedades para estudiantes de la UBA.
+        </p>
+      </div>
+    </section>
+
+    <!-- FILTROS -->
+    <section class="border-b border-neutral-200 bg-white py-6">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/blog"
+            class:list={[
+              "rounded-full border px-4 py-2 text-sm font-medium transition",
+              !facultyId
+                ? "border-[#EB5E29] bg-[#EB5E29] text-white"
+                : "border-neutral-200 bg-white text-neutral-700 hover:border-[#EB5E29]/50",
+            ]}
+          >
+            Todos
+          </a>
+          {FACULTY_SLUGS.map((f) => (
+            <a
+              href={`/blog?facultad=${f.slug}`}
+              class:list={[
+                "rounded-full border px-4 py-2 text-sm font-medium transition",
+                facultyId === f.id
+                  ? "border-[#EB5E29] bg-[#EB5E29] text-white"
+                  : "border-neutral-200 bg-white text-neutral-700 hover:border-[#EB5E29]/50",
+              ]}
+            >
+              {f.shortName}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTA -->
+    <section class="bg-neutral-50 py-14">
+      <div class="mx-auto max-w-6xl px-6">
+        {posts.length === 0 ? (
+          <div class="rounded-2xl border border-dashed border-neutral-300 bg-white p-10 text-center">
+            <div class="text-sm font-semibold text-neutral-900">
+              Todavía no hay artículos {facultySlug ? `de ${facultySlug.shortName}` : "publicados"}.
+            </div>
+            <p class="mx-auto mt-2 max-w-md text-sm text-neutral-500">
+              Estamos escribiendo, volvé pronto.
+            </p>
+          </div>
+        ) : (
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post: WebBlogPost) => {
+              const facultyBadge = post.faculty_id
+                ? getFacultySlugById(post.faculty_id)
+                : null;
+              return (
+                <a
+                  href={`/blog/${post.slug}`}
+                  class="group block overflow-hidden rounded-2xl border border-neutral-200 bg-white transition hover:border-[#EB5E29]/50 hover:shadow-md"
+                >
+                  {post.cover_image_url ? (
+                    <img
+                      src={post.cover_image_url}
+                      alt={post.title}
+                      class="h-48 w-full object-cover"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div class="flex h-48 w-full items-center justify-center bg-gradient-to-br from-[#EB5E29] to-[#D85A30]">
+                      <span class="text-2xl font-bold text-white">Muy App</span>
+                    </div>
+                  )}
+                  <div class="p-5">
+                    {facultyBadge && (
+                      <span class="inline-block rounded-full bg-orange-100 px-2 py-1 text-xs font-semibold text-orange-700">
+                        {facultyBadge.shortName}
+                      </span>
+                    )}
+                    <h2 class="mt-3 line-clamp-2 text-lg font-semibold text-neutral-900 group-hover:text-[#EB5E29]">
+                      {post.title}
+                    </h2>
+                    {post.excerpt && (
+                      <p class="mt-2 line-clamp-3 text-sm text-neutral-600">
+                        {post.excerpt}
+                      </p>
+                    )}
+                    <div class="mt-4 flex items-center justify-between text-xs text-neutral-500">
+                      <span>{post.author}</span>
+                      <span>{formatDate(post.published_at || post.created_at)}</span>
+                    </div>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        )}
+
+        {total > perPage && (
+          <div class="mt-10 flex justify-center gap-3">
+            {page > 1 && (
+              <a
+                href={buildHref(page - 1)}
+                class="rounded-xl border border-neutral-200 bg-white px-5 py-3 text-sm font-semibold text-neutral-700 hover:border-[#EB5E29]/50"
+              >
+                ‹ Anterior
+              </a>
+            )}
+            {page * perPage < total && (
+              <a
+                href={buildHref(page + 1)}
+                class="rounded-xl border border-neutral-200 bg-white px-5 py-3 text-sm font-semibold text-neutral-700 hover:border-[#EB5E29]/50"
+              >
+                Siguiente ›
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="bg-gradient-to-br from-[#EB5E29] to-[#D85A30] py-16 text-white">
+      <div class="mx-auto max-w-4xl px-6 text-center">
+        <h2 class="text-3xl font-bold">Descargá Muy App</h2>
+        <p class="mx-auto mt-3 max-w-xl text-white/90">
+          Todo lo del blog, más tu progreso, opiniones, materiales y calendario.
+        </p>
+        <a
+          href="/download"
+          class="mt-8 inline-flex items-center justify-center rounded-2xl bg-white px-8 py-4 font-semibold text-[#EB5E29] shadow-lg transition hover:bg-neutral-100"
+        >
+          Descargar gratis
+        </a>
+      </div>
+    </section>
   </main>
 </Layout>

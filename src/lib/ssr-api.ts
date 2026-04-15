@@ -78,6 +78,23 @@ export type WebJobOffer = {
   created_at: string;
 };
 
+export type WebBlogPost = {
+  id: number;
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  content: string;
+  cover_image_url: string | null;
+  faculty_id: number | null;
+  author: string;
+  status: "draft" | "published";
+  published_at: string | null;
+  created_at: string;
+  updated_at: string | null;
+  seo_title: string | null;
+  seo_description: string | null;
+};
+
 async function fetchJson<T>(
   path: string,
   opts: { facultyId?: number | null; auth?: boolean } = {},
@@ -185,23 +202,51 @@ export async function fetchOpinions(
 }
 
 /**
- * GET /job-offers — JWT-protected. Returns empty if SERVICE_JWT isn't
- * configured. Pages that call this should render a graceful empty state.
+ * GET /job-offers/web — public variant with offset/limit pagination.
  */
 export async function fetchJobOffers(q: {
   facultyId?: number;
-  page?: number;
+  limit?: number;
+  offset?: number;
+  /** legacy alias for perPage from pre-public-endpoint callers */
   perPage?: number;
 } = {}): Promise<WebJobOffer[]> {
-  if (!SERVICE_JWT) return [];
   const params = new URLSearchParams();
-  params.set("active", "true");
-  params.set("page", String(q.page ?? 1));
-  params.set("per_page", String(q.perPage ?? 20));
+  params.set("limit", String(q.limit ?? q.perPage ?? 20));
+  params.set("offset", String(q.offset ?? 0));
   if (q.facultyId) params.set("faculty_id", String(q.facultyId));
   const data = await fetchJson<{ data: WebJobOffer[]; total?: number }>(
-    `/job-offers?${params.toString()}`,
-    { auth: true },
+    `/job-offers/web?${params.toString()}`,
   );
   return data?.data ?? [];
+}
+
+/** GET /blog/posts — public list of published posts. */
+export async function fetchBlogPosts(q: {
+  facultyId?: number;
+  limit?: number;
+  offset?: number;
+} = {}): Promise<{ data: WebBlogPost[]; total: number }> {
+  const params = new URLSearchParams();
+  params.set("status", "published");
+  params.set("limit", String(q.limit ?? 10));
+  params.set("offset", String(q.offset ?? 0));
+  if (q.facultyId) params.set("faculty_id", String(q.facultyId));
+  const data = await fetchJson<{
+    data: WebBlogPost[];
+    total?: number;
+  }>(`/blog/posts?${params.toString()}`);
+  return { data: data?.data ?? [], total: data?.total ?? 0 };
+}
+
+/** GET /blog/posts/:slug — public post detail + related. */
+export async function fetchBlogPost(
+  slug: string,
+): Promise<{ post: WebBlogPost; related: WebBlogPost[] } | null> {
+  const data = await fetchJson<{
+    post: WebBlogPost;
+    related: WebBlogPost[];
+  }>(`/blog/posts/${encodeURIComponent(slug)}`);
+  if (!data?.post) return null;
+  return data;
 }
