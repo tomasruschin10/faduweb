@@ -4,7 +4,6 @@ import { marked } from "marked";
 import { fetchBlogPost, type WebBlogPost } from "@/lib/ssr-api";
 import { getFacultySlugById } from "@/lib/faculty-slug";
 
-export const prerender = false;
 
 const { slug } = Astro.params as { slug: string };
 const data = slug ? await fetchBlogPost(slug) : null;

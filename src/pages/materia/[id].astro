@@ -8,7 +8,6 @@ import {
 } from "@/lib/ssr-api";
 import { getFacultySlugById } from "@/lib/faculty-slug";
 
-export const prerender = false;
 
 const { id } = Astro.params as { id: string };
 const subjectId = Number(id);

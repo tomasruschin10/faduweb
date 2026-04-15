@@ -9,7 +9,6 @@ import {
   type WebJobOffer,
 } from "@/lib/ssr-api";
 
-export const prerender = false;
 
 const { slug } = Astro.params as { slug: string };
 const faculty = slug ? getFacultyBySlug(slug) : undefined;

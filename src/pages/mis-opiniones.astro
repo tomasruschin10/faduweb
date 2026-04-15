@@ -10,7 +10,6 @@ import {
   type WebOpinion,
 } from "@/lib/ssr-api";
 
-export const prerender = false;
 
 const url = new URL(Astro.request.url);
 const facultyParam = url.searchParams.get("facultad");
