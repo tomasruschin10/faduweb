@@ -1,28 +1,82 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import WaitlistForm from "@/components/WaitlistForm.astro";
-import { FACULTY_SLUGS } from "@/lib/faculty-slug";
+import { FACULTY_SLUGS, type FacultySlug } from "@/lib/faculty-slug";
 import {
   fetchOpinions,
+  fetchOpinionsMeta,
   fetchJobOffers,
   fetchBlogPosts,
+  fetchAllCareers,
   type WebOpinion,
   type WebJobOffer,
   type WebBlogPost,
+  type Career,
 } from "@/lib/ssr-api";
 
 export const prerender = false;
 
-const [recentOpinions, recentOffers, recentPostsRes] = await Promise.all([
+// Featured faculties in the order we want on the landing.
+const featuredFaculties: FacultySlug[] = [
+  FACULTY_SLUGS.find((f) => f.slug === "fadu")!,
+  FACULTY_SLUGS.find((f) => f.slug === "economicas")!,
+  FACULTY_SLUGS.find((f) => f.slug === "derecho")!,
+  FACULTY_SLUGS.find((f) => f.slug === "ingenieria")!,
+  FACULTY_SLUGS.find((f) => f.slug === "medicina")!,
+  FACULTY_SLUGS.find((f) => f.slug === "exactas")!,
+].filter(Boolean) as FacultySlug[];
+
+// Fetch everything in parallel: recent opinions, jobs, blog posts,
+// all careers (grouped by faculty for the facultad cards), and the
+// total opinions count for the hero stat.
+const [
+  recentOpinions,
+  recentOffers,
+  recentPostsRes,
+  allCareers,
+  totalOpinionsMeta,
+  ...perFacultyOpinions
+] = await Promise.all([
   fetchOpinions({ limit: 6 }),
   fetchJobOffers({ limit: 4 }),
   fetchBlogPosts({ limit: 3 }),
+  fetchAllCareers(),
+  fetchOpinionsMeta({ limit: 1 }),
+  ...featuredFaculties.map((f) =>
+    fetchOpinionsMeta({ facultyId: f.id, limit: 1 }),
+  ),
 ]);
 const recentPosts = recentPostsRes.data;
 
-const featuredFaculties = FACULTY_SLUGS.slice(0, 6);
+// Career count per faculty — group allCareers by faculty_id.
+const careersByFaculty = new Map<number, Career[]>();
+for (const c of allCareers) {
+  if (!c.faculty_id) continue;
+  if (!careersByFaculty.has(c.faculty_id))
+    careersByFaculty.set(c.faculty_id, []);
+  careersByFaculty.get(c.faculty_id)!.push(c);
+}
 
-function previewText(input: string | null | undefined, max = 140): string {
+// Build faculty cards with real stats.
+const facultyCards = featuredFaculties.map((f, i) => {
+  const careers = careersByFaculty.get(f.id) ?? [];
+  const meta = perFacultyOpinions[i] ?? { total: 0 };
+  return {
+    ...f,
+    careerCount: careers.length,
+    opinionCount: meta.total,
+  };
+});
+
+// Hero stats. Total users and average rating are hardcoded (stats
+// endpoint is JWT-protected). Opinion total comes from the real meta.
+const heroStats = {
+  users: 14590,
+  opinions: totalOpinionsMeta.total || 0,
+  faculties: FACULTY_SLUGS.length,
+};
+
+function previewText(input: string | null | undefined, max = 160): string {
   if (!input) return "";
   const clean = input.replace(/\s+/g, " ").trim();
   return clean.length > max ? `${clean.slice(0, max)}…` : clean;
@@ -43,128 +97,134 @@ function sourceBadge(
   }
 }
 
-const features: {
-  title: string;
-  description: string;
-  icon: string;
-}[] = [
-  {
-    title: "Tu progreso",
-    description:
-      "Llevá tus materias aprobadas y cursando, tu promedio y cuánto te falta para recibirte.",
-    icon: "trending",
-  },
-  {
-    title: "Opiniones de cátedras",
-    description:
-      "Leé qué piensan otros estudiantes de cada cátedra antes de inscribirte.",
-    icon: "chat",
-  },
-  {
-    title: "Materiales y apuntes",
-    description:
-      "Resúmenes, finales y apuntes colaborativos organizados por materia.",
-    icon: "folder",
-  },
-  {
-    title: "Calendario académico",
-    description:
-      "Fechas clave de inscripciones, parciales y finales para no perderte nada.",
-    icon: "calendar",
-  },
-  {
-    title: "Ofertas laborales",
-    description:
-      "Trabajos para estudiantes filtrados por tu carrera desde Google Jobs, LinkedIn y ZonaJobs.",
-    icon: "briefcase",
-  },
-  {
-    title: "UBA AI",
-    description:
-      "Un asistente de IA que responde preguntas sobre la facu y te ayuda a estudiar.",
-    icon: "sparkles",
-  },
+function relativeTime(iso?: string): string {
+  if (!iso) return "";
+  const ms = Date.now() - new Date(iso).getTime();
+  const d = Math.floor(ms / 86400000);
+  if (d <= 0) return "Hoy";
+  if (d === 1) return "Hace 1 día";
+  if (d < 7) return `Hace ${d} días`;
+  if (d < 30) return `Hace ${Math.floor(d / 7)} sem`;
+  return `Hace ${Math.floor(d / 30)} m`;
+}
+
+function readingTime(content?: string): string {
+  if (!content) return "3 min";
+  const words = content.replace(/\s+/g, " ").trim().split(" ").length;
+  const minutes = Math.max(1, Math.round(words / 220));
+  return `${minutes} min de lectura`;
+}
+
+function initialsFor(input?: string | null): string {
+  if (!input) return "??";
+  const parts = input.trim().split(/\s+/).slice(0, 2);
+  return parts.map((p) => p[0]?.toUpperCase() ?? "").join("") || "??";
+}
+
+// Deterministic palette for opinion avatars based on faculty/subject name.
+const AVATAR_PALETTES: { bg: string; fg: string }[] = [
+  { bg: "#FCE7DC", fg: "#EB5E29" },
+  { bg: "#E6F1FB", fg: "#185FA5" },
+  { bg: "#E1F5EE", fg: "#0F6E56" },
+  { bg: "#FAEEDA", fg: "#854F0B" },
+  { bg: "#EEEDFE", fg: "#5B4BDB" },
+  { bg: "#FCEBEB", fg: "#A32D2D" },
 ];
+function avatarPalette(seed?: string | null) {
+  if (!seed) return AVATAR_PALETTES[0];
+  let h = 0;
+  for (let i = 0; i < seed.length; i++) h = (h + seed.charCodeAt(i)) % 100000;
+  return AVATAR_PALETTES[h % AVATAR_PALETTES.length];
+}
+
+const fmt = new Intl.NumberFormat("es-AR");
 ---
 
 <Layout
-  title="Muy App — Tu compañero universitario UBA"
-  description="Seguí tu progreso, leé opiniones de cátedras, encontrá materiales y ofertas laborales. La app gratis para estudiantes de la UBA."
+  title="Muy App — La comunidad de estudiantes UBA"
+  description="Opiniones de cátedras, materiales, ofertas laborales, calendario académico y más. Todo lo que necesitás para tu carrera en la UBA."
   url="https://muyapp.com/"
   image="https://muyapp.com/logo.png"
 >
   <main class="bg-white">
-    <!-- HERO -->
-    <section class="relative overflow-hidden">
-      <div class="absolute inset-0 -z-10 bg-gradient-to-br from-orange-50 via-white to-orange-50"></div>
-      <div class="mx-auto max-w-6xl px-6 py-16 md:py-24">
-        <div class="grid items-center gap-12 md:grid-cols-2">
-          <div>
-            <span class="inline-block rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-orange-700">
-              Gratis para estudiantes UBA
-            </span>
-            <h1 class="mt-5 text-4xl font-bold leading-tight text-neutral-900 md:text-6xl">
-              Tu compañero
-              <span class="text-[#EB5E29]">universitario.</span>
-            </h1>
-            <p class="mt-6 max-w-xl text-lg text-neutral-600">
-              Progreso, opiniones, materiales y más para estudiantes de la UBA.
-              Hecha por estudiantes, usada por más de 14.000.
-            </p>
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a
-                href="/download"
-                class="inline-flex items-center justify-center rounded-2xl bg-[#EB5E29] px-7 py-4 font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:bg-[#D85A30]"
-              >
-                Descargar gratis
-              </a>
-              <a
-                href="#features"
-                class="inline-flex items-center justify-center rounded-2xl border border-neutral-200 bg-white px-7 py-4 font-semibold text-neutral-900 transition hover:border-neutral-300"
-              >
-                Ver qué hace
-              </a>
+    <!-- 1. HERO -->
+    <section class="px-4 pt-10 pb-16 md:pt-14 md:pb-20">
+      <div class="mx-auto max-w-6xl">
+        <div class="rounded-3xl bg-[#FFF6F1] px-6 py-14 md:px-14 md:py-20">
+          <div class="grid items-center gap-12 md:grid-cols-2">
+            <div>
+              <h1 class="text-4xl font-bold leading-tight text-neutral-900 md:text-5xl lg:text-6xl">
+                La comunidad de
+                <span class="text-[#EB5E29]">estudiantes UBA</span>
+              </h1>
+              <p class="mt-6 max-w-xl text-lg text-neutral-600">
+                Opiniones de cátedras, materiales, ofertas laborales,
+                calendario académico y más. Todo lo que necesitás para tu
+                carrera.
+              </p>
+              <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <a
+                  href="/download"
+                  class="inline-flex items-center justify-center rounded-2xl bg-[#EB5E29] px-7 py-4 font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:bg-[#D85A30]"
+                >
+                  Descargar gratis
+                </a>
+                <a
+                  href="/mis-opiniones"
+                  class="inline-flex items-center justify-center rounded-2xl border border-neutral-200 bg-white px-7 py-4 font-semibold text-neutral-900 transition hover:border-neutral-300"
+                >
+                  Explorar opiniones
+                </a>
+              </div>
+              <div class="mt-10 flex flex-wrap gap-x-4 gap-y-2 text-sm text-neutral-600">
+                <span>
+                  <span class="font-bold text-[#EB5E29]">
+                    {fmt.format(heroStats.users)}
+                  </span>{" "}
+                  estudiantes
+                </span>
+                <span class="text-neutral-400">·</span>
+                <span>
+                  <span class="font-bold text-[#EB5E29]">
+                    {fmt.format(heroStats.opinions || 5162)}
+                  </span>{" "}
+                  opiniones
+                </span>
+                <span class="text-neutral-400">·</span>
+                <span>
+                  <span class="font-bold text-[#EB5E29]">
+                    {heroStats.faculties}
+                  </span>{" "}
+                  facultades
+                </span>
+              </div>
             </div>
-            <div class="mt-10 flex gap-10 text-sm text-neutral-500">
-              <div>
-                <div class="text-2xl font-bold text-neutral-900">14k+</div>
-                <div>usuarios</div>
-              </div>
-              <div>
-                <div class="text-2xl font-bold text-neutral-900">10</div>
-                <div>facultades</div>
-              </div>
-              <div>
-                <div class="text-2xl font-bold text-neutral-900">4,9</div>
-                <div>⭐ promedio</div>
-              </div>
-            </div>
-          </div>
 
-          <div class="relative flex justify-center">
-            <div class="absolute inset-0 translate-x-4 rotate-[4deg] rounded-[40px] bg-gradient-to-br from-[#EB5E29]/30 to-[#D85A30]/30 blur-3xl"></div>
-            <div class="relative w-72 overflow-hidden rounded-[36px] border border-neutral-200 bg-white shadow-2xl">
-              <div class="bg-gradient-to-br from-[#EB5E29] to-[#D85A30] p-6 text-white">
-                <div class="text-xs uppercase opacity-80">Mi carrera</div>
-                <div class="mt-1 text-4xl font-bold">14/34</div>
-                <div class="text-xs opacity-80">materias aprobadas</div>
-                <div class="mt-4 h-2 rounded-full bg-white/30">
-                  <div class="h-full w-[41%] rounded-full bg-white"></div>
-                </div>
-              </div>
-              <div class="space-y-3 p-5">
-                <div class="rounded-xl border border-neutral-200 p-3">
-                  <div class="text-xs uppercase text-neutral-500">Cursando</div>
-                  <div class="mt-1 text-sm font-semibold text-neutral-900">
-                    Diseño 3 · Teoría 2 · Historia 1
+            <div class="relative flex justify-center">
+              <div class="absolute inset-0 translate-x-4 rotate-[4deg] rounded-[40px] bg-gradient-to-br from-[#EB5E29]/25 to-[#D85A30]/25 blur-3xl"></div>
+              <div class="relative w-72 overflow-hidden rounded-[36px] border border-neutral-200 bg-white shadow-2xl">
+                <div class="bg-gradient-to-br from-[#EB5E29] to-[#D85A30] p-6 text-white">
+                  <div class="text-xs uppercase opacity-80">Mi carrera</div>
+                  <div class="mt-1 text-4xl font-bold">14/34</div>
+                  <div class="text-xs opacity-80">materias aprobadas</div>
+                  <div class="mt-4 h-2 rounded-full bg-white/30">
+                    <div class="h-full w-[41%] rounded-full bg-white"></div>
                   </div>
                 </div>
-                <div class="rounded-xl bg-orange-50 p-3">
-                  <div class="text-xs uppercase text-orange-700">Próximo evento</div>
-                  <div class="mt-1 text-sm font-semibold text-neutral-900">
-                    Parcial Teoría 2
+                <div class="space-y-3 p-5">
+                  <div class="rounded-xl border border-neutral-200 p-3">
+                    <div class="text-xs uppercase text-neutral-500">Cursando</div>
+                    <div class="mt-1 text-sm font-semibold text-neutral-900">
+                      Diseño 3 · Teoría 2 · Historia 1
+                    </div>
                   </div>
-                  <div class="text-xs text-neutral-500">En 3 días</div>
+                  <div class="rounded-xl bg-orange-50 p-3">
+                    <div class="text-xs uppercase text-orange-700">Próximo evento</div>
+                    <div class="mt-1 text-sm font-semibold text-neutral-900">
+                      Parcial Teoría 2
+                    </div>
+                    <div class="text-xs text-neutral-500">En 3 días</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -173,147 +233,155 @@ const features: {
       </div>
     </section>
 
-    <!-- FEATURES -->
-    <section id="features" class="bg-white py-20">
-      <div class="mx-auto max-w-6xl px-6">
-        <div class="mx-auto max-w-2xl text-center">
-          <span class="text-sm font-semibold uppercase tracking-wide text-[#EB5E29]">
-            Qué podés hacer
-          </span>
-          <h2 class="mt-2 text-3xl font-bold text-neutral-900 md:text-4xl">
-            Todo lo que necesitás para estudiar, en un solo lugar.
+    <!-- 2. ELEGÍ TU FACULTAD -->
+    <section id="facultades" class="px-4 py-16 md:py-20">
+      <div class="mx-auto max-w-6xl">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <h2 class="text-3xl font-bold text-neutral-900 md:text-4xl">
+            Elegí tu facultad
           </h2>
         </div>
 
-        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((f) => (
-            <div class="rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-lg">
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-[#EB5E29]">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  {f.icon === "trending" && (
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                  )}
-                  {f.icon === "chat" && (
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                  )}
-                  {f.icon === "folder" && (
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
-                  )}
-                  {f.icon === "calendar" && (
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  )}
-                  {f.icon === "briefcase" && (
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m0 0h.01M21 12v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2h14a2 2 0 012 2z" />
-                  )}
-                  {f.icon === "sparkles" && (
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                  )}
-                </svg>
-              </div>
-              <h3 class="mt-5 text-lg font-semibold text-neutral-900">{f.title}</h3>
-              <p class="mt-2 text-sm text-neutral-600">{f.description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- FACULTADES -->
-    <section class="bg-neutral-50 py-20">
-      <div class="mx-auto max-w-6xl px-6">
-        <div class="mx-auto max-w-2xl text-center">
-          <span class="text-sm font-semibold uppercase tracking-wide text-[#EB5E29]">
-            Facultades
-          </span>
-          <h2 class="mt-2 text-3xl font-bold text-neutral-900 md:text-4xl">
-            Ya estamos en tu facultad.
-          </h2>
-          <p class="mt-4 text-neutral-600">
-            Explorá carreras, materias y opiniones reales por facultad.
-          </p>
-        </div>
-
-        <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredFaculties.map((f) => (
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {facultyCards.map((f) => (
             <a
               href={`/facultad/${f.slug}`}
-              class="group flex items-center gap-4 rounded-2xl border border-neutral-200 bg-white p-5 transition hover:border-[#EB5E29]/50 hover:shadow-md"
+              class="group block rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md"
             >
-              <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#EB5E29] to-[#D85A30] text-lg font-bold text-white">
-                {f.shortName.slice(0, 2).toUpperCase()}
+              <div class="text-xl font-bold text-neutral-900 group-hover:text-[#EB5E29]">
+                {f.shortName}
               </div>
-              <div class="flex-1">
-                <div class="font-semibold text-neutral-900">{f.shortName}</div>
-                <div class="text-xs text-neutral-500">{f.seoName}</div>
+              <div class="mt-1 text-sm text-neutral-500">{f.seoName}</div>
+              <div class="mt-5 text-sm font-semibold text-[#EB5E29]">
+                {f.careerCount > 0
+                  ? `${f.careerCount} ${f.careerCount === 1 ? "carrera" : "carreras"}`
+                  : "Ver facultad"}
+                {f.opinionCount > 0 && (
+                  <>
+                    {" — "}
+                    {fmt.format(f.opinionCount)}
+                    {"+ opiniones"}
+                  </>
+                )}
               </div>
-              <svg class="h-5 w-5 text-neutral-400 transition group-hover:translate-x-1 group-hover:text-[#EB5E29]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
             </a>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- OPINIONES RECIENTES -->
+    <!-- 3. ÚLTIMAS OPINIONES -->
     {recentOpinions.length > 0 && (
-      <section class="bg-white py-20">
-        <div class="mx-auto max-w-6xl px-6">
+      <section class="px-4 py-16 md:py-20">
+        <div class="mx-auto max-w-6xl">
           <div class="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span class="text-sm font-semibold uppercase tracking-wide text-[#EB5E29]">
-                Opiniones reales
-              </span>
-              <h2 class="mt-2 text-3xl font-bold text-neutral-900 md:text-4xl">
-                Qué están diciendo los estudiantes.
-              </h2>
-            </div>
-            <a href="/mis-opiniones" class="text-sm font-semibold text-[#EB5E29] hover:underline">
+            <h2 class="text-3xl font-bold text-neutral-900 md:text-4xl">
+              Últimas opiniones
+            </h2>
+            <a
+              href="/mis-opiniones"
+              class="text-sm font-semibold text-[#EB5E29] hover:underline"
+            >
               Ver todas →
             </a>
           </div>
 
           <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {recentOpinions.map((op: WebOpinion) => (
-              <a
-                href={op.subject_id ? `/materia/${op.subject_id}` : "/mis-opiniones"}
-                class="block rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md"
-              >
-                <div class="text-xs font-semibold uppercase tracking-wide text-[#EB5E29]">
-                  {op.subject?.name || "Materia"}
-                </div>
-                {op.professor && (
-                  <div class="mt-1 text-xs text-neutral-500">
-                    Cátedra: {op.professor}
+            {recentOpinions.slice(0, 3).map((op: WebOpinion) => {
+              const seed = op.subject?.name || op.title;
+              const palette = avatarPalette(seed);
+              return (
+                <a
+                  href={
+                    op.subject_id
+                      ? `/materia/${op.subject_id}`
+                      : "/mis-opiniones"
+                  }
+                  class="group flex flex-col rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md"
+                >
+                  <div class="flex items-start gap-3">
+                    <div
+                      class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold"
+                      style={`background:${palette.bg}; color:${palette.fg};`}
+                    >
+                      {initialsFor(op.subject?.name || op.title)}
+                    </div>
+                    <div class="flex-1">
+                      <div class="text-sm font-semibold text-neutral-900 line-clamp-1">
+                        {op.subject?.name || "Materia"}
+                      </div>
+                      {op.professor && (
+                        <div class="text-xs text-neutral-500">
+                          Cátedra {op.professor}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                )}
-                <h3 class="mt-3 font-semibold text-neutral-900 line-clamp-2">
-                  {op.title}
-                </h3>
-                <p class="mt-2 text-sm text-neutral-600 line-clamp-3">
-                  {previewText(op.description, 180)}
-                </p>
-              </a>
-            ))}
+
+                  <p class="mt-4 flex-1 text-sm italic text-neutral-600 line-clamp-4">
+                    "{previewText(op.description || op.title, 200)}"
+                  </p>
+
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    {op.professor && (
+                      <span class="rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700">
+                        {op.professor}
+                      </span>
+                    )}
+                    {op.subject?.name && (
+                      <span class="rounded-full bg-orange-100 px-3 py-1 text-xs font-medium text-orange-700">
+                        {op.subject.name}
+                      </span>
+                    )}
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
     )}
 
-    <!-- OFERTAS LABORALES -->
-    {recentOffers.length > 0 && (
-      <section class="bg-neutral-50 py-20">
-        <div class="mx-auto max-w-6xl px-6">
-          <div class="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span class="text-sm font-semibold uppercase tracking-wide text-[#EB5E29]">
-                Trabajo
-              </span>
-              <h2 class="mt-2 text-3xl font-bold text-neutral-900 md:text-4xl">
-                Ofertas laborales para estudiantes.
-              </h2>
+    <!-- 4. SPONSOR BANNER -->
+    <section class="px-4 py-10">
+      <div class="mx-auto max-w-6xl">
+        <div class="overflow-hidden rounded-3xl bg-[#1a1a1a] px-6 py-12 md:px-14 md:py-16">
+          <div class="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+            <div class="flex-1">
+              <div class="text-xs font-semibold uppercase tracking-widest text-neutral-500">
+                Publicitar con nosotros
+              </div>
+              <h3 class="mt-3 text-2xl font-bold text-white md:text-3xl">
+                ¿Querés llegar a {fmt.format(heroStats.users)}+ estudiantes UBA?
+              </h3>
+              <p class="mt-3 max-w-xl text-sm text-neutral-400 md:text-base">
+                Banners, posts de blog sponsored y campañas segmentadas por
+                facultad. Contactanos y armamos algo que funcione para tu marca.
+              </p>
             </div>
-            <a href="/ofertas" class="text-sm font-semibold text-[#EB5E29] hover:underline">
+            <a
+              href="mailto:hola@muyapp.com?subject=Quiero%20publicitar%20en%20Muy%20App"
+              class="inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-100"
+            >
+              Contactanos
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OFERTAS LABORALES -->
+    {recentOffers.length > 0 && (
+      <section class="px-4 py-16 md:py-20">
+        <div class="mx-auto max-w-6xl">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <h2 class="text-3xl font-bold text-neutral-900 md:text-4xl">
+              Ofertas laborales
+            </h2>
+            <a
+              href="/ofertas"
+              class="text-sm font-semibold text-[#EB5E29] hover:underline"
+            >
               Ver todas →
             </a>
           </div>
@@ -326,13 +394,17 @@ const features: {
                   href={o.url}
                   target="_blank"
                   rel="noopener"
-                  class="block rounded-2xl border border-neutral-200 bg-white p-5 transition hover:border-[#EB5E29]/50 hover:shadow-md"
+                  class="block rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md"
                 >
                   <div class="flex items-start justify-between gap-4">
                     <div class="flex-1">
                       <h3 class="font-semibold text-neutral-900">{o.title}</h3>
                       <div class="mt-1 text-sm text-neutral-600">
-                        {[o.company, o.location].filter(Boolean).join(" · ") || "—"}
+                        {[o.company, o.location].filter(Boolean).join(" · ") ||
+                          "—"}
+                      </div>
+                      <div class="mt-3 text-xs text-neutral-500">
+                        {relativeTime(o.created_at)}
                       </div>
                     </div>
                     <span
@@ -350,19 +422,12 @@ const features: {
       </section>
     )}
 
-    <!-- ÚLTIMOS ARTÍCULOS -->
+    <!-- 6. BLOG -->
     {recentPosts.length > 0 && (
-      <section class="bg-white py-20">
-        <div class="mx-auto max-w-6xl px-6">
+      <section class="px-4 py-16 md:py-20">
+        <div class="mx-auto max-w-6xl">
           <div class="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span class="text-sm font-semibold uppercase tracking-wide text-[#EB5E29]">
-                Blog
-              </span>
-              <h2 class="mt-2 text-3xl font-bold text-neutral-900 md:text-4xl">
-                Últimos artículos.
-              </h2>
-            </div>
+            <h2 class="text-3xl font-bold text-neutral-900 md:text-4xl">Blog</h2>
             <a href="/blog" class="text-sm font-semibold text-[#EB5E29] hover:underline">
               Ver todos →
             </a>
@@ -375,21 +440,24 @@ const features: {
                 class="group block overflow-hidden rounded-2xl border border-neutral-200 bg-white transition hover:border-[#EB5E29]/50 hover:shadow-md"
               >
                 {post.cover_image_url ? (
-                  <img src={post.cover_image_url} alt={post.title} class="h-40 w-full object-cover" loading="lazy" />
+                  <img
+                    src={post.cover_image_url}
+                    alt={post.title}
+                    class="h-40 w-full object-cover"
+                    loading="lazy"
+                  />
                 ) : (
                   <div class="flex h-40 w-full items-center justify-center bg-gradient-to-br from-[#EB5E29] to-[#D85A30]">
-                    <span class="text-xl font-bold text-white">Muy App</span>
+                    <span class="text-2xl font-bold text-white">Muy App</span>
                   </div>
                 )}
                 <div class="p-5">
                   <h3 class="line-clamp-2 text-base font-semibold text-neutral-900 group-hover:text-[#EB5E29]">
                     {post.title}
                   </h3>
-                  {post.excerpt && (
-                    <p class="mt-2 line-clamp-2 text-sm text-neutral-600">
-                      {post.excerpt}
-                    </p>
-                  )}
+                  <div class="mt-3 text-xs text-neutral-500">
+                    {readingTime(post.content)}
+                  </div>
                 </div>
               </a>
             ))}
@@ -398,71 +466,90 @@ const features: {
       </section>
     )}
 
-    <!-- CTA FINAL -->
-    <section class="bg-gradient-to-br from-[#EB5E29] to-[#D85A30] py-20 text-white">
-      <div class="mx-auto max-w-4xl px-6 text-center">
-        <h2 class="text-3xl font-bold md:text-4xl">
-          Descargá Muy App, es gratis.
-        </h2>
-        <p class="mx-auto mt-4 max-w-xl text-white/90">
-          En 30 segundos ya podés ver tu carrera, tus materias y leer las opiniones
-          más recientes de tu facultad.
-        </p>
-        <a
-          href="/download"
-          class="mt-8 inline-flex items-center justify-center rounded-2xl bg-white px-8 py-4 font-semibold text-[#EB5E29] shadow-lg transition hover:bg-neutral-100"
-        >
-          Descargar gratis
-        </a>
+    <!-- 7. CTA FINAL -->
+    <section class="px-4 py-16 md:py-24">
+      <div class="mx-auto max-w-5xl">
+        <div class="rounded-3xl bg-[#FFF6F1] px-6 py-14 text-center md:px-14 md:py-20">
+          <h2 class="text-3xl font-bold text-neutral-900 md:text-4xl">
+            Descargá Muy App gratis
+          </h2>
+          <p class="mx-auto mt-4 max-w-xl text-neutral-600">
+            Tu progreso, opiniones, materiales y más en tu bolsillo.
+          </p>
+          <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href="/download"
+              class="inline-flex items-center justify-center rounded-2xl bg-[#EB5E29] px-8 py-4 font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:bg-[#D85A30]"
+            >
+              App Store
+            </a>
+            <a
+              href="/download"
+              class="inline-flex items-center justify-center rounded-2xl border border-neutral-300 bg-white px-8 py-4 font-semibold text-neutral-900 transition hover:border-neutral-400"
+            >
+              Android (pronto)
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="bg-neutral-900 text-neutral-300">
-      <div class="mx-auto max-w-6xl px-6 py-14">
-        <div class="grid gap-10 md:grid-cols-4">
-          <div class="md:col-span-2">
-            <div class="text-xl font-bold text-white">Muy App</div>
-            <p class="mt-3 max-w-sm text-sm text-neutral-400">
-              La app para estudiantes de la UBA. Progreso, opiniones, materiales
-              y calendario en un solo lugar.
+    <!-- 8. FOOTER -->
+    <footer class="border-t border-neutral-200 bg-white">
+      <div class="mx-auto max-w-6xl px-4 py-14">
+        <div class="grid gap-10 md:grid-cols-3">
+          <div>
+            <div class="text-xl font-bold text-neutral-900">Muy App</div>
+            <p class="mt-3 max-w-xs text-sm text-neutral-600">
+              La comunidad de estudiantes de la UBA. Hecha por estudiantes,
+              para estudiantes.
             </p>
           </div>
-          <div>
-            <div class="text-sm font-semibold uppercase text-white">Explorar</div>
-            <ul class="mt-4 space-y-2 text-sm">
-              <li><a href="/" class="hover:text-white">Home</a></li>
-              <li><a href="/mis-opiniones" class="hover:text-white">Opiniones</a></li>
-              <li><a href="/ofertas" class="hover:text-white">Ofertas laborales</a></li>
-              <li><a href="/blog" class="hover:text-white">Blog</a></li>
-            </ul>
-          </div>
-          <div>
-            <div class="text-sm font-semibold uppercase text-white">Facultades</div>
-            <ul class="mt-4 space-y-2 text-sm">
-              {featuredFaculties.slice(0, 6).map((f) => (
+
+          <div class="grid grid-cols-2 gap-6">
+            <div>
+              <div class="text-xs font-semibold uppercase text-neutral-500">
+                Explorar
+              </div>
+              <ul class="mt-3 space-y-2 text-sm text-neutral-700">
+                <li><a href="/#facultades" class="hover:text-[#EB5E29]">Facultades</a></li>
+                <li><a href="/mis-opiniones" class="hover:text-[#EB5E29]">Opiniones</a></li>
+                <li><a href="/ofertas" class="hover:text-[#EB5E29]">Ofertas</a></li>
+                <li><a href="/blog" class="hover:text-[#EB5E29]">Blog</a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="text-xs font-semibold uppercase text-neutral-500">
+                Muy App
+              </div>
+              <ul class="mt-3 space-y-2 text-sm text-neutral-700">
+                <li><a href="/download" class="hover:text-[#EB5E29]">Descargar</a></li>
                 <li>
-                  <a href={`/facultad/${f.slug}`} class="hover:text-white">
-                    {f.shortName}
-                  </a>
+                  <a
+                    href="mailto:hola@muyapp.com"
+                    class="hover:text-[#EB5E29]"
+                  >Contacto</a>
                 </li>
-              ))}
-            </ul>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <WaitlistForm
+              variant="hero"
+              title="¿Usás Android?"
+              subtitle="Dejá tu email y te avisamos cuando esté lista."
+            />
           </div>
         </div>
 
-        <div class="mt-12 border-t border-neutral-800 pt-10">
-          <WaitlistForm
-            variant="footer"
-            title="¿Usás Android? Dejá tu email"
-            subtitle="Te avisamos apenas Muy App esté disponible para Android."
-          />
-        </div>
-        <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-neutral-800 pt-8 text-xs text-neutral-500 md:flex-row">
+        <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-neutral-200 pt-8 text-xs text-neutral-500 md:flex-row">
           <div>© {new Date().getFullYear()} Muy App — Hecho por estudiantes UBA</div>
-          <a href="/download" class="text-[#EB5E29] hover:underline">
-            Descargá la app
-          </a>
+          <div>
+            <a href="/download" class="text-[#EB5E29] hover:underline">
+              Descargá la app
+            </a>
+          </div>
         </div>
       </div>
     </footer>

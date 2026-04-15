@@ -202,6 +202,28 @@ export async function fetchOpinions(
 }
 
 /**
+ * Same endpoint but also exposes the `total` count — useful for stats
+ * counters (faculty card totals, hero numbers, etc). `limit=1` by default
+ * so we only pay for the metadata.
+ */
+export async function fetchOpinionsMeta(
+  q: OpinionsQuery = {},
+): Promise<{ data: WebOpinion[]; total: number }> {
+  const params = new URLSearchParams();
+  params.set("limit", String(q.limit ?? 1));
+  if (q.facultyId) params.set("faculty_id", String(q.facultyId));
+  if (q.careerId) params.set("career_id", String(q.careerId));
+  if (q.subjectId) params.set("subject_id", String(q.subjectId));
+  const data = await fetchJson<
+    | WebOpinion[]
+    | { data: WebOpinion[]; total?: number }
+  >(`/opinion/all/web?${params.toString()}`);
+  if (!data) return { data: [], total: 0 };
+  if (Array.isArray(data)) return { data, total: data.length };
+  return { data: data.data ?? [], total: data.total ?? 0 };
+}
+
+/**
  * GET /job-offers/web — public variant with offset/limit pagination.
  */
 export async function fetchJobOffers(q: {

@@ -10,31 +10,35 @@ import MobileMenu from "./MobileMenu";
 import FacultySelector from "./FacultySelector";
 ---
 
-<header class="bg-background border-b border-border">
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-neutral-200">
   <div class="container mx-auto px-4 py-3 flex items-center justify-between">
     <div class="flex items-center">
-      <a href="/" class="flex items-center">
-        <Image src={image} alt="MuyFadu Logo" class="h-8 w-8 md:h-12 md:w-auto aspect-square" />
+      <a href="/" class="flex items-center gap-2">
+        <Image src={image} alt="Muy App" class="h-8 w-8 md:h-10 md:w-10 aspect-square" />
+        <span class="hidden md:inline text-lg font-bold text-neutral-900">Muy App</span>
       </a>
     </div>
     <div class="flex items-center space-x-2 md:space-x-6">
-      <nav class="hidden md:flex items-center space-x-4">
+      <nav class="hidden md:flex items-center">
         <NavigationLinks client:load />
       </nav>
       <div class="flex items-center gap-2">
         <div class="md:hidden">
           <MobileMenu client:load />
         </div>
+        <a
+          href="/download"
+          class="hidden md:inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#D85A30]"
+        >
+          Descargar app
+        </a>
         <div class="hidden md:flex gap-2">
-          <!-- <FacultySelector client:load /> -->
           <CreateOpinionButton client:load />
           <AuthButton client:load/>
         </div>
       </div>
     </div>
   </div>
-  <!-- El menú móvil ahora está gestionado por MobileMenu -->
-  <!-- FacultySelector is only shown where needed, not globally -->
 </header>
 
 <script>
