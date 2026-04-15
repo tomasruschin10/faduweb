@@ -1,0 +1,201 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { getFacultySlugById } from "@/lib/faculty-slug";
+import {
+  fetchCareerById,
+  fetchAllSubjects,
+  fetchOpinions,
+  type WebOpinion,
+  type Subject,
+} from "@/lib/ssr-api";
+
+export const prerender = false;
+
+const { id } = Astro.params as { id: string };
+const careerId = Number(id);
+if (!careerId || isNaN(careerId)) {
+  return new Response("Carrera inválida", { status: 400 });
+}
+
+const [career, allSubjects, opinions] = await Promise.all([
+  fetchCareerById(careerId),
+  fetchAllSubjects(),
+  fetchOpinions({ limit: 9, careerId }),
+]);
+
+if (!career) {
+  return new Response("Carrera no encontrada", { status: 404 });
+}
+
+// Filter subjects that belong to this career either via career_id
+// (some rows) or through subjectCategory.career_id (most rows).
+const subjects: Subject[] = (allSubjects || [])
+  .filter((s) => {
+    if (s.career_id === careerId) return true;
+    if (s.subjectCategory?.career_id === careerId) return true;
+    return false;
+  })
+  .sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+
+const groupedByCategory = new Map<string, Subject[]>();
+for (const s of subjects) {
+  const key = s.subjectCategory?.name || "Otras materias";
+  if (!groupedByCategory.has(key)) groupedByCategory.set(key, []);
+  groupedByCategory.get(key)!.push(s);
+}
+
+const facultySlug = career.faculty_id
+  ? getFacultySlugById(career.faculty_id)
+  : undefined;
+
+function preview(input: string | null | undefined, max = 160): string {
+  if (!input) return "";
+  const clean = input.replace(/\s+/g, " ").trim();
+  return clean.length > max ? `${clean.slice(0, max)}…` : clean;
+}
+---
+
+<Layout
+  title={`Plan de estudios ${career.name}${facultySlug ? ` — ${facultySlug.shortName}` : ""} — Muy App`}
+  description={`Plan de estudios completo de ${career.name}${facultySlug ? ` (${facultySlug.shortName} UBA)` : ""}. Materias, opiniones de cátedras y recursos para estudiantes.`}
+  url={`https://muyapp.com/carrera/${career.id}`}
+>
+  <main class="bg-white">
+    <!-- HERO -->
+    <section class="bg-gradient-to-br from-orange-50 via-white to-orange-50 py-14 md:py-20">
+      <div class="mx-auto max-w-6xl px-6">
+        <nav class="text-xs text-neutral-500">
+          <a href="/" class="hover:text-[#EB5E29]">Inicio</a>
+          <span class="mx-2">›</span>
+          {facultySlug && (
+            <>
+              <a href={`/facultad/${facultySlug.slug}`} class="hover:text-[#EB5E29]">
+                {facultySlug.shortName}
+              </a>
+              <span class="mx-2">›</span>
+            </>
+          )}
+          <span class="text-neutral-900">{career.name}</span>
+        </nav>
+        <h1 class="mt-6 text-4xl font-bold text-neutral-900 md:text-5xl">
+          {career.name}
+        </h1>
+        {facultySlug && (
+          <p class="mt-3 text-lg text-neutral-600">{facultySlug.seoName}</p>
+        )}
+        <div class="mt-6 flex flex-wrap gap-4 text-sm text-neutral-500">
+          <div class="rounded-full border border-neutral-200 bg-white px-4 py-2">
+            <span class="font-semibold text-neutral-900">{subjects.length}</span>{" "}
+            materias
+          </div>
+          <div class="rounded-full border border-neutral-200 bg-white px-4 py-2">
+            <span class="font-semibold text-neutral-900">{groupedByCategory.size}</span>{" "}
+            agrupaciones
+          </div>
+        </div>
+        <div class="mt-8">
+          <a
+            href="/download"
+            class="inline-flex items-center rounded-2xl bg-[#EB5E29] px-6 py-3 font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:bg-[#D85A30]"
+          >
+            Descargá la app para seguir tu progreso →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAN DE ESTUDIOS -->
+    <section class="bg-white py-16">
+      <div class="mx-auto max-w-6xl px-6">
+        <h2 class="text-2xl font-bold text-neutral-900 md:text-3xl">
+          Plan de estudios
+        </h2>
+        {subjects.length === 0 ? (
+          <p class="mt-4 text-sm text-neutral-500">
+            Todavía no cargamos el plan de estudios de esta carrera en la web.
+            Descargá la app para ver todas las materias, correlativas y
+            opiniones.
+          </p>
+        ) : (
+          <div class="mt-8 space-y-8">
+            {Array.from(groupedByCategory.entries()).map(([categoryName, list]) => (
+              <div>
+                <h3 class="text-sm font-semibold uppercase tracking-wide text-[#EB5E29]">
+                  {categoryName}
+                </h3>
+                <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {list.map((s) => (
+                    <a
+                      href={`/materia/${s.id}`}
+                      class="block rounded-xl border border-neutral-200 bg-white p-4 transition hover:border-[#EB5E29]/50 hover:shadow-md"
+                    >
+                      <div class="font-semibold text-neutral-900">{s.name}</div>
+                      {s.chairs && s.chairs.length > 0 && (
+                        <div class="mt-1 text-xs text-neutral-500">
+                          {s.chairs.length}{" "}
+                          {s.chairs.length === 1 ? "cátedra" : "cátedras"}
+                        </div>
+                      )}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- OPINIONES -->
+    {opinions.length > 0 && (
+      <section class="bg-neutral-50 py-16">
+        <div class="mx-auto max-w-6xl px-6">
+          <h2 class="text-2xl font-bold text-neutral-900 md:text-3xl">
+            Últimas opiniones de {career.name}
+          </h2>
+          <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {opinions.map((op: WebOpinion) => (
+              <a
+                href={op.subject_id ? `/materia/${op.subject_id}` : "/mis-opiniones"}
+                class="block rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md"
+              >
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#EB5E29]">
+                  {op.subject?.name || "Materia"}
+                </div>
+                {op.professor && (
+                  <div class="mt-1 text-xs text-neutral-500">
+                    Cátedra: {op.professor}
+                  </div>
+                )}
+                <h3 class="mt-3 line-clamp-2 font-semibold text-neutral-900">
+                  {op.title}
+                </h3>
+                <p class="mt-2 line-clamp-3 text-sm text-neutral-600">
+                  {preview(op.description, 180)}
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- FINAL CTA -->
+    <section class="bg-gradient-to-br from-[#EB5E29] to-[#D85A30] py-16 text-white">
+      <div class="mx-auto max-w-4xl px-6 text-center">
+        <h2 class="text-3xl font-bold">
+          Seguí tu progreso en {career.name}
+        </h2>
+        <p class="mx-auto mt-3 max-w-xl text-white/90">
+          Tus materias, tu promedio, tus cátedras. Todo en tu bolsillo.
+        </p>
+        <a
+          href="/download"
+          class="mt-8 inline-flex items-center justify-center rounded-2xl bg-white px-8 py-4 font-semibold text-[#EB5E29] shadow-lg transition hover:bg-neutral-100"
+        >
+          Descargar Muy App
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>
