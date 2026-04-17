@@ -224,23 +224,42 @@ export async function fetchOpinionsMeta(
 }
 
 /**
- * GET /job-offers/web — public variant with offset/limit pagination.
+ * GET /job-offers/web + GET /offer/all/work/web — merges scraped job
+ * offers with legacy work offers so the page always has content.
  */
 export async function fetchJobOffers(q: {
   facultyId?: number;
   limit?: number;
   offset?: number;
-  /** legacy alias for perPage from pre-public-endpoint callers */
   perPage?: number;
 } = {}): Promise<WebJobOffer[]> {
   const params = new URLSearchParams();
   params.set("limit", String(q.limit ?? q.perPage ?? 20));
   params.set("offset", String(q.offset ?? 0));
   if (q.facultyId) params.set("faculty_id", String(q.facultyId));
-  const data = await fetchJson<{ data: WebJobOffer[]; total?: number }>(
-    `/job-offers/web?${params.toString()}`,
-  );
-  return data?.data ?? [];
+
+  const [scraped, legacy] = await Promise.all([
+    fetchJson<{ data: WebJobOffer[]; total?: number }>(
+      `/job-offers/web?${params.toString()}`,
+    ).then((d) => d?.data ?? []),
+    fetchJson<any[]>("/offer/all/work/web").then((d) => {
+      if (!Array.isArray(d)) return [];
+      return d.map((o: any): WebJobOffer => ({
+        id: o.id,
+        title: o.title ?? "",
+        company: o.partner?.name ?? null,
+        location: null,
+        description: o.description ?? null,
+        url: o.url ?? "",
+        source: "manual" as const,
+        source_id: null,
+        faculty_ids: null,
+        created_at: o.created_at ?? "",
+      }));
+    }),
+  ]);
+
+  return [...scraped, ...legacy];
 }
 
 /** GET /blog — public list of published posts. */
