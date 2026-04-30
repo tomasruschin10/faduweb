@@ -45,6 +45,27 @@ const seoDesc =
 
 const shareUrl = `https://muyapp.com/blog/${post.slug}`;
 const shareText = encodeURIComponent(`${post.title} — Muy App`);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": post.title,
+  "description": post.excerpt || seoDesc,
+  "image": post.cover_image_url || undefined,
+  "datePublished": post.published_at,
+  "dateModified": post.updated_at || post.published_at,
+  "author": {
+    "@type": "Organization",
+    "name": "Muy App",
+    "url": "https://muyapp.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Muy App",
+    "logo": { "@type": "ImageObject", "url": "https://muyapp.com/favicon.ico" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": shareUrl }
+};
 ---
 
 <Layout
@@ -53,6 +74,7 @@ const shareText = encodeURIComponent(`${post.title} — Muy App`);
   url={shareUrl}
   image={post.cover_image_url || undefined}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
   <main class="bg-white">
     <!-- HERO -->
     <article class="mx-auto max-w-3xl px-6 pt-14 pb-10">

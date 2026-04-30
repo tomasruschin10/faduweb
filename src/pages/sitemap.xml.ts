@@ -4,6 +4,7 @@ import { FACULTY_SLUGS } from "@/lib/faculty-slug";
 import {
   fetchAllCareers,
   fetchAllSubjects,
+  fetchBlogPosts,
 } from "@/lib/ssr-api";
 
 export const prerender = false;
@@ -14,6 +15,7 @@ type Entry = {
   loc: string;
   changefreq?: "daily" | "weekly" | "monthly";
   priority?: number;
+  lastmod?: string;
 };
 
 function xmlEscape(s: string) {
@@ -53,6 +55,24 @@ export const GET: APIRoute = async () => {
       fetchAllCareers(),
       fetchAllSubjects(),
     ]);
+
+    // Fetch all published blog posts (paginate until exhausted)
+    let offset = 0;
+    const pageSize = 100;
+    while (true) {
+      const { data: posts, total } = await fetchBlogPosts({ limit: pageSize, offset });
+      for (const p of posts) {
+        entries.push({
+          loc: `${SITE}/blog/${p.slug}`,
+          lastmod: p.published_at ?? undefined,
+          changefreq: "monthly",
+          priority: 0.7,
+        });
+      }
+      offset += posts.length;
+      if (offset >= total || posts.length === 0) break;
+    }
+
     for (const c of careers) {
       entries.push({
         loc: `${SITE}/carrera/${c.id}`,
@@ -75,6 +95,7 @@ export const GET: APIRoute = async () => {
     .map(
       (e) => `  <url>
     <loc>${xmlEscape(e.loc)}</loc>
+    ${e.lastmod ? `<lastmod>${e.lastmod.slice(0, 10)}</lastmod>` : ""}
     ${e.changefreq ? `<changefreq>${e.changefreq}</changefreq>` : ""}
     ${typeof e.priority === "number" ? `<priority>${e.priority.toFixed(1)}</priority>` : ""}
   </url>`,
