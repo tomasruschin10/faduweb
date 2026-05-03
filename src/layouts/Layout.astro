@@ -36,10 +36,10 @@ const { title, description, url, image } = Astro.props as Props;
     </head>
     <body>
         <AuthInitializer client:load/>
-        <FacultyInitializer client:load/>
-        <Toaster client:load />
-        <OnboardingModal client:load/>
-        <ModalProvider client:load />
+        <FacultyInitializer client:idle/>
+        <Toaster client:idle />
+        <OnboardingModal client:idle/>
+        <ModalProvider client:idle />
         <Header/>
         <ContentLoader client:idle>
             <slot />
