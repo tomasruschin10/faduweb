@@ -30,15 +30,6 @@ const { title, description, url, image } = Astro.props as Props;
         <link rel="icon" type="image/svg+xml" href="/logo.png" />
         <!-- <meta name="generator" content={Astro.generator} /> -->
         
-        <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-WNJ7S3REXQ"></script>
-        <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-WNJ7S3REXQ');
-        </script>
         <GoogleAnalytics />
         <title>{title}</title>
         <AppMetaTags title={title} description={description} url={url} image={image} />
