@@ -61,6 +61,7 @@ export type Subject = {
   career_id?: number | null;
   chairs?: string[] | null;
   selective?: boolean;
+  ai_summary?: string | null;
   subjectCategory?: {
     id: number;
     name: string;

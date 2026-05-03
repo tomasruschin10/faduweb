@@ -127,6 +127,16 @@ const jsonLd: Record<string, unknown> = {
       </div>
     </section>
 
+    <!-- AI SUMMARY -->
+    {subject.ai_summary && subject.ai_summary.trim() && (
+      <section class="bg-white py-10">
+        <div class="mx-auto max-w-5xl px-6">
+          <h2 class="text-xl font-bold text-neutral-900">Sobre esta materia</h2>
+          <p class="mt-4 text-neutral-700 leading-relaxed">{subject.ai_summary}</p>
+        </div>
+      </section>
+    )}
+
     <!-- CÁTEDRAS -->
     {chairs.length > 0 && (
       <section class="bg-white py-12">
