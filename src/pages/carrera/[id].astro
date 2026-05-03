@@ -1,6 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import { getFacultySlugById } from "@/lib/faculty-slug";
+import { getFacultySlugById, slugify } from "@/lib/faculty-slug";
 import {
   fetchCareerById,
   fetchAllSubjects,
@@ -47,6 +47,29 @@ const facultySlug = career.faculty_id
   ? getFacultySlugById(career.faculty_id)
   : undefined;
 
+const canonicalUrl = `https://muyapp.com/carrera/${career.id}`;
+
+const jsonLd: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": career.name,
+  "description": `Plan de estudios completo de ${career.name} en la UBA`,
+  "url": canonicalUrl,
+  "provider": {
+    "@type": "Organization",
+    "name": "Universidad de Buenos Aires",
+    "url": "https://www.uba.ar",
+  },
+  ...(opinions.length > 0 && {
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingCount": opinions.length,
+      "bestRating": 10,
+      "worstRating": 1,
+    },
+  }),
+};
+
 function preview(input: string | null | undefined, max = 160): string {
   if (!input) return "";
   const clean = input.replace(/\s+/g, " ").trim();
@@ -57,8 +80,9 @@ function preview(input: string | null | undefined, max = 160): string {
 <Layout
   title={`Plan de estudios ${career.name}${facultySlug ? ` — ${facultySlug.shortName}` : ""} — Muy App`}
   description={`Plan de estudios completo de ${career.name}${facultySlug ? ` (${facultySlug.shortName} UBA)` : ""}. Materias, opiniones de cátedras y recursos para estudiantes.`}
-  url={`https://muyapp.com/carrera/${career.id}`}
+  url={canonicalUrl}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
   <main class="bg-white">
     <!-- HERO -->
     <section class="bg-gradient-to-br from-orange-50 via-white to-orange-50 py-14 md:py-20">
@@ -125,7 +149,7 @@ function preview(input: string | null | undefined, max = 160): string {
                 <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {list.map((s) => (
                     <a
-                      href={`/materia/${s.id}`}
+                      href={`/materia/${s.id}/${slugify(s.name)}`}
                       class="block rounded-xl border border-neutral-200 bg-white p-4 transition hover:border-[#EB5E29]/50 hover:shadow-md"
                     >
                       <div class="font-semibold text-neutral-900">{s.name}</div>
