@@ -48,13 +48,37 @@ const seoTitle = `Opiniones ${subject.name}${career ? ` ${career.name}` : ""}${
 const seoDesc = `Opiniones reales sobre la materia ${subject.name}${
   career ? ` de ${career.name}` : ""
 }. Leé qué dicen los estudiantes sobre las cátedras y cómo les fue.`;
+
+const canonicalUrl = `https://muyapp.com/materia/${subject.id}`;
+
+const jsonLd: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": subject.name,
+  "description": `Opiniones y cátedras de ${subject.name} en la UBA`,
+  "url": canonicalUrl,
+  "provider": {
+    "@type": "Organization",
+    "name": "Universidad de Buenos Aires",
+    "url": "https://www.uba.ar",
+  },
+  ...(opinions.length > 0 && {
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingCount": opinions.length,
+      "bestRating": 10,
+      "worstRating": 1,
+    },
+  }),
+};
 ---
 
 <Layout
   title={seoTitle}
   description={seoDesc}
-  url={`https://muyapp.com/materia/${subject.id}`}
+  url={canonicalUrl}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
   <main class="bg-white">
     <!-- HERO -->
     <section class="bg-gradient-to-br from-orange-50 via-white to-orange-50 py-14 md:py-20">
