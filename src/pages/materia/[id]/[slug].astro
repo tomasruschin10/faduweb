@@ -26,7 +26,7 @@ const careerId =
 
 const [career, opinions] = await Promise.all([
   careerId ? fetchCareerById(careerId) : Promise.resolve(null),
-  fetchOpinions({ limit: 10, subjectId }),
+  fetchOpinions({ limit: 50, subjectId }),
 ]);
 
 const facultySlug = career?.faculty_id

@@ -19,7 +19,7 @@ if (!faculty) {
 
 const [careers, opinions, offers] = await Promise.all([
   fetchCareersByFaculty(faculty.id),
-  fetchOpinions({ limit: 9, facultyId: faculty.id }),
+  fetchOpinions({ limit: 30, facultyId: faculty.id }),
   fetchJobOffers({ facultyId: faculty.id, perPage: 6 }),
 ]);
 

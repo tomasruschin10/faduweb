@@ -19,7 +19,7 @@ if (!careerId || isNaN(careerId)) {
 const [career, allSubjects, opinions] = await Promise.all([
   fetchCareerById(careerId),
   fetchAllSubjects(),
-  fetchOpinions({ limit: 9, careerId }),
+  fetchOpinions({ limit: 30, careerId }),
 ]);
 
 if (!career) {
