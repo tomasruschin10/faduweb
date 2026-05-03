@@ -9,6 +9,28 @@
  * their callers degrade gracefully.
  */
 
+// ---------------------------------------------------------------------------
+// In-process TTL cache — lives for the lifetime of the server process.
+// Suitable for data that changes infrequently (careers, opinion counts, posts).
+// ---------------------------------------------------------------------------
+const CACHE_TTL_MS = 60_000; // 60 seconds
+
+interface CacheEntry<T> {
+  value: T;
+  expiresAt: number;
+}
+
+const _cache = new Map<string, CacheEntry<unknown>>();
+
+function cachedFetch<T>(key: string, fn: () => Promise<T>): Promise<T> {
+  const entry = _cache.get(key) as CacheEntry<T> | undefined;
+  if (entry && Date.now() < entry.expiresAt) return Promise.resolve(entry.value);
+  return fn().then((value) => {
+    _cache.set(key, { value, expiresAt: Date.now() + CACHE_TTL_MS });
+    return value;
+  });
+}
+
 const RAW_BASE =
   import.meta.env.PUBLIC_API_URL || "https://api.masfadu.com/";
 const API_BASE = RAW_BASE.endsWith("/") ? RAW_BASE.slice(0, -1) : RAW_BASE;
@@ -144,11 +166,11 @@ export async function fetchCareersByFaculty(
 }
 
 export async function fetchAllCareers(): Promise<Career[]> {
-  const data = await fetchJson<Career[] | { data: Career[] }>(
-    "/career/all/web",
-  );
-  if (!data) return [];
-  return Array.isArray(data) ? data : data.data ?? [];
+  return cachedFetch("careers:all", async () => {
+    const data = await fetchJson<Career[] | { data: Career[] }>("/career/all/web");
+    if (!data) return [];
+    return Array.isArray(data) ? data : data.data ?? [];
+  });
 }
 
 export async function fetchCareerById(id: number): Promise<Career | null> {
@@ -214,13 +236,16 @@ export async function fetchOpinionsMeta(
   if (q.facultyId) params.set("faculty_id", String(q.facultyId));
   if (q.careerId) params.set("career_id", String(q.careerId));
   if (q.subjectId) params.set("subject_id", String(q.subjectId));
-  const data = await fetchJson<
-    | WebOpinion[]
-    | { data: WebOpinion[]; total?: number }
-  >(`/opinion/all/web?${params.toString()}`);
-  if (!data) return { data: [], total: 0 };
-  if (Array.isArray(data)) return { data, total: data.length };
-  return { data: data.data ?? [], total: data.total ?? 0 };
+  const qs = params.toString();
+  return cachedFetch(`opinions:meta:${qs}`, async () => {
+    const data = await fetchJson<
+      | WebOpinion[]
+      | { data: WebOpinion[]; total?: number }
+    >(`/opinion/all/web?${qs}`);
+    if (!data) return { data: [], total: 0 };
+    if (Array.isArray(data)) return { data, total: data.length };
+    return { data: data.data ?? [], total: data.total ?? 0 };
+  });
 }
 
 /**
@@ -273,11 +298,11 @@ export async function fetchBlogPosts(q: {
   params.set("limit", String(q.limit ?? 10));
   params.set("offset", String(q.offset ?? 0));
   if (q.facultyId) params.set("faculty_id", String(q.facultyId));
-  const data = await fetchJson<{
-    data: WebBlogPost[];
-    total?: number;
-  }>(`/blog?${params.toString()}`);
-  return { data: data?.data ?? [], total: data?.total ?? 0 };
+  const qs = params.toString();
+  return cachedFetch(`blog:posts:${qs}`, async () => {
+    const data = await fetchJson<{ data: WebBlogPost[]; total?: number }>(`/blog?${qs}`);
+    return { data: data?.data ?? [], total: data?.total ?? 0 };
+  });
 }
 
 /** GET /blog/:slug — public post detail + related. */
