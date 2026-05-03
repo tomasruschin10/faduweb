@@ -179,11 +179,11 @@ export async function fetchCareerById(id: number): Promise<Career | null> {
 }
 
 export async function fetchAllSubjects(): Promise<Subject[]> {
-  const data = await fetchJson<Subject[] | { data: Subject[] }>(
-    "/subject/all/web",
-  );
-  if (!data) return [];
-  return Array.isArray(data) ? data : data.data ?? [];
+  return cachedFetch("subjects:all", async () => {
+    const data = await fetchJson<Subject[] | { data: Subject[] }>("/subject/all/web");
+    if (!data) return [];
+    return Array.isArray(data) ? data : data.data ?? [];
+  });
 }
 
 export async function fetchSubjectById(id: number): Promise<Subject | null> {
