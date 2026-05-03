@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 
-import { FACULTY_SLUGS } from "@/lib/faculty-slug";
+import { FACULTY_SLUGS, slugify } from "@/lib/faculty-slug";
 import {
   fetchAllCareers,
   fetchAllSubjects,
@@ -82,7 +82,7 @@ export const GET: APIRoute = async () => {
     }
     for (const s of subjects) {
       entries.push({
-        loc: `${SITE}/materia/${s.id}`,
+        loc: `${SITE}/materia/${s.id}/${slugify(s.name)}`,
         changefreq: "weekly",
         priority: 0.6,
       });
