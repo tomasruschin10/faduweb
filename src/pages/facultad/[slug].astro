@@ -1,6 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import { getFacultyBySlug } from "@/lib/faculty-slug";
+import { getFacultyBySlug, slugify } from "@/lib/faculty-slug";
 import {
   fetchCareersByFaculty,
   fetchOpinions,
@@ -27,6 +27,28 @@ const [careers, opinions, offers] = await Promise.all([
 // a "coming soon" hero with a download CTA instead of empty sections.
 const isComingSoon = careers.length === 0 && opinions.length === 0;
 
+const canonicalUrl = `https://muyapp.com/facultad/${faculty.slug}`;
+
+const jsonLd: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "CollegeOrUniversity",
+  "name": `${faculty.shortName} — Universidad de Buenos Aires`,
+  "url": canonicalUrl,
+  "parentOrganization": {
+    "@type": "Organization",
+    "name": "Universidad de Buenos Aires",
+    "url": "https://www.uba.ar",
+  },
+  ...(opinions.length > 0 && {
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingCount": opinions.length,
+      "bestRating": 10,
+      "worstRating": 1,
+    },
+  }),
+};
+
 function preview(input: string | null | undefined, max = 160): string {
   if (!input) return "";
   const clean = input.replace(/\s+/g, " ").trim();
@@ -37,8 +59,9 @@ function preview(input: string | null | undefined, max = 160): string {
 <Layout
   title={`Opiniones y materiales de ${faculty.shortName} — Muy App`}
   description={`${faculty.description} Leé opiniones reales de cátedras, encontrá materiales y ofertas laborales para estudiantes de ${faculty.seoName}.`}
-  url={`https://muyapp.com/facultad/${faculty.slug}`}
+  url={canonicalUrl}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
   <main class="bg-white">
     <!-- HERO -->
     <section class="bg-gradient-to-br from-orange-50 via-white to-orange-50 py-14 md:py-20">
@@ -139,7 +162,13 @@ function preview(input: string | null | undefined, max = 160): string {
           <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {opinions.map((op: WebOpinion) => (
               <a
-                href={op.subject_id ? `/materia/${op.subject_id}` : "/mis-opiniones"}
+                href={
+                  op.subject_id
+                    ? op.subject?.name
+                      ? `/materia/${op.subject_id}/${slugify(op.subject.name)}`
+                      : `/materia/${op.subject_id}`
+                    : "/mis-opiniones"
+                }
                 class="block rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md"
               >
                 <div class="text-xs font-semibold uppercase tracking-wide text-[#EB5E29]">
