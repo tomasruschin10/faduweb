@@ -23,6 +23,20 @@ const facultyBadge = post.faculty_id
   ? getFacultySlugById(post.faculty_id)
   : null;
 
+// Opinions block: up to 2 faculty-specific links + 1 "ver todas"
+type OpinionLink = { label: string; href: string };
+const opinionLinks: OpinionLink[] = [];
+if (facultyBadge) {
+  opinionLinks.push({
+    label: `Ver opiniones de ${facultyBadge.shortName}`,
+    href: `/facultad/${facultyBadge.slug}`,
+  });
+}
+opinionLinks.push({
+  label: "Ver todas las opiniones",
+  href: "/mis-opiniones",
+});
+
 function formatDate(iso?: string | null): string {
   if (!iso) return "";
   return new Date(iso).toLocaleDateString("es-AR", {
@@ -123,6 +137,27 @@ const jsonLd = {
       )}
 
       <div class="blog-content mt-10" set:html={html}></div>
+
+      <!-- OPINIONS BLOCK -->
+      <div class="mt-10 rounded-2xl border border-orange-200 bg-orange-50 px-6 py-6">
+        <h2 class="text-lg font-bold text-neutral-900">
+          Opiniones de cátedras en Muy App
+        </h2>
+        <p class="mt-2 text-sm text-neutral-600">
+          Antes de elegir cátedra, leé qué dicen los estudiantes que ya cursaron.
+          En Muy App encontrás opiniones reales organizadas por facultad y materia.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          {opinionLinks.map((link: OpinionLink) => (
+            <a
+              href={link.href}
+              class="inline-flex items-center rounded-full bg-[#EB5E29] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#D85A30]"
+            >
+              {link.label} →
+            </a>
+          ))}
+        </div>
+      </div>
 
       <!-- Share buttons -->
       <div class="mt-12 border-t border-neutral-200 pt-8">
