@@ -80,6 +80,32 @@ const jsonLd = {
   },
   "mainEntityOfPage": { "@type": "WebPage", "@id": shareUrl }
 };
+
+function extractFAQs(content: string): { question: string; answer: string }[] | null {
+  const section = content.match(
+    /## Preguntas frecuentes\n+([\s\S]*?)(?=\n## |\n---|\n\[|$)/
+  )?.[1];
+  if (!section) return null;
+  const faqs: { question: string; answer: string }[] = [];
+  for (const block of section.trim().split(/\n\n(?=\*\*¿)/)) {
+    const m = block.match(/^\*\*(.+?)\*\*\n([\s\S]+)/);
+    if (m) faqs.push({ question: m[1].trim(), answer: m[2].trim().replace(/\n/g, " ") });
+  }
+  return faqs.length ? faqs : null;
+}
+
+const faqs = extractFAQs(post.content || "");
+const faqJsonLd = faqs
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    }
+  : null;
 ---
 
 <Layout
@@ -89,6 +115,9 @@ const jsonLd = {
   image={post.cover_image_url || undefined}
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
+  {faqJsonLd && (
+    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} slot="head" />
+  )}
   <main class="bg-white">
     <!-- HERO -->
     <article class="mx-auto max-w-3xl px-6 pt-14 pb-10">

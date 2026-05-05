@@ -41,6 +41,7 @@ const { title, description, url, image } = Astro.props as Props;
         </script>
         <title>{title}</title>
         <AppMetaTags title={title} description={description} url={url} image={image} />
+        <slot name="head" />
     </head>
     <body>
         <AuthInitializer client:load/>
