@@ -306,6 +306,24 @@ export async function fetchBlogPosts(q: {
   });
 }
 
+export type ChairEntry = {
+  subject_id: number;
+  subject_name: string;
+  professor: string;
+  opinion_count: number;
+};
+
+/**
+ * GET /subject/meta/chair-stats-list — returns all (subject_id, professor)
+ * pairs that have ≥3 opinions. Used exclusively by the sitemap generator.
+ */
+export async function fetchChairsForSitemap(): Promise<ChairEntry[]> {
+  return cachedFetch("chairs:sitemap", async () => {
+    const data = await fetchJson<ChairEntry[]>("/subject/meta/chair-stats-list");
+    return data ?? [];
+  });
+}
+
 /** GET /blog/:slug — public post detail + related. */
 export async function fetchBlogPost(
   slug: string,

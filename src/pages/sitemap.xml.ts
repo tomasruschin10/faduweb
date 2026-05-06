@@ -5,6 +5,7 @@ import {
   fetchAllCareers,
   fetchAllSubjects,
   fetchBlogPosts,
+  fetchChairsForSitemap,
 } from "@/lib/ssr-api";
 
 export const prerender = false;
@@ -51,9 +52,10 @@ export const GET: APIRoute = async () => {
   }
 
   try {
-    const [careers, subjects] = await Promise.all([
+    const [careers, subjects, chairs] = await Promise.all([
       fetchAllCareers(),
       fetchAllSubjects(),
+      fetchChairsForSitemap(),
     ]);
 
     // Fetch all published blog posts (paginate until exhausted)
@@ -85,6 +87,13 @@ export const GET: APIRoute = async () => {
         loc: `${SITE}/materia/${s.id}/${slugify(s.name)}`,
         changefreq: "weekly",
         priority: 0.6,
+      });
+    }
+    for (const c of chairs) {
+      entries.push({
+        loc: `${SITE}/catedra/${c.subject_id}/${slugify(c.professor)}`,
+        changefreq: "monthly",
+        priority: 0.5,
       });
     }
   } catch {
