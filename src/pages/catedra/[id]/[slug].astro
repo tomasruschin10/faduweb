@@ -14,6 +14,12 @@ if (!subjectId || isNaN(subjectId)) {
   return new Response("Parámetros inválidos", { status: 400 });
 }
 
+// "No estoy segur@" slugifica a "no-estoy-segur" — no son cátedras reales.
+// 410 Gone le indica a Google que elimine estas URLs del índice permanentemente.
+if (slug === 'no-estoy-segur') {
+  return new Response("Esta cátedra no existe", { status: 410 });
+}
+
 // 1. Fetch subject (carries chairs[])
 const subject = await fetchSubjectById(subjectId);
 if (!subject) {
