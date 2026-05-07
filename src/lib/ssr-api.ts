@@ -209,7 +209,8 @@ export async function fetchOpinions(
   q: OpinionsQuery = {},
 ): Promise<WebOpinion[]> {
   const params = new URLSearchParams();
-  if (q.limit) params.set("limit", String(q.limit));
+  // Backend /opinion/all/web reads "per_page", not "limit" — using correct param name
+  if (q.limit) params.set("per_page", String(q.limit));
   if (q.page) params.set("page", String(q.page));
   if (q.search) params.set("search", q.search);
   if (q.facultyId) params.set("faculty_id", String(q.facultyId));

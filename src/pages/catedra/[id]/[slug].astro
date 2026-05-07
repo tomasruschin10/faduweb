@@ -36,7 +36,9 @@ if (!chairName) {
 
 // 3. Fetch all opinions for this subject (high limit to capture all cátedra opinions)
 //    then filter server-side by professor slug
-const allOpinions = await fetchOpinions({ subjectId, limit: 200 });
+// per_page=500: cubre incluso las cátedras más populares (max ~76 opiniones hoy).
+// fetchOpinions traduce limit→per_page al llamar al backend.
+const allOpinions = await fetchOpinions({ subjectId, limit: 500 });
 const opinions: WebOpinion[] = allOpinions.filter(
   (o) => o.professor && slugify(o.professor) === slug,
 );
