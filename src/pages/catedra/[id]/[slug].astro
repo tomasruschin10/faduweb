@@ -20,6 +20,25 @@ if (slug === 'no-estoy-segur') {
   return new Response("Esta cátedra no existe", { status: 410 });
 }
 
+// Subjects where chairs[] was updated to real chair names after opinions were
+// posted as "Cátedra única". Redirect to the current canonical URL (301) to
+// preserve SEO signals, or 410 if there is no single replacement target.
+const REDIRECTS_301: Record<string, string> = {
+  '379-catedra-unica': '/catedra/379/rossomando',
+  '428-catedra-unica': '/catedra/428/arroche-ketzelman',
+  '431-catedra-unica': '/catedra/431/rosamando',
+  '433-catedra-unica': '/catedra/433/murgia',
+};
+const REDIRECTS_410 = ['430-catedra-unica'];
+
+const redirectKey = `${id}-${slug}`;
+if (REDIRECTS_301[redirectKey]) {
+  return Astro.redirect(REDIRECTS_301[redirectKey], 301);
+}
+if (REDIRECTS_410.includes(redirectKey)) {
+  return new Response('Gone', { status: 410 });
+}
+
 // 1. Fetch subject (carries chairs[])
 const subject = await fetchSubjectById(subjectId);
 if (!subject) {
