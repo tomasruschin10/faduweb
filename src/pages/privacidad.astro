@@ -1,0 +1,95 @@
+---
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout
+  title="Política de Privacidad — Muy App"
+  description="Política de privacidad de Muy App: qué datos recolectamos, para qué los usamos y cómo protegemos tu información."
+  url="https://muyapp.com/privacidad"
+>
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+  </Fragment>
+
+  <main class="bg-white py-14">
+    <div class="mx-auto max-w-3xl px-6">
+      <nav class="text-xs text-neutral-500 mb-8">
+        <a href="/" class="hover:text-[#EB5E29]">Inicio</a>
+        <span class="mx-2">›</span>
+        <span class="text-neutral-900">Privacidad</span>
+      </nav>
+
+      <h1 class="text-3xl font-bold text-neutral-900 mb-2">Política de Privacidad</h1>
+      <p class="text-sm text-neutral-500 mb-10">Última actualización: 19 de mayo de 2026</p>
+
+      <div class="prose prose-neutral max-w-none space-y-10 text-neutral-700">
+
+        <section>
+          <h2 class="text-xl font-semibold text-neutral-900 mb-3">1. Qué datos recolectamos</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Datos de cuenta:</strong> dirección de correo electrónico, nombre o alias, carrera y facultad seleccionadas al registrarse.</li>
+            <li><strong>Contenido generado:</strong> opiniones, tags y cualquier texto que publiques en la plataforma.</li>
+            <li><strong>Datos de uso:</strong> pantallas visitadas, acciones realizadas dentro de la app (botones presionados, búsquedas, filtros aplicados).</li>
+            <li><strong>Datos técnicos:</strong> tipo de dispositivo, versión del sistema operativo, identificador anónimo de instalación, y registros de errores.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-neutral-900 mb-3">2. Para qué usamos tus datos</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>Proveer y mejorar las funcionalidades de la plataforma.</li>
+            <li>Personalizar el contenido según tu facultad y carrera.</li>
+            <li>Detectar y corregir errores técnicos.</li>
+            <li>Entender cómo se usa la app para priorizar mejoras (análisis agregado y anónimo).</li>
+            <li>Enviarte notificaciones relevantes si las activaste (con tu consentimiento explícito).</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-neutral-900 mb-3">3. Herramientas de terceros que usamos</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>
+              <strong>Amplitude:</strong> plataforma de análisis de comportamiento. Registra eventos de uso de forma anónima
+              (pantallas visitadas, acciones). No comparte datos personales identificables con terceros.
+              <a href="https://amplitude.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[#EB5E29] hover:underline">Política de Amplitude</a>.
+            </li>
+            <li>
+              <strong>Firebase Crashlytics:</strong> detección de errores y crashes en la app. Recopila información técnica
+              del dispositivo en caso de fallo para ayudarnos a corregir bugs.
+              <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer" class="text-[#EB5E29] hover:underline">Política de Firebase</a>.
+            </li>
+            <li>
+              <strong>OneSignal:</strong> servicio de notificaciones push. Solo se activa si otorgás permiso explícito en tu dispositivo.
+            </li>
+            <li>
+              <strong>Google Analytics:</strong> análisis de tráfico en el sitio web muyapp.com (no en la app móvil).
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-neutral-900 mb-3">4. Almacenamiento y seguridad</h2>
+          <p>
+            Los datos se almacenan en servidores de DigitalOcean con conexiones cifradas (TLS). No vendemos ni
+            compartimos tu información personal con terceros con fines comerciales.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-neutral-900 mb-3">5. Tus derechos</h2>
+          <p>Podés solicitar en cualquier momento:</p>
+          <ul class="list-disc pl-5 space-y-2 mt-2">
+            <li>Acceso a los datos personales que tenemos sobre vos.</li>
+            <li>Corrección de datos incorrectos.</li>
+            <li>Eliminación de tu cuenta y datos asociados.</li>
+          </ul>
+          <p class="mt-3">
+            Para ejercer estos derechos escribinos a
+            <a href="mailto:hola@muyapp.com" class="text-[#EB5E29] hover:underline">hola@muyapp.com</a>.
+          </p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+</Layout>
