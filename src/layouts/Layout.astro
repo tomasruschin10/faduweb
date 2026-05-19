@@ -53,5 +53,15 @@ const { title, description, url, image } = Astro.props as Props;
         <ContentLoader client:idle>
             <slot />
         </ContentLoader>
+        <footer class="border-t border-neutral-200 bg-white py-6 mt-8">
+          <div class="mx-auto max-w-6xl px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-neutral-500">
+            <span>© {new Date().getFullYear()} Muy App — Plataforma de estudiantes UBA</span>
+            <nav class="flex gap-6">
+              <a href="/terminos" class="hover:text-[#EB5E29] transition-colors">Términos de uso</a>
+              <a href="/privacidad" class="hover:text-[#EB5E29] transition-colors">Privacidad</a>
+              <a href="mailto:hola@muyapp.com" class="hover:text-[#EB5E29] transition-colors">Contacto</a>
+            </nav>
+          </div>
+        </footer>
     </body>
 </html>
