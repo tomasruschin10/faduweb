@@ -41,12 +41,33 @@ function preview(input: string | null | undefined, max = 200): string {
   return clean.length > max ? `${clean.slice(0, max)}…` : clean;
 }
 
-const seoTitle = `Opiniones ${subject.name}${career ? ` ${career.name}` : ""}${
-  facultySlug ? ` ${facultySlug.shortName}` : ""
-} — Muy App`;
-const seoDesc = `Opiniones reales sobre la materia ${subject.name}${
-  career ? ` de ${career.name}` : ""
-}. Leé qué dicen los estudiantes sobre las cátedras y cómo les fue.`;
+// Conteo de opiniones por cátedra desde las opiniones ya fetcheadas.
+// Solo linkear cátedras con 3+ opiniones en la muestra (las que tienen
+// página indexable). Evita links internos a páginas 404 (0 opiniones)
+// o noindex (1-2 opiniones).
+const chairOpinionCounts = new Map<string, number>();
+for (const op of opinions) {
+  if (op.professor) {
+    const s = slugify(op.professor);
+    chairOpinionCounts.set(s, (chairOpinionCounts.get(s) ?? 0) + 1);
+  }
+}
+const linkableChairs = chairs.filter(
+  (c) => (chairOpinionCounts.get(slugify(c)) ?? 0) >= 3,
+);
+
+const opCount = opinions.length;
+
+const seoTitle = opCount > 0
+  ? `${subject.name} — ${opCount} opiniones de estudiantes${career ? ` · ${career.name}` : ""}${facultySlug ? ` ${facultySlug.shortName}` : ""}`
+  : `Opiniones ${subject.name}${career ? ` ${career.name}` : ""}${facultySlug ? ` ${facultySlug.shortName}` : ""} — Muy App`;
+
+const descChairs = linkableChairs.length > 0
+  ? ` Cátedras: ${linkableChairs.slice(0, 3).join(", ")}${linkableChairs.length > 3 ? " y más" : ""}.`
+  : "";
+const seoDesc = opCount > 0
+  ? `${opCount} opiniones de estudiantes de ${career?.name ?? "UBA"} sobre ${subject.name}.${descChairs} Leé experiencias reales antes de inscribirte.`
+  : `Opiniones reales sobre la materia ${subject.name}${career ? ` de ${career.name}` : ""}. Leé qué dicen los estudiantes sobre las cátedras y cómo les fue.`;
 
 const canonicalUrl = `https://muyapp.com/materia/${subject.id}/${slugify(subject.name)}`;
 
@@ -70,6 +91,34 @@ const jsonLd: Record<string, unknown> = {
     },
   }),
 };
+
+// FAQPage JSON-LD — solo cuando hay ai_summary y/o cátedras.
+// Preguntas derivadas de datos reales: ai_summary y lista de cátedras.
+const faqItems: { question: string; answer: string }[] = [];
+if (subject.ai_summary?.trim()) {
+  faqItems.push({
+    question: `¿Cómo es la materia ${subject.name}?`,
+    answer: subject.ai_summary.trim(),
+  });
+}
+if (chairs.length > 0) {
+  const chairList = chairs.slice(0, 5).join(", ");
+  faqItems.push({
+    question: `¿Qué cátedras tiene ${subject.name} en la UBA?`,
+    answer: `${subject.name} tiene ${chairs.length} cátedra${chairs.length > 1 ? "s" : ""}: ${chairList}${chairs.length > 5 ? ", entre otras" : ""}.`,
+  });
+}
+const faqJsonLd = faqItems.length > 0
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqItems.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    }
+  : null;
 ---
 
 <Layout
@@ -78,6 +127,9 @@ const jsonLd: Record<string, unknown> = {
   url={canonicalUrl}
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
+  {faqJsonLd && (
+    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} slot="head" />
+  )}
   <main class="bg-white">
     <!-- HERO -->
     <section class="bg-gradient-to-br from-orange-50 via-white to-orange-50 py-14 md:py-20">
@@ -131,7 +183,7 @@ const jsonLd: Record<string, unknown> = {
     {subject.ai_summary && subject.ai_summary.trim() && (
       <section class="bg-white py-10">
         <div class="mx-auto max-w-5xl px-6">
-          <h2 class="text-xl font-bold text-neutral-900">Sobre esta materia</h2>
+          <h2 class="text-xl font-bold text-neutral-900">Sobre {subject.name}</h2>
           <p class="mt-4 text-neutral-700 leading-relaxed">{subject.ai_summary}</p>
         </div>
       </section>
@@ -145,11 +197,20 @@ const jsonLd: Record<string, unknown> = {
             Cátedras disponibles
           </h2>
           <div class="mt-6 flex flex-wrap gap-2">
-            {chairs.map((chair) => (
-              <span class="rounded-full border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-medium text-neutral-700">
-                {chair}
-              </span>
-            ))}
+            {chairs.map((chair) =>
+              (chairOpinionCounts.get(slugify(chair)) ?? 0) >= 3 ? (
+                <a
+                  href={`/catedra/${subject.id}/${slugify(chair)}`}
+                  class="rounded-full border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-medium text-neutral-700 hover:border-[#EB5E29]/50 transition"
+                >
+                  {chair}
+                </a>
+              ) : (
+                <span class="rounded-full border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-medium text-neutral-700">
+                  {chair}
+                </span>
+              )
+            )}
           </div>
         </div>
       </section>
@@ -212,9 +273,9 @@ const jsonLd: Record<string, unknown> = {
     <!-- FINAL CTA -->
     <section class="bg-gradient-to-br from-[#EB5E29] to-[#D85A30] py-16 text-white">
       <div class="mx-auto max-w-4xl px-6 text-center">
-        <h2 class="text-3xl font-bold">
+        <p class="text-3xl font-bold">
           Descargá Muy App para ver todo
-        </h2>
+        </p>
         <p class="mx-auto mt-3 max-w-xl text-white/90">
           Opiniones completas, materiales, cátedras y tu progreso en {subject.name}.
         </p>
