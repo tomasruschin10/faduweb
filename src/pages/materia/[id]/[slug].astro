@@ -41,10 +41,16 @@ function preview(input: string | null | undefined, max = 200): string {
   return clean.length > max ? `${clean.slice(0, max)}…` : clean;
 }
 
-// Conteo de opiniones por cátedra desde las opiniones ya fetcheadas.
-// Solo linkear cátedras con 3+ opiniones en la muestra (las que tienen
-// página indexable). Evita links internos a páginas 404 (0 opiniones)
-// o noindex (1-2 opiniones).
+// Conteo de opiniones por cátedra derivado de la muestra ya fetcheada
+// (limit: 50, orden cronológico desc). El filtro es intencionalmente
+// conservador: puede omitir links a cátedras que SÍ tienen página viva
+// (si sus opiniones cayeron fuera del top 50), pero NUNCA genera un link
+// a una página 404. Un falso positivo es estructuralmente imposible:
+// para que una cátedra aparezca 3+ veces en opiniones.professor necesita
+// tener ≥3 opiniones totales, y eso es exactamente el umbral que hace que
+// su página de cátedra exista y sea indexable. Para conteos exactos habría
+// que consultar la base (SELECT COUNT(*) ... GROUP BY professor), lo que
+// requeriría un endpoint dedicado o un fetch adicional sin límite.
 const chairOpinionCounts = new Map<string, number>();
 for (const op of opinions) {
   if (op.professor) {
