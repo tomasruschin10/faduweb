@@ -1,7 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import StoreBadges from "@/components/StoreBadges.astro";
-import { FACULTY_SLUGS, type FacultySlug } from "@/lib/faculty-slug";
+import { FACULTY_SLUGS, slugify, type FacultySlug } from "@/lib/faculty-slug";
 import {
   fetchOpinions,
   fetchOpinionsMeta,
@@ -308,7 +308,9 @@ const fmt = new Intl.NumberFormat("es-AR");
                 <a
                   href={
                     op.subject_id
-                      ? `/materia/${op.subject_id}`
+                      ? op.subject?.name
+                        ? `/materia/${op.subject_id}/${slugify(op.subject.name)}`
+                        : `/materia/${op.subject_id}`
                       : "/mis-opiniones"
                   }
                   class="group flex flex-col rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md"

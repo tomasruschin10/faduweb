@@ -3,6 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 import {
   FACULTY_SLUGS,
   getFacultySlugById,
+  slugify,
 } from "@/lib/faculty-slug";
 import {
   fetchCareersByFaculty,
@@ -167,7 +168,9 @@ const seoTitle = `${seoTitleParts.join(" — ")} — Muy App`;
                 <a
                   href={
                     op.subject_id
-                      ? `/materia/${op.subject_id}`
+                      ? op.subject?.name
+                        ? `/materia/${op.subject_id}/${slugify(op.subject.name)}`
+                        : `/materia/${op.subject_id}`
                       : "/mis-opiniones"
                   }
                   class="block rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md"
