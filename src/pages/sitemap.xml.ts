@@ -40,6 +40,7 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/`, changefreq: "daily", priority: 1.0 },
     { loc: `${SITE}/download`, changefreq: "monthly", priority: 0.9 },
     { loc: `${SITE}/ofertas`, changefreq: "daily", priority: 0.8 },
+    { loc: `${SITE}/descuentos`, changefreq: "weekly", priority: 0.7 },
     { loc: `${SITE}/mis-opiniones`, changefreq: "weekly", priority: 0.6 },
     { loc: `${SITE}/blog`, changefreq: "weekly", priority: 0.6 },
   ];

@@ -401,6 +401,47 @@ export async function fetchActiveManualOffers(): Promise<ManualOffer[]> {
   }
 }
 
+// ── Promotions (descuentos) ──────────────────────────────────────────────────
+//
+// GET /promotions/active is public (no @UseGuards) — intentional since the
+// original commit. RISK: if a guard is added in future, this returns [] and
+// /descuentos shows the empty state silently.
+//
+// SECURITY: coupon_code is intentionally stripped here on the server so it
+// never appears in the SSR-rendered HTML. The browser never receives it.
+
+export type WebPromotion = {
+  id: number;
+  title: string;
+  description: string;
+  discount_percentage: number;
+  business_name: string;
+  url: string | null;
+  start_date: string;
+  end_date: string;
+  is_featured: boolean;
+  image: { id: number; url: string } | null;
+  // coupon_code intentionally omitted — stripped server-side before serialization
+};
+
+export async function fetchActivePromotions(): Promise<WebPromotion[]> {
+  const data = await fetchJson<any[]>("/promotions/active");
+  if (!Array.isArray(data)) return [];
+  return data.map((p): WebPromotion => ({
+    id: p.id,
+    title: p.title ?? "",
+    description: p.description ?? "",
+    discount_percentage: Number(p.discount_percentage ?? 0),
+    business_name: p.business_name ?? "",
+    url: p.url ?? null,
+    start_date: p.start_date ?? "",
+    end_date: p.end_date ?? "",
+    is_featured: Boolean(p.is_featured),
+    image: p.image?.url ? { id: p.image.id, url: p.image.url } : null,
+    // coupon_code: deliberately not mapped
+  }));
+}
+
 /** GET /blog/:slug — public post detail + related. */
 export async function fetchBlogPost(
   slug: string,
