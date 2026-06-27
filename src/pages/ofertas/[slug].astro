@@ -1,0 +1,172 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { fetchManualOfferById } from "@/lib/ssr-api";
+import { slugify } from "@/lib/faculty-slug";
+
+const { slug } = Astro.params as { slug: string };
+
+// Extract id from the last hyphen-separated segment:
+// "desarrollador-backend-nodejs-globant-42" → "42"
+const id = parseInt(slug.split("-").pop() ?? "");
+if (!id || isNaN(id)) return Astro.redirect("/ofertas", 301);
+
+const offer = await fetchManualOfferById(id);
+
+// Not found or not approved → 404
+if (!offer) return new Response(null, { status: 404 });
+
+// Build canonical slug and redirect if URL doesn't match.
+// Prevents duplicate-content indexing for malformed slugs.
+function buildSlug(title: string | null, company: string | null, id: number) {
+  const parts = [title, company]
+    .filter((s): s is string => !!s)
+    .map((s) => slugify(s));
+  return [...parts, String(id)].join("-").replace(/-{2,}/g, "-");
+}
+const canonicalSlug = buildSlug(offer.title, offer.company, offer.id);
+const canonicalUrl = `https://muyapp.com/ofertas/${canonicalSlug}`;
+
+if (slug !== canonicalSlug) {
+  return Astro.redirect(canonicalUrl, 301);
+}
+
+// ── Expiration logic ─────────────────────────────────────────────────────────
+const now = new Date();
+const endDate = offer.end_date ? new Date(offer.end_date) : null;
+const isExpired = endDate !== null && endDate < now;
+const daysExpired = isExpired && endDate
+  ? Math.floor((now.getTime() - endDate.getTime()) / 86_400_000)
+  : 0;
+
+// 410 Gone after 90 days: URL existed, offer is gone, tell crawlers to drop it.
+if (isExpired && daysExpired >= 90) {
+  return new Response(null, { status: 410 });
+}
+
+// ── JSON-LD JobPosting ───────────────────────────────────────────────────────
+// Google uses validThrough in the past to remove expired jobs from Google Jobs
+// results without penalizing the site. No jobStatus needed — validThrough is enough.
+const jobPosting: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  title: offer.title ?? "",
+  description: offer.description ?? "",
+  url: canonicalUrl,
+  datePosted: (offer.start_date ?? offer.created_at).slice(0, 10),
+  jobLocation: {
+    "@type": "Place",
+    address: { "@type": "PostalAddress", addressCountry: "AR" },
+  },
+};
+if (offer.company) {
+  jobPosting.hiringOrganization = {
+    "@type": "Organization",
+    name: offer.company,
+  };
+}
+if (offer.end_date) {
+  jobPosting.validThrough = `${offer.end_date}T23:59:59`;
+}
+
+// ── Meta ─────────────────────────────────────────────────────────────────────
+const pageTitle = [offer.title, offer.company].filter(Boolean).join(" — ");
+const pageDesc = (offer.description ?? "Oferta laboral para estudiantes universitarios.")
+  .replace(/\n/g, " ")
+  .slice(0, 155);
+---
+
+<Layout
+  title={`${pageTitle} — Muy App`}
+  description={pageDesc}
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jobPosting)} slot="head" />
+
+  <main class="bg-white">
+    <!-- Hero / breadcrumb -->
+    <section class="bg-gradient-to-br from-orange-50 via-white to-orange-50 py-10">
+      <div class="mx-auto max-w-4xl px-6">
+        <nav class="text-xs text-neutral-500">
+          <a href="/" class="hover:text-[#EB5E29]">Inicio</a>
+          <span class="mx-2">›</span>
+          <a href="/ofertas" class="hover:text-[#EB5E29]">Ofertas</a>
+          <span class="mx-2">›</span>
+          <span class="text-neutral-900 line-clamp-1">{offer.title}</span>
+        </nav>
+
+        {isExpired && (
+          <div class="mt-6 rounded-xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm text-orange-800">
+            Esta búsqueda ya cerró —{" "}
+            <a href="/ofertas" class="font-semibold underline hover:text-orange-900">
+              encontrá otras oportunidades
+            </a>.
+          </div>
+        )}
+
+        <h1 class="mt-6 text-3xl font-bold text-neutral-900 md:text-4xl">
+          {offer.title}
+        </h1>
+        {offer.company && (
+          <p class="mt-2 text-lg text-neutral-600">{offer.company}</p>
+        )}
+        {offer.end_date && !isExpired && (
+          <p class="mt-1 text-sm text-neutral-400">
+            Cierra el {new Date(offer.end_date).toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" })}
+          </p>
+        )}
+      </div>
+    </section>
+
+    <!-- Description + CTA -->
+    <section class="py-12">
+      <div class="mx-auto max-w-4xl px-6">
+        {offer.description ? (
+          <p class="whitespace-pre-line leading-relaxed text-neutral-700">
+            {offer.description}
+          </p>
+        ) : (
+          <p class="text-neutral-400">Sin descripción disponible.</p>
+        )}
+
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          {!isExpired && offer.url ? (
+            <a
+              href={offer.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-2xl bg-[#EB5E29] px-8 py-4 font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:bg-[#D85A30]"
+            >
+              Ver oferta
+            </a>
+          ) : (
+            <span class="inline-flex cursor-not-allowed items-center justify-center rounded-2xl bg-neutral-100 px-8 py-4 font-semibold text-neutral-400">
+              Búsqueda cerrada
+            </span>
+          )}
+          <a
+            href="/ofertas"
+            class="inline-flex items-center justify-center rounded-2xl border border-neutral-200 px-8 py-4 font-semibold text-neutral-700 transition hover:border-[#EB5E29]/50"
+          >
+            Ver más ofertas →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download CTA -->
+    <section class="bg-gradient-to-br from-[#EB5E29] to-[#D85A30] py-14 text-white">
+      <div class="mx-auto max-w-4xl px-6 text-center">
+        <h2 class="text-2xl font-bold">Encontrá más oportunidades en Muy App</h2>
+        <p class="mx-auto mt-3 max-w-lg text-white/90">
+          Recibí alertas de nuevas ofertas filtradas por tu carrera universitaria.
+        </p>
+        <a
+          href="/download"
+          class="mt-8 inline-flex items-center justify-center rounded-2xl bg-white px-8 py-4 font-semibold text-[#EB5E29] shadow-lg transition hover:bg-neutral-100"
+        >
+          Descargar gratis
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>

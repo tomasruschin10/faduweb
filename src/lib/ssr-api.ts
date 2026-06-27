@@ -325,6 +325,82 @@ export async function fetchChairsForSitemap(): Promise<ChairEntry[]> {
   });
 }
 
+// ── Manual offers (legacy /offer table) ─────────────────────────────────────
+//
+// RISK: GET /offer/:id is public only because JwtAuthGuard is commented out
+// in the backend (offer.controller.ts). If someone re-enables it, this fetch
+// will receive 401 and all detail pages will degrade to 404. Watch backend
+// deploys — if detail pages start 404ing, check that guard first.
+
+export type ManualOffer = {
+  id: number;
+  title: string | null;
+  company: string | null;
+  description: string | null;
+  url: string | null;
+  end_date: string | null;   // "YYYY-MM-DD" or null (no expiry)
+  start_date: string | null;
+  approved: boolean;
+  created_at: string;
+};
+
+/**
+ * GET /offer/:id — fetches a single manual (legacy) offer.
+ * Returns null if: not found, not approved, endpoint returns 401/403,
+ * or any network error. Callers treat null as 404.
+ */
+export async function fetchManualOfferById(
+  id: number,
+): Promise<ManualOffer | null> {
+  try {
+    const data = await fetchJson<any>(`/offer/${id}`);
+    if (!data) return null;
+    // Treat unapproved offers as non-existent — never expose to crawlers.
+    if (!data.approved) return null;
+    return {
+      id: data.id,
+      title: data.title ?? null,
+      // Legacy offers store company via the partner relation.
+      company: data.partner?.name ?? data.company ?? null,
+      description: data.description ?? null,
+      url: data.url ?? null,
+      end_date: data.end_date ?? null,
+      start_date: data.start_date ?? null,
+      approved: Boolean(data.approved),
+      created_at: data.created_at ?? new Date().toISOString(),
+    };
+  } catch {
+    // Covers 404, 401 (if guard re-enabled), network errors.
+    return null;
+  }
+}
+
+/**
+ * GET /offer/all/work/web — active manual offers list (no JWT required).
+ * Used by the sitemap generator. Already filtered by end_date >= NOW().
+ */
+export async function fetchActiveManualOffers(): Promise<ManualOffer[]> {
+  try {
+    const data = await fetchJson<any[]>("/offer/all/work/web");
+    if (!Array.isArray(data)) return [];
+    return data
+      .filter((o) => o.approved)
+      .map((o): ManualOffer => ({
+        id: o.id,
+        title: o.title ?? null,
+        company: o.partner?.name ?? o.company ?? null,
+        description: o.description ?? null,
+        url: o.url ?? null,
+        end_date: o.end_date ?? null,
+        start_date: o.start_date ?? null,
+        approved: Boolean(o.approved),
+        created_at: o.created_at ?? "",
+      }));
+  } catch {
+    return [];
+  }
+}
+
 /** GET /blog/:slug — public post detail + related. */
 export async function fetchBlogPost(
   slug: string,

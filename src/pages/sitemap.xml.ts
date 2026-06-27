@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 
 import { FACULTY_SLUGS, slugify } from "@/lib/faculty-slug";
 import {
+  fetchActiveManualOffers,
   fetchAllCareers,
   fetchAllSubjects,
   fetchBlogPosts,
@@ -52,10 +53,11 @@ export const GET: APIRoute = async () => {
   }
 
   try {
-    const [careers, subjects, chairs] = await Promise.all([
+    const [careers, subjects, chairs, manualOffers] = await Promise.all([
       fetchAllCareers(),
       fetchAllSubjects(),
       fetchChairsForSitemap(),
+      fetchActiveManualOffers(),
     ]);
 
     // Fetch all published blog posts (paginate until exhausted)
@@ -94,6 +96,18 @@ export const GET: APIRoute = async () => {
         loc: `${SITE}/catedra/${c.subject_id}/${slugify(c.professor)}`,
         changefreq: "monthly",
         priority: 0.5,
+      });
+    }
+    for (const o of manualOffers) {
+      const parts = [o.title, o.company]
+        .filter((s): s is string => !!s)
+        .map((s) => slugify(s));
+      const slug = [...parts, String(o.id)].join("-").replace(/-{2,}/g, "-");
+      entries.push({
+        loc: `${SITE}/ofertas/${slug}`,
+        lastmod: o.start_date ?? o.created_at,
+        changefreq: "weekly",
+        priority: 0.7,
       });
     }
   } catch {

@@ -1,10 +1,19 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import { getFacultySlugById } from "@/lib/faculty-slug";
+import { getFacultySlugById, slugify } from "@/lib/faculty-slug";
 import {
   fetchJobOffers,
   type WebJobOffer,
 } from "@/lib/ssr-api";
+
+function offerHref(o: WebJobOffer): string {
+  if (o.source !== "manual") return o.url; // scrapeadas → URL externa
+  const parts = [o.title, o.company]
+    .filter((s): s is string => !!s)
+    .map((s) => slugify(s));
+  const slug = [...parts, String(o.id)].join("-").replace(/-{2,}/g, "-");
+  return `/ofertas/${slug}`;
+}
 
 
 const url = new URL(Astro.request.url);
@@ -88,9 +97,8 @@ function relativeTime(iso: string): string {
                 : null;
               return (
                 <a
-                  href={o.url}
-                  target="_blank"
-                  rel="noopener"
+                  href={offerHref(o)}
+                  {...(o.source !== "manual" ? { target: "_blank", rel: "noopener" } : {})}
                   class="block rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md"
                 >
                   <div class="flex items-start justify-between gap-4">
@@ -99,6 +107,11 @@ function relativeTime(iso: string): string {
                       <div class="mt-1 text-sm text-neutral-600">
                         {[o.company, o.location].filter(Boolean).join(" · ") || "—"}
                       </div>
+                      {o.description && (
+                        <p class="mt-2 line-clamp-2 text-sm text-neutral-500">
+                          {o.description}
+                        </p>
+                      )}
                       <div class="mt-3 flex flex-wrap items-center gap-2">
                         <span
                           class="rounded-full px-3 py-1 text-xs font-semibold"
