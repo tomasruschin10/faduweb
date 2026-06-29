@@ -16,9 +16,10 @@ interface Props {
     description?: string;
     url?: string;
     image?: string;
+    hideCreateOpinionBtn?: boolean;
 }
 
-const { title, description, url, image } = Astro.props as Props;
+const { title, description, url, image, hideCreateOpinionBtn = false } = Astro.props as Props;
 ---
 
 <!DOCTYPE html>
@@ -49,7 +50,7 @@ const { title, description, url, image } = Astro.props as Props;
         <Toaster client:idle />
         <OnboardingModal client:idle/>
         <ModalProvider client:idle />
-        <Header/>
+        <Header hideCreateOpinionBtn={hideCreateOpinionBtn} />
         <ContentLoader client:idle>
             <slot />
         </ContentLoader>

@@ -33,9 +33,24 @@ interface CreateOpinionModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSubmit: (opinionData: OpinionPayload) => void;
+  /** Pre-filled mode: lock the subject to this id (bypasses career fetch) */
+  initialSubjectId?: number;
+  initialSubjectName?: string;
+  /** Chairs for the locked subject — loaded from page props, not from career API */
+  initialChairs?: string[];
+  /** Pre-select a specific chair (e.g. when opening from a /catedra page) */
+  initialChair?: string;
 }
 
-const CreateOpinionModal: React.FC<CreateOpinionModalProps> = ({ isOpen, onClose, onSubmit }) => {
+const CreateOpinionModal: React.FC<CreateOpinionModalProps> = ({
+  isOpen,
+  onClose,
+  onSubmit,
+  initialSubjectId,
+  initialSubjectName,
+  initialChairs,
+  initialChair,
+}) => {
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [professors, setProfessors] = useState<string[]>([]);
 
@@ -77,12 +92,27 @@ const CreateOpinionModal: React.FC<CreateOpinionModalProps> = ({ isOpen, onClose
 
   useEffect(() => {
     if (isOpen) {
-      fetchSubjects();
-      reset();
+      if (initialSubjectId) {
+        // Pre-filled mode: skip career fetch, load chairs from props
+        setProfessors(initialChairs || []);
+        reset({
+          subject_id: String(initialSubjectId),
+          title: '',
+          description: '',
+          currentSchoolYear: '',
+          professor: initialChair || '',
+          anonymous: false,
+        });
+      } else {
+        fetchSubjects();
+        reset();
+      }
     }
   }, [isOpen, reset]);
 
   useEffect(() => {
+    // In pre-filled mode the subject is locked; chairs come from props, not the career list.
+    if (initialSubjectId) return;
     if (selectedSubjectId) {
       const subject = subjects.find((s) => s.id === parseInt(selectedSubjectId));
       setProfessors(subject?.chairs || []);
@@ -121,24 +151,31 @@ const CreateOpinionModal: React.FC<CreateOpinionModalProps> = ({ isOpen, onClose
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
               <label htmlFor="subject_id" className="block text-sm font-medium text-muted-foreground">Materia</label>
-              <Controller
-                name="subject_id"
-                control={control}
-                render={({ field }) => (
-                  <Select onValueChange={field.onChange} value={field.value}>
-                    <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Selecciona una materia" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {subjects.map((subject) => (
-                        <SelectItem key={subject.id} value={subject.id.toString()}>
-                          {subject.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                )}
-              />
+              {initialSubjectId ? (
+                // Locked mode: subject comes from page context, cannot be changed
+                <div className="w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-muted-foreground cursor-not-allowed">
+                  {initialSubjectName}
+                </div>
+              ) : (
+                <Controller
+                  name="subject_id"
+                  control={control}
+                  render={({ field }) => (
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <SelectTrigger className="w-full">
+                        <SelectValue placeholder="Selecciona una materia" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {subjects.map((subject) => (
+                          <SelectItem key={subject.id} value={subject.id.toString()}>
+                            {subject.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+                />
+              )}
               {errors.subject_id && <p className="text-sm text-red-500">{errors.subject_id.message}</p>}
             </div>
             

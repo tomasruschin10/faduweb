@@ -8,6 +8,11 @@ import CreateOpinionButton from "./CreateOpinionButton";
 import NavigationLinks from "./NavigationLinks";
 import MobileMenu from "./MobileMenu";
 import FacultySelector from "./FacultySelector";
+
+interface Props {
+  hideCreateOpinionBtn?: boolean;
+}
+const { hideCreateOpinionBtn = false } = Astro.props;
 ---
 
 <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-neutral-200">
@@ -33,7 +38,7 @@ import FacultySelector from "./FacultySelector";
           Descargar app
         </a>
         <div class="hidden md:flex gap-2">
-          <CreateOpinionButton client:idle />
+          {!hideCreateOpinionBtn && <CreateOpinionButton client:idle />}
           <AuthButton client:load/>
         </div>
       </div>

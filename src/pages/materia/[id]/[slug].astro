@@ -7,6 +7,7 @@ import {
   type WebOpinion,
 } from "@/lib/ssr-api";
 import { getFacultySlugById, slugify } from "@/lib/faculty-slug";
+import OpinarButton from "@/components/opinions/OpinarButton";
 
 const { id } = Astro.params as { id: string; slug: string };
 const subjectId = Number(id);
@@ -131,6 +132,7 @@ const faqJsonLd = faqItems.length > 0
   title={seoTitle}
   description={seoDesc}
   url={canonicalUrl}
+  hideCreateOpinionBtn={true}
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
   {faqJsonLd && (
@@ -225,13 +227,21 @@ const faqJsonLd = faqItems.length > 0
     <!-- OPINIONES -->
     <section class="bg-neutral-50 py-16">
       <div class="mx-auto max-w-5xl px-6">
-        <div class="flex items-end justify-between">
+        <div class="flex items-center justify-between flex-wrap gap-3">
           <h2 class="text-xl font-bold text-neutral-900 md:text-2xl">
             Qué dicen los estudiantes
           </h2>
-          <span class="text-sm text-neutral-500">
-            {opinions.length} {opinions.length === 1 ? "opinión" : "opiniones"}
-          </span>
+          <div class="flex items-center gap-3">
+            <span class="text-sm text-neutral-500">
+              {opinions.length} {opinions.length === 1 ? "opinión" : "opiniones"}
+            </span>
+            <OpinarButton
+              subjectId={subject.id}
+              subjectName={subject.name}
+              chairs={chairs}
+              client:idle
+            />
+          </div>
         </div>
 
         {opinions.length === 0 ? (
