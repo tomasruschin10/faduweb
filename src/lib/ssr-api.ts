@@ -62,6 +62,7 @@ export type Subject = {
   chairs?: string[] | null;
   selective?: boolean;
   ai_summary?: string | null;
+  opinionsCount?: number | null;
   subjectCategory?: {
     id: number;
     name: string;

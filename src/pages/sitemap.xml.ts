@@ -86,6 +86,7 @@ export const GET: APIRoute = async () => {
       });
     }
     for (const s of subjects) {
+      if (!s.opinionsCount) continue;
       entries.push({
         loc: `${SITE}/materia/${s.id}/${slugify(s.name)}`,
         changefreq: "weekly",

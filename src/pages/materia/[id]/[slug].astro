@@ -135,6 +135,7 @@ const faqJsonLd = faqItems.length > 0
   hideCreateOpinionBtn={true}
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
+  {opCount === 0 && <meta name="robots" content="noindex" slot="head" />}
   {faqJsonLd && (
     <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} slot="head" />
   )}
