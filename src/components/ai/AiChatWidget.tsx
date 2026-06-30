@@ -45,7 +45,7 @@ const AiChatWidgetInner: React.FC<Props> = ({ subjectId, subjectName }) => {
       const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, subjectId }),
+        body: JSON.stringify({ message, subjectId, subjectName }),
       });
 
       let body: any = null;
