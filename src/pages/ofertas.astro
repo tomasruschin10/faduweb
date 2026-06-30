@@ -8,6 +8,7 @@ import {
 
 function offerHref(o: WebJobOffer): string {
   if (o.source !== "manual") return o.url; // scrapeadas → URL externa
+  if (o.source_id?.startsWith("ct-")) return o.url; // Computrabajo → URL externa
   const parts = [o.title, o.company]
     .filter((s): s is string => !!s)
     .map((s) => slugify(s));
