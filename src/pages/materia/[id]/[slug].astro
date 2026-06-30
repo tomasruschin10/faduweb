@@ -8,6 +8,7 @@ import {
 } from "@/lib/ssr-api";
 import { getFacultySlugById, slugify } from "@/lib/faculty-slug";
 import OpinarButton from "@/components/opinions/OpinarButton";
+import AiChatWidget from "@/components/ai/AiChatWidget";
 
 const { id } = Astro.params as { id: string; slug: string };
 const subjectId = Number(id);
@@ -197,6 +198,17 @@ const faqJsonLd = faqItems.length > 0
         </div>
       </section>
     )}
+
+    <!-- AI CHAT WIDGET -->
+    <section class="bg-white pb-10">
+      <div class="mx-auto max-w-5xl px-6">
+        <AiChatWidget
+          subjectId={subjectId}
+          subjectName={subject.name}
+          client:idle
+        />
+      </div>
+    </section>
 
     <!-- CÁTEDRAS -->
     {chairs.length > 0 && (
