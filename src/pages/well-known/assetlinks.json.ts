@@ -17,7 +17,7 @@ export const GET: APIRoute = () => {
       target: {
         namespace: "android_app",
         package_name: ANDROID_PACKAGE,
-        sha256_cert_fingerprints: ["REPLACE_WITH_PRODUCTION_SHA256"],
+        sha256_cert_fingerprints: ["1B:49:66:AD:6D:1F:D8:F0:06:C6:62:3F:0B:F6:07:5D:98:F6:E8:6F:CE:A7:37:F9:AD:1B:30:0D:A5:F2:2D:95"],
       },
     },
   ];
