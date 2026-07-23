@@ -25,6 +25,7 @@ export const GET: APIRoute = () => {
             "/oferta/*",
             "/job/*",
             "/download",
+            "/abrir",
           ],
         },
       ],
