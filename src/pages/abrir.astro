@@ -1,0 +1,16 @@
+---
+const APP_STORE_URL = "https://apps.apple.com/app/id1642521024";
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=dev.millionsolutions.faduapp";
+const FALLBACK_URL = "https://muyapp.com";
+
+const ua = (Astro.request.headers.get("user-agent") || "").toLowerCase();
+
+if (/iphone|ipad|ipod/.test(ua)) {
+  return Astro.redirect(APP_STORE_URL, 302);
+}
+if (/android/.test(ua)) {
+  return Astro.redirect(PLAY_STORE_URL, 302);
+}
+return Astro.redirect(FALLBACK_URL, 302);
+---
