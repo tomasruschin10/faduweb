@@ -26,48 +26,43 @@ const careerId =
   subject.subjectCategory?.career_id ??
   null;
 
-const [career, opinions] = await Promise.all([
+const [career, allOpinions] = await Promise.all([
   careerId ? fetchCareerById(careerId) : Promise.resolve(null),
-  fetchOpinions({ limit: 50, subjectId }),
+  // 500 para capturar todas las cátedras; en la página solo mostramos las
+  // primeras 50 opiniones, pero usamos la lista completa para derivar chairs.
+  fetchOpinions({ limit: 500, subjectId }),
 ]);
 
 const facultySlug = career?.faculty_id
   ? getFacultySlugById(career.faculty_id)
   : undefined;
 
-const chairs: string[] = Array.isArray(subject.chairs) ? subject.chairs : [];
-
-function preview(input: string | null | undefined, max = 200): string {
-  if (!input) return "";
-  const clean = input.replace(/\s+/g, " ").trim();
-  return clean.length > max ? `${clean.slice(0, max)}…` : clean;
+// Derivar cátedras de opinions.professor — fuente de verdad, igual que en
+// la página de cátedra. subject.chairs es una columna estática que puede
+// tener entradas sin opiniones reales, lo que generaría chips que redirigen
+// de vuelta a esta misma página.
+const professorBySlug = new Map<string, string>();
+const countBySlug = new Map<string, number>();
+for (const op of allOpinions) {
+  if (!op.professor) continue;
+  const s = slugify(op.professor);
+  if (!professorBySlug.has(s)) professorBySlug.set(s, op.professor);
+  countBySlug.set(s, (countBySlug.get(s) ?? 0) + 1);
 }
+const chairs: string[] = [...professorBySlug.entries()]
+  .sort(([a], [b]) => (countBySlug.get(b) ?? 0) - (countBySlug.get(a) ?? 0))
+  .map(([, name]) => name);
 
-// Conteo de opiniones por cátedra derivado de la muestra ya fetcheada
-// (limit: 50). Umbral ≥1: cualquier cátedra con al menos una opinión
-// tiene página propia en /catedra/[id]/[slug], así que es linkeable.
-// Nota: con limit:50 pueden quedar fuera cátedras con opiniones que no
-// cayeron en los primeros 50 resultados. Para conteos exactos habría que
-// hacer un fetch sin límite o un endpoint dedicado.
-const chairOpinionCounts = new Map<string, number>();
-for (const op of opinions) {
-  if (op.professor) {
-    const s = slugify(op.professor);
-    chairOpinionCounts.set(s, (chairOpinionCounts.get(s) ?? 0) + 1);
-  }
-}
-const linkableChairs = chairs.filter(
-  (c) => (chairOpinionCounts.get(slugify(c)) ?? 0) >= 1,
-);
-
-const opCount = opinions.length;
+// Solo las primeras 50 para renderizar en la lista de opiniones.
+const opinions = allOpinions.slice(0, 50);
+const opCount = allOpinions.length;
 
 const seoTitle = opCount > 0
   ? `${subject.name} — ${opCount} opiniones de estudiantes${career ? ` · ${career.name}` : ""}${facultySlug ? ` ${facultySlug.shortName}` : ""}`
   : `Opiniones ${subject.name}${career ? ` ${career.name}` : ""}${facultySlug ? ` ${facultySlug.shortName}` : ""} — Muy App`;
 
-const descChairs = linkableChairs.length > 0
-  ? ` Cátedras: ${linkableChairs.slice(0, 3).join(", ")}${linkableChairs.length > 3 ? " y más" : ""}.`
+const descChairs = chairs.length > 0
+  ? ` Cátedras: ${chairs.slice(0, 3).join(", ")}${chairs.length > 3 ? " y más" : ""}.`
   : "";
 const seoDesc = opCount > 0
   ? `${opCount} opiniones de estudiantes de ${career?.name ?? "UBA"} sobre ${subject.name}.${descChairs} Leé experiencias reales antes de inscribirte.`
@@ -214,20 +209,14 @@ const faqJsonLd = faqItems.length > 0
             Cátedras disponibles
           </h2>
           <div class="mt-6 flex flex-wrap gap-2">
-            {chairs.map((chair) =>
-              (chairOpinionCounts.get(slugify(chair)) ?? 0) >= 1 ? (
-                <a
-                  href={`/catedra/${subject.id}/${slugify(chair)}`}
-                  class="rounded-full border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-medium text-neutral-700 hover:border-[#EB5E29]/50 transition"
-                >
-                  {chair}
-                </a>
-              ) : (
-                <span class="rounded-full border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-medium text-neutral-700">
-                  {chair}
-                </span>
-              )
-            )}
+            {chairs.map((chair) => (
+              <a
+                href={`/catedra/${subject.id}/${slugify(chair)}`}
+                class="rounded-full border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-medium text-neutral-700 hover:border-[#EB5E29]/50 transition"
+              >
+                {chair}
+              </a>
+            ))}
           </div>
         </div>
       </section>
