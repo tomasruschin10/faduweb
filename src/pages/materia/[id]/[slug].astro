@@ -44,15 +44,11 @@ function preview(input: string | null | undefined, max = 200): string {
 }
 
 // Conteo de opiniones por cátedra derivado de la muestra ya fetcheada
-// (limit: 50, orden cronológico desc). El filtro es intencionalmente
-// conservador: puede omitir links a cátedras que SÍ tienen página viva
-// (si sus opiniones cayeron fuera del top 50), pero NUNCA genera un link
-// a una página 404. Un falso positivo es estructuralmente imposible:
-// para que una cátedra aparezca 3+ veces en opiniones.professor necesita
-// tener ≥3 opiniones totales, y eso es exactamente el umbral que hace que
-// su página de cátedra exista y sea indexable. Para conteos exactos habría
-// que consultar la base (SELECT COUNT(*) ... GROUP BY professor), lo que
-// requeriría un endpoint dedicado o un fetch adicional sin límite.
+// (limit: 50). Umbral ≥1: cualquier cátedra con al menos una opinión
+// tiene página propia en /catedra/[id]/[slug], así que es linkeable.
+// Nota: con limit:50 pueden quedar fuera cátedras con opiniones que no
+// cayeron en los primeros 50 resultados. Para conteos exactos habría que
+// hacer un fetch sin límite o un endpoint dedicado.
 const chairOpinionCounts = new Map<string, number>();
 for (const op of opinions) {
   if (op.professor) {
@@ -61,7 +57,7 @@ for (const op of opinions) {
   }
 }
 const linkableChairs = chairs.filter(
-  (c) => (chairOpinionCounts.get(slugify(c)) ?? 0) >= 3,
+  (c) => (chairOpinionCounts.get(slugify(c)) ?? 0) >= 1,
 );
 
 const opCount = opinions.length;
@@ -219,7 +215,7 @@ const faqJsonLd = faqItems.length > 0
           </h2>
           <div class="mt-6 flex flex-wrap gap-2">
             {chairs.map((chair) =>
-              (chairOpinionCounts.get(slugify(chair)) ?? 0) >= 3 ? (
+              (chairOpinionCounts.get(slugify(chair)) ?? 0) >= 1 ? (
                 <a
                   href={`/catedra/${subject.id}/${slugify(chair)}`}
                   class="rounded-full border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-medium text-neutral-700 hover:border-[#EB5E29]/50 transition"

@@ -317,11 +317,25 @@ export type ChairEntry = {
 
 /**
  * GET /subject/meta/chair-stats-list — returns all (subject_id, professor)
- * pairs that have ≥3 opinions. Used exclusively by the sitemap generator.
+ * pairs that have ≥1 opinion. Used exclusively by the sitemap generator.
+ * Threshold aligned with noindex logic in catedra/[id]/[slug].astro.
  */
 export async function fetchChairsForSitemap(): Promise<ChairEntry[]> {
   return cachedFetch("chairs:sitemap", async () => {
     const data = await fetchJson<ChairEntry[]>("/subject/meta/chair-stats-list");
+    return data ?? [];
+  });
+}
+
+export type CorrelativeEntry = { id: number; name: string };
+
+/**
+ * GET /subject/meta/correlatives/:id — prerequisite subjects for a given subject.
+ * Returns [] if none or on error.
+ */
+export async function fetchCorrelatives(subjectId: number): Promise<CorrelativeEntry[]> {
+  return cachedFetch(`correlatives:${subjectId}`, async () => {
+    const data = await fetchJson<CorrelativeEntry[]>(`/subject/meta/correlatives/${subjectId}`);
     return data ?? [];
   });
 }

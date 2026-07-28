@@ -116,7 +116,16 @@ export const GET: APIRoute = async () => {
     // ignore, fall back to the static set
   }
 
-  const urls = entries
+  // Deduplicate by loc — two professor variants that slugify identically
+  // (e.g. "Perez" / "Pérez") would otherwise emit the same URL twice.
+  const seen = new Set<string>();
+  const unique = entries.filter((e) => {
+    if (seen.has(e.loc)) return false;
+    seen.add(e.loc);
+    return true;
+  });
+
+  const urls = unique
     .map(
       (e) => `  <url>
     <loc>${xmlEscape(e.loc)}</loc>

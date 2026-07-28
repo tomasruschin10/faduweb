@@ -4,7 +4,9 @@ import {
   fetchSubjectById,
   fetchCareerById,
   fetchOpinions,
+  fetchCorrelatives,
   type WebOpinion,
+  type CorrelativeEntry,
 } from "@/lib/ssr-api";
 import { getFacultySlugById, slugify } from "@/lib/faculty-slug";
 import OpinarButton from "@/components/opinions/OpinarButton";
@@ -27,40 +29,60 @@ if (`${id}-${slug}` === '430-catedra-unica') {
   return new Response('Gone', { status: 410 });
 }
 
-// 1. Fetch subject (carries chairs[])
+// 1. Fetch subject — needed for name, career, and canonical materia URL.
 const subject = await fetchSubjectById(subjectId);
 if (!subject) {
   return new Response("Materia no encontrada", { status: 404 });
 }
 
-const chairs: string[] = Array.isArray(subject.chairs) ? subject.chairs : [];
+// 2. Fetch opinions and correlatives in parallel.
+// Opinions are the source of truth for chair existence and sibling list.
+// per_page=500: cubre incluso las cátedras más populares (max ~76 opiniones hoy).
+const careerId = subject.career_id ?? subject.subjectCategory?.career_id ?? null;
+const [allOpinions, career, correlatives] = await Promise.all([
+  fetchOpinions({ subjectId, limit: 500 }),
+  careerId ? fetchCareerById(careerId) : Promise.resolve(null),
+  fetchCorrelatives(subjectId),
+]);
 
-// 2. Resolve canonical chair name from URL slug
-const chairName = chairs.find((c) => slugify(c) === slug);
-if (!chairName) {
-  return new Response("Cátedra no encontrada", { status: 404 });
+// Build a slug→name map from opinions (first occurrence wins for the display name).
+const professorBySlug = new Map<string, string>();
+for (const o of allOpinions) {
+  if (!o.professor) continue;
+  const s = slugify(o.professor);
+  if (!professorBySlug.has(s)) professorBySlug.set(s, o.professor);
 }
 
-// 3. Fetch all opinions for this subject (high limit to capture all cátedra opinions)
-//    then filter server-side by professor slug
-// per_page=500: cubre incluso las cátedras más populares (max ~76 opiniones hoy).
-// fetchOpinions traduce limit→per_page al llamar al backend.
-const allOpinions = await fetchOpinions({ subjectId, limit: 500 });
+// 3. Validate slug against opinion-derived chair list.
+// 301 to the materia page only when the slug truly has no opinions (stale slug).
+// subject.chairs is no longer the gate — opinions are.
+const chairName = professorBySlug.get(slug);
+if (!chairName) {
+  return Astro.redirect(`/materia/${subject.id}/${slugify(subject.name)}`, 301);
+}
+
+// 4. Filter opinions for this specific chair.
 const opinions: WebOpinion[] = allOpinions.filter(
   (o) => o.professor && slugify(o.professor) === slug,
 );
 
-// 4. No opinions at all → hard 404
-if (opinions.length === 0) {
-  return new Response("Cátedra sin opiniones", { status: 404 });
+// Build the sibling chairs list from the same opinions source, sorted by
+// opinion count descending so the most-reviewed chair appears first.
+const countBySlug = new Map<string, number>();
+for (const o of allOpinions) {
+  if (!o.professor) continue;
+  const s = slugify(o.professor);
+  countBySlug.set(s, (countBySlug.get(s) ?? 0) + 1);
 }
+const chairs: string[] = [...professorBySlug.entries()]
+  .sort(([a], [b]) => (countBySlug.get(b) ?? 0) - (countBySlug.get(a) ?? 0))
+  .map(([, name]) => name);
 
-// 5. Fewer than 3 → render but noindex (below quality threshold)
-const noindex = opinions.length < 3;
+// 5. noindex only when there are truly no opinions (can't happen post-validation,
+//    but kept explicit for clarity and future-proofing).
+const noindex = opinions.length < 1;
 
-// 6. Resolve career + faculty for breadcrumb and SEO
-const careerId = subject.career_id ?? subject.subjectCategory?.career_id ?? null;
-const career = careerId ? await fetchCareerById(careerId) : null;
+// 6. Resolve faculty for breadcrumb and SEO.
 const facultySlug = career?.faculty_id ? getFacultySlugById(career.faculty_id) : undefined;
 
 function preview(input: string | null | undefined, max = 420): string {
@@ -70,7 +92,7 @@ function preview(input: string | null | undefined, max = 420): string {
 }
 
 const canonicalUrl  = `https://muyapp.com/catedra/${subject.id}/${slug}`;
-const materiaUrl    = `https://muyapp.com/materia/${subject.id}/${slugify(subject.name)}`;
+const materiaUrl    = `/materia/${subject.id}/${slugify(subject.name)}`;
 
 const seoTitle = `Cátedra ${chairName} — ${subject.name}${career ? ` · ${career.name}` : ""}${
   facultySlug ? ` · ${facultySlug.shortName}` : ""
@@ -91,12 +113,14 @@ const jsonLd: Record<string, unknown> = {
     "name": "Universidad de Buenos Aires",
     "url": "https://www.uba.ar",
   },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingCount": opinions.length,
-    "bestRating": 10,
-    "worstRating": 1,
-  },
+  ...(opinions.length > 0 && {
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingCount": opinions.length,
+      "bestRating": 10,
+      "worstRating": 1,
+    },
+  }),
 };
 ---
 
@@ -156,21 +180,41 @@ const jsonLd: Record<string, unknown> = {
               cátedras en esta materia
             </div>
           )}
+          {correlatives.length > 0 && (
+            <div class="rounded-full border border-neutral-200 bg-white px-4 py-2">
+              <span class="font-semibold text-neutral-900">{correlatives.length}</span>{" "}
+              {correlatives.length === 1 ? "correlativa" : "correlativas"}
+            </div>
+          )}
         </div>
       </div>
     </section>
 
-    <!-- OTHER CHAIRS (link to sibling cátedras) -->
+    <!-- ABOUT THIS SUBJECT (ai_summary) -->
+    {subject.ai_summary && subject.ai_summary.trim() && (
+      <section class="bg-white py-10 border-b border-neutral-100">
+        <div class="mx-auto max-w-5xl px-6">
+          <h2 class="text-xl font-bold text-neutral-900">Sobre {subject.name}</h2>
+          <p class="mt-4 text-neutral-700 leading-relaxed">{subject.ai_summary.trim()}</p>
+          <a href={materiaUrl} class="mt-4 inline-block text-sm text-[#EB5E29] hover:underline">
+            Ver página completa de {subject.name} →
+          </a>
+        </div>
+      </section>
+    )}
+
+    <!-- OTHER CHAIRS (sibling cátedras with opinion counts) -->
     {chairs.length > 1 && (
       <section class="bg-white py-8 border-b border-neutral-100">
         <div class="mx-auto max-w-5xl px-6">
           <p class="mb-3 text-sm font-semibold text-neutral-500 uppercase tracking-wide">
-            Otras cátedras de {subject.name}
+            Cátedras de {subject.name}
           </p>
           <div class="flex flex-wrap gap-2">
             {chairs.map((c) => {
               const cSlug = slugify(c);
               const isActive = cSlug === slug;
+              const count = countBySlug.get(cSlug) ?? 0;
               return (
                 <a
                   href={`/catedra/${subject.id}/${cSlug}`}
@@ -181,9 +225,33 @@ const jsonLd: Record<string, unknown> = {
                   }
                 >
                   {c}
+                  <span class={isActive ? "ml-1.5 opacity-80 text-xs" : "ml-1.5 text-xs text-neutral-400"}>
+                    {count} {count === 1 ? "op." : "ops."}
+                  </span>
                 </a>
               );
             })}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- CORRELATIVAS -->
+    {correlatives.length > 0 && (
+      <section class="bg-white py-8 border-b border-neutral-100">
+        <div class="mx-auto max-w-5xl px-6">
+          <p class="mb-3 text-sm font-semibold text-neutral-500 uppercase tracking-wide">
+            Correlativas para cursar {subject.name}
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {correlatives.map((c: CorrelativeEntry) => (
+              <a
+                href={`/materia/${c.id}/${slugify(c.name)}`}
+                class="rounded-full border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm font-medium text-neutral-700 hover:border-[#EB5E29] hover:text-[#EB5E29] transition-colors"
+              >
+                {c.name}
+              </a>
+            ))}
           </div>
         </div>
       </section>
