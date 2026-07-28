@@ -133,8 +133,8 @@ async function fetchJson<T>(
     }
     const res = await fetch(`${API_BASE}${path}`, {
       headers,
-      // SSR calls shouldn't hang a page request — bail after 6s.
-      signal: AbortSignal.timeout(6000),
+      // SSR calls shouldn't hang a page request — bail after 15s.
+      signal: AbortSignal.timeout(15000),
     });
     if (!res.ok) return null;
     return (await res.json()) as T;

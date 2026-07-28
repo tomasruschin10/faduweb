@@ -55,10 +55,22 @@ export const GET: APIRoute = async () => {
 
   try {
     const [careers, subjects, chairs, manualOffers] = await Promise.all([
-      fetchAllCareers(),
-      fetchAllSubjects(),
-      fetchChairsForSitemap(),
-      fetchActiveManualOffers(),
+      fetchAllCareers().catch((e: unknown) => {
+        console.error("[sitemap] fetchAllCareers failed:", e);
+        return [] as Awaited<ReturnType<typeof fetchAllCareers>>;
+      }),
+      fetchAllSubjects().catch((e: unknown) => {
+        console.error("[sitemap] fetchAllSubjects failed:", e);
+        return [] as Awaited<ReturnType<typeof fetchAllSubjects>>;
+      }),
+      fetchChairsForSitemap().catch((e: unknown) => {
+        console.error("[sitemap] fetchChairsForSitemap failed:", e);
+        return [] as Awaited<ReturnType<typeof fetchChairsForSitemap>>;
+      }),
+      fetchActiveManualOffers().catch((e: unknown) => {
+        console.error("[sitemap] fetchActiveManualOffers failed:", e);
+        return [] as Awaited<ReturnType<typeof fetchActiveManualOffers>>;
+      }),
     ]);
 
     // Fetch all published blog posts (paginate until exhausted)
@@ -112,8 +124,8 @@ export const GET: APIRoute = async () => {
         priority: 0.7,
       });
     }
-  } catch {
-    // ignore, fall back to the static set
+  } catch (err) {
+    console.error("[sitemap] unexpected error in dynamic section:", err);
   }
 
   // Deduplicate by loc — two professor variants that slugify identically
