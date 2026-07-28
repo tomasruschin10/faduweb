@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { fetchActivePromotions } from "@/lib/ssr-api";
+import CouponReveal from "@/components/promotions/CouponReveal";
 
 const promotions = await fetchActivePromotions();
 
@@ -91,6 +92,9 @@ function formatEndDate(iso: string): string {
                       {p.discount_percentage}% OFF
                     </span>
                   </div>
+
+                  <!-- Cupón: visible solo para usuarios logueados -->
+                  <CouponReveal promotionId={p.id} client:visible />
 
                   <!-- Descripción -->
                   {p.description && (
