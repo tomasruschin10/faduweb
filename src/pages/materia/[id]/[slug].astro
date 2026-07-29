@@ -107,6 +107,11 @@ if (chairs.length > 0) {
     answer: `${subject.name} tiene ${chairs.length} cátedra${chairs.length > 1 ? "s" : ""}: ${chairList}${chairs.length > 5 ? ", entre otras" : ""}.`,
   });
 }
+function preview(text: string | null | undefined, maxChars: number): string {
+  if (!text) return '';
+  return text.length > maxChars ? text.slice(0, maxChars).trimEnd() + '…' : text;
+}
+
 const faqJsonLd = faqItems.length > 0
   ? {
       "@context": "https://schema.org",
