@@ -42,6 +42,13 @@ const { title, description, url, image, hideCreateOpinionBtn = false } = Astro.p
         <title>{title}</title>
         <AppMetaTags title={title} description={description} url={url} image={image} />
         <slot name="head" />
+        <script
+          is:inline
+          defer
+          data-website-id="dfid_YLeeekvILnFxCN8fyK9yI"
+          data-domain="muyapp.com"
+          src="https://datafa.st/js/script.js">
+        </script>
     </head>
     <body>
         <AuthInitializer client:load/>
