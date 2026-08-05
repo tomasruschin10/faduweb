@@ -180,7 +180,7 @@ function SubjectCursandoCard({
 
       {group && (
         <a
-          href="/panel/grupos"
+          href={`/panel/grupos?subject=${group.subject_id}`}
           onClick={(e) => e.stopPropagation()}
           className="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-[#EB5E29] hover:underline"
         >
@@ -457,7 +457,7 @@ export default function PanelHomeView() {
           return {
             text: `Hay actividad en el grupo de ${subject.name}.`,
             icon: "chat",
-            href: "/panel/grupos",
+            href: `/panel/grupos?subject=${g.subject_id}`,
           };
         }
       }
