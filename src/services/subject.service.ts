@@ -53,12 +53,64 @@ export type UserSubjectCategory = {
   subject: SubjectWithUserData[];
 };
 
+export async function createUserSubject(
+  userId: number,
+  subjectId: number,
+): Promise<UserSubjectEntry> {
+  try {
+    return await Api.post<UserSubjectEntry>('/user-subject/create', {
+      user_id: userId,
+      subject_id: subjectId,
+      score: null,
+      finish: 0,
+      status: 'in_progress',
+      chair: '',
+      requirement: 0,
+      qualityOfTeachers: 0,
+      practicalJobs: 0,
+      cost: 0,
+    });
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function deleteUserSubject(userSubjectId: number): Promise<void> {
+  try {
+    await Api.delete(`/user-subject/delete/${userSubjectId}`);
+  } catch (error) {
+    throw error;
+  }
+}
+
 export async function updateUserSubjectScore(
   userSubjectId: number,
   score: number,
 ): Promise<void> {
   try {
     await Api.put(`/user-subject/update/${userSubjectId}`, { score });
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function updateUserSubjectStatus(
+  userSubjectId: number,
+  status: 'in_progress' | 'regular',
+): Promise<void> {
+  try {
+    await Api.put(`/user-subject/update/${userSubjectId}`, { status });
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function updateUserSubjectChair(
+  userSubjectId: number,
+  chair: string,
+): Promise<void> {
+  try {
+    await Api.put(`/user-subject/update/${userSubjectId}`, { chair });
   } catch (error) {
     throw error;
   }
