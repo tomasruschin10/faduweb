@@ -1,0 +1,14 @@
+---
+import PanelLayout from "@/layouts/PanelLayout.astro";
+import OpinionesView from "@/components/panel/OpinionesView";
+---
+
+<PanelLayout title="Opiniones — Muy App">
+  <div class="mx-auto max-w-3xl px-4 py-8">
+    <h1 class="text-2xl font-bold text-neutral-900 mb-1">Opiniones</h1>
+    <p class="text-sm text-neutral-500 mb-6">
+      Lo que dicen los estudiantes sobre las materias y cátedras.
+    </p>
+    <OpinionesView client:load />
+  </div>
+</PanelLayout>

@@ -1,0 +1,11 @@
+---
+import PanelLayout from "@/layouts/PanelLayout.astro";
+import NotificacionesView from "@/components/panel/NotificacionesView";
+---
+
+<PanelLayout title="Notificaciones — Muy App">
+  <div class="mx-auto max-w-2xl px-4 py-8">
+    <h1 class="text-2xl font-bold text-neutral-900 mb-6">Notificaciones</h1>
+    <NotificacionesView client:load />
+  </div>
+</PanelLayout>

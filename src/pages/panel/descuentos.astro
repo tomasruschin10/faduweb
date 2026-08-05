@@ -1,0 +1,14 @@
+---
+import PanelLayout from "@/layouts/PanelLayout.astro";
+import DescuentosView from "@/components/panel/DescuentosView";
+---
+
+<PanelLayout title="Descuentos — Muy App">
+  <div class="mx-auto max-w-5xl px-4 py-8">
+    <h1 class="text-2xl font-bold text-neutral-900 mb-1">Descuentos</h1>
+    <p class="text-sm text-neutral-500 mb-6">
+      Promociones exclusivas para estudiantes universitarios.
+    </p>
+    <DescuentosView client:load />
+  </div>
+</PanelLayout>
