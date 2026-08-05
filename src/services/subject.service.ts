@@ -52,3 +52,14 @@ export type UserSubjectCategory = {
   name: string;
   subject: SubjectWithUserData[];
 };
+
+export async function updateUserSubjectScore(
+  userSubjectId: number,
+  score: number,
+): Promise<void> {
+  try {
+    await Api.put(`/user-subject/update/${userSubjectId}`, { score });
+  } catch (error) {
+    throw error;
+  }
+}
