@@ -17,6 +17,9 @@ const NavigationLinks: React.FC = () => {
       {$isAuthenticated && (
         <a href="/mis-opiniones" className={linkClass}>Mis Opiniones</a>
       )}
+      {$isAuthenticated && (
+        <a href="/mis-materias" className={linkClass}>Mis Materias</a>
+      )}
     </nav>
   );
 };

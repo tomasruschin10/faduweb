@@ -18,3 +18,37 @@ export async function getSubjectsByCareer(careerId: number) {
     throw error;
   }
 }
+
+export async function getUserSubjectCategories(careerId: number): Promise<UserSubjectCategory[]> {
+  try {
+    const res = await Api.get<{ limits: unknown; data: UserSubjectCategory[] }>(
+      `/subject-category/all/${careerId}`
+    );
+    return res.data ?? [];
+  } catch (error) {
+    throw error;
+  }
+}
+
+export type UserSubjectEntry = {
+  id: number;
+  user_id: number;
+  subject_id: number;
+  score: number;
+  finish: number;
+  status: "in_progress" | "approved" | string;
+  chair: string;
+  extra_score: unknown[];
+};
+
+export type SubjectWithUserData = {
+  id: number;
+  name: string;
+  userSubject: UserSubjectEntry | null;
+};
+
+export type UserSubjectCategory = {
+  id: number;
+  name: string;
+  subject: SubjectWithUserData[];
+};
