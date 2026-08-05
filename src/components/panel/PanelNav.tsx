@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useStore } from "@nanostores/react";
 import { Loader2 } from "lucide-react";
-import { authToken, currentUser, getCurrentUser } from "@/stores/authStore";
+import { authToken, currentUser } from "@/stores/authStore";
 
 const NAV_LINKS = [
   { href: "/panel", label: "Inicio" },
@@ -18,14 +18,6 @@ export default function PanelNav() {
   useEffect(() => {
     setPathname(window.location.pathname);
   }, []);
-
-  // Si hay token pero currentUser está vacío (recarga de página),
-  // decodificamos el JWT y seteamos currentUser.
-  useEffect(() => {
-    if ($token && !currentUser.get()) {
-      getCurrentUser();
-    }
-  }, [$token]);
 
   // Guard: si no hay token ni usuario (y ya terminó de cargar), redirigir.
   useEffect(() => {

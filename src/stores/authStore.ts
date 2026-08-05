@@ -36,6 +36,12 @@ export function login(token: string) {
     }, 2000);
   } catch (error) {
     console.error('Error al decodificar el token:', error);
+    // Token corrupto o de formato inválido — limpiar sesión
+    if (typeof window !== 'undefined') {
+      try { localStorage.removeItem('authToken'); } catch {}
+    }
+    authToken.set(null);
+    isAuthenticated.set(false);
     currentUser.set(null);
   }
 }
