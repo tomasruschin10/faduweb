@@ -13,7 +13,11 @@ const NAV_LINKS = [
 export default function PanelNav() {
   const $token = useStore(authToken);
   const $user = useStore(currentUser);
-  const [pathname] = useState(() => window.location.pathname);
+  const [pathname, setPathname] = useState("");
+
+  useEffect(() => {
+    setPathname(window.location.pathname);
+  }, []);
 
   // Si hay token pero currentUser está vacío (recarga de página),
   // decodificamos el JWT y seteamos currentUser.
