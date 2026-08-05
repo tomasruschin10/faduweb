@@ -1,9 +1,10 @@
 ---
 import PanelLayout from "@/layouts/PanelLayout.astro";
+import PanelHomeView from "@/components/panel/PanelHomeView";
 ---
 
-<PanelLayout title="Panel — Muy App">
+<PanelLayout title="Inicio — Panel Muy App">
   <div class="mx-auto max-w-5xl px-4 py-8">
-    <p class="text-sm text-neutral-400">Panel — próximamente.</p>
+    <PanelHomeView client:load />
   </div>
 </PanelLayout>

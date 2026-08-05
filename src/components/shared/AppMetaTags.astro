@@ -4,9 +4,10 @@ interface Props {
   description?: string;
   url?: string;
   image?: string;
+  hideBanner?: boolean;
 }
 
-const { title, description, url, image } = Astro.props as Props || {};
+const { title, description, url, image, hideBanner = false } = Astro.props as Props || {};
 const siteName = 'MuyFadu';
 const safeTitle = title || siteName;
 const safeDesc = description ? description.replace(/\n+/g, ' ').trim() : 'Plataforma de opiniones estudiantiles sobre materias, profesores y carreras universitarias.';
@@ -34,7 +35,8 @@ const safeImage = image || '/logo.png';
 <meta name="twitter:image" content={safeImage} />
 
 <!-- Small script: show app banner for non-iOS devices -->
-<script>
+{!hideBanner && (
+<script is:inline>
   if (!/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
     document.addEventListener('DOMContentLoaded', (event) => {
       const banner = document.createElement('div');
@@ -48,7 +50,7 @@ const safeImage = image || '/logo.png';
                 <p class="text-muted-foreground text-sm">Mejora tu experiencia</p>
               </div>
             </div>
-            <a href="https://play.google.com/store/apps/details?id=dev.millionsolutions.faduapp" 
+            <a href="https://play.google.com/store/apps/details?id=dev.millionsolutions.faduapp"
                class="bg-primary hover:bg-primary-dark text-primary-foreground font-bold py-2 px-4 rounded transition-colors duration-200 ease-in-out">
               Descargar
             </a>
@@ -84,3 +86,4 @@ const safeImage = image || '/logo.png';
     });
   }
 </script>
+)}

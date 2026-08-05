@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { useStore } from "@nanostores/react";
-import { Loader2 } from "lucide-react";
+import { BookOpen, Home, User, Users } from "lucide-react";
 import { authToken, currentUser } from "@/stores/authStore";
 
 const NAV_LINKS = [
-  { href: "/panel", label: "Inicio" },
-  { href: "/panel/materias", label: "Materias" },
-  { href: "/panel/grupos", label: "Grupos" },
-  { href: "/panel/perfil", label: "Perfil" },
+  { href: "/panel", label: "Inicio", Icon: Home },
+  { href: "/panel/materias", label: "Materias", Icon: BookOpen },
+  { href: "/panel/grupos", label: "Grupos", Icon: Users },
+  { href: "/panel/perfil", label: "Perfil", Icon: User },
 ];
 
 export default function PanelNav() {
@@ -19,18 +19,15 @@ export default function PanelNav() {
     setPathname(window.location.pathname);
   }, []);
 
-  // Guard: si no hay token ni usuario (y ya terminó de cargar), redirigir.
   useEffect(() => {
     if ($token === null && $user === null) {
       window.location.href = "/";
     }
   }, [$token, $user]);
 
-  // "Cargando" = hay token pero user todavía no se decodificó.
   const isLoading = $token !== null && $user === null;
 
   const firstName = $user?.name?.trim().split(/\s+/)[0] ?? "";
-  // Career puede traer `faculty` en el JWT aunque no esté tipado.
   const career = $user?.career as any;
   const careerLabel =
     [career?.name, career?.faculty?.title ?? career?.faculty?.name]
@@ -43,49 +40,71 @@ export default function PanelNav() {
       : pathname.startsWith(href);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 h-14 bg-white border-b border-neutral-200 flex items-center gap-4 px-4 sm:px-6">
-      {/* Brand */}
-      <a
-        href="/panel"
-        className="text-[#EB5E29] font-bold text-lg tracking-tight shrink-0"
-      >
-        muy
-      </a>
+    <>
+      {/* ── Desktop: sidebar vertical fijo ── */}
+      <aside className="hidden lg:flex fixed left-0 top-0 h-full w-[220px] bg-white border-r border-neutral-200 flex-col z-40">
+        {/* Brand + user info */}
+        <div className="px-5 pt-6 pb-5 border-b border-neutral-100">
+          <a
+            href="/panel"
+            className="text-[#EB5E29] font-bold text-xl tracking-tight"
+          >
+            muy
+          </a>
 
-      {/* User info */}
-      <div className="flex-1 min-w-0">
-        {isLoading ? (
-          <Loader2 className="w-4 h-4 animate-spin text-neutral-300" />
-        ) : $user ? (
-          <div className="flex items-baseline gap-2 min-w-0">
-            <span className="text-sm font-semibold text-neutral-800 shrink-0">
-              {firstName}
-            </span>
-            {careerLabel && (
-              <span className="text-xs text-[#EB5E29] truncate hidden sm:inline">
-                {careerLabel}
-              </span>
-            )}
-          </div>
-        ) : null}
-      </div>
+          {isLoading ? (
+            <div className="mt-3 space-y-2">
+              <div className="h-3 w-24 rounded animate-pulse bg-neutral-200" />
+              <div className="h-3 w-32 rounded animate-pulse bg-neutral-200" />
+            </div>
+          ) : $user ? (
+            <div className="mt-3">
+              <p className="text-sm font-semibold text-neutral-800 truncate">
+                {firstName}
+              </p>
+              {careerLabel && (
+                <p className="text-xs text-[#EB5E29] truncate mt-0.5 leading-snug">
+                  {careerLabel}
+                </p>
+              )}
+            </div>
+          ) : null}
+        </div>
 
-      {/* Nav links */}
-      <div className="flex items-center gap-0.5 shrink-0">
-        {NAV_LINKS.map(({ href, label }) => (
+        {/* Nav links */}
+        <nav className="flex-1 px-3 py-4 flex flex-col gap-1">
+          {NAV_LINKS.map(({ href, label, Icon }) => (
+            <a
+              key={href}
+              href={href}
+              className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                isActive(href)
+                  ? "bg-orange-50 text-[#EB5E29]"
+                  : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
+              }`}
+            >
+              <Icon className="w-4 h-4 shrink-0" />
+              {label}
+            </a>
+          ))}
+        </nav>
+      </aside>
+
+      {/* ── Mobile: bottom bar ── */}
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 z-40 flex">
+        {NAV_LINKS.map(({ href, label, Icon }) => (
           <a
             key={href}
             href={href}
-            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
-              isActive(href)
-                ? "bg-orange-50 text-[#EB5E29]"
-                : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100"
+            className={`flex-1 flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium transition-colors ${
+              isActive(href) ? "text-[#EB5E29]" : "text-neutral-500"
             }`}
           >
+            <Icon className="w-5 h-5" />
             {label}
           </a>
         ))}
-      </div>
-    </nav>
+      </nav>
+    </>
   );
 }
