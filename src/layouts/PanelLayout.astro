@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import { AuthInitializer } from '@/components/AuthInitializer';
+import { Toaster } from 'sonner';
+import AppMetaTags from '@/components/shared/AppMetaTags.astro';
+import FacultyInitializer from '@/components/FacultyInitializer';
+import GoogleAnalytics from '@/components/shared/GoogleAnalytics.astro';
+import PanelNav from '@/components/panel/PanelNav';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/logo.png" />
+
+    <GoogleAnalytics />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WNJ7S3REXQ"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WNJ7S3REXQ');
+    </script>
+
+    <title>{title}</title>
+    <AppMetaTags title={title} description={description} />
+  </head>
+  <body class="bg-neutral-50 min-h-screen">
+    <AuthInitializer client:load />
+    <FacultyInitializer client:load />
+    <Toaster client:load />
+    <PanelNav client:load />
+    <main class="pt-14">
+      <slot />
+    </main>
+  </body>
+</html>

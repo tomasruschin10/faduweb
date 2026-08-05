@@ -1,0 +1,17 @@
+---
+import PanelLayout from "@/layouts/PanelLayout.astro";
+import MySubjectsView from "@/components/subjects/MySubjectsView";
+---
+
+<PanelLayout
+  title="Materias — Muy App"
+  description="Tus materias cursadas y aprobadas, con notas y promedio."
+>
+  <div class="mx-auto max-w-3xl px-4 py-8">
+    <h1 class="text-2xl font-bold text-neutral-900 mb-1">Materias</h1>
+    <p class="text-sm text-neutral-500 mb-8">
+      Tus materias cursadas y aprobadas, con notas y promedio.
+    </p>
+    <MySubjectsView client:load />
+  </div>
+</PanelLayout>
