@@ -138,7 +138,7 @@ const OnboardingView: React.FC = () => {
         position: 'top-center',
       });
       setTimeout(() => {
-        window.location.href = '/panel';
+        window.location.href = '/panel/materias';
       }, 2000);
     } catch (error) {
       console.error('Error updating user', error);
