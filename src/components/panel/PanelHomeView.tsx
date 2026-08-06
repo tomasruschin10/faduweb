@@ -340,7 +340,20 @@ export default function PanelHomeView() {
   // ── Fetches (all parallel) ─────────────────────────────────────────────────
 
   useEffect(() => {
-    if (!$user?.career_id || !$user?.id) return;
+    // Still waiting for AuthInitializer to decode the token — do nothing
+    if (!$user?.id) return;
+
+    // No career_id: PanelNav will redirect to /onboarding. Resolve loading
+    // states so the page doesn't hang on skeletons in the interim flash.
+    if (!$user.career_id) {
+      setSubjectsLoading(false);
+      setStatsLoading(false);
+      setEventsLoading(false);
+      setGroupsLoading(false);
+      setAcademicLoading(false);
+      setOffersLoading(false);
+      return;
+    }
 
     getUserSubjectCategories($user.career_id)
       .then((data) => {

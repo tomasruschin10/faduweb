@@ -17,6 +17,7 @@ interface RegisterModalProps {
   isOpen: boolean;
   onClose: () => void;
   onLoginClick: () => void;
+  initialEmail?: string;
 }
 
 const registerSchema = z.object({
@@ -30,8 +31,8 @@ const registerSchema = z.object({
 
 type RegisterFormInputs = z.infer<typeof registerSchema>;
 
-const RegisterModal: React.FC<RegisterModalProps> = ({ isOpen, onClose, onLoginClick }) => {
-  const { register, handleSubmit, control, formState: { errors, isSubmitting }, reset } = useForm<RegisterFormInputs>({
+const RegisterModal: React.FC<RegisterModalProps> = ({ isOpen, onClose, onLoginClick, initialEmail = '' }) => {
+  const { register, handleSubmit, control, formState: { errors, isSubmitting }, reset, setValue } = useForm<RegisterFormInputs>({
     resolver: zodResolver(registerSchema)
   });
 
@@ -70,10 +71,11 @@ const RegisterModal: React.FC<RegisterModalProps> = ({ isOpen, onClose, onLoginC
       login(token);
       toast('Registro exitoso.', {
         description: 'Te has registrado correctamente. !Bienvenido!',
-        duration: 2000, // 3 segundos
+        duration: 2000,
         position: 'top-center',
       })
       onClose();
+      window.location.href = '/onboarding';
     } catch (error:any) {
       console.error('Error durante el registro:', error);
       if (error.response && error.response.status === 400) {
@@ -87,7 +89,8 @@ const RegisterModal: React.FC<RegisterModalProps> = ({ isOpen, onClose, onLoginC
   useEffect(() => {
     reset();
     setError(null);
-  }, [isOpen, reset])
+    if (initialEmail) setValue('email', initialEmail);
+  }, [isOpen, reset, initialEmail, setValue])
 
   if (!isOpen) return null;
 

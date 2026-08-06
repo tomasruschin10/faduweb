@@ -45,10 +45,16 @@ export default function PanelNav() {
     setPathname(window.location.pathname);
   }, []);
 
-  // Auth guard
+  // Auth guard: no token → home; token loaded but no career_id → onboarding
   useEffect(() => {
     if ($token === null && $user === null) {
       window.location.href = "/";
+      return;
+    }
+    // $user is null while AuthInitializer is decoding the token — wait for it
+    if ($token !== null && $user === null) return;
+    if ($user && !$user.career_id) {
+      window.location.href = "/onboarding";
     }
   }, [$token, $user]);
 

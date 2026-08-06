@@ -94,7 +94,8 @@ const OnboardingView: React.FC = () => {
   const fetchCareers = async () => {
     try {
       const data = await getAllCareers();
-      setCareers(data);
+      const facultyId = currentUser?.faculty_id ?? (currentUser as any)?.career?.faculty_id;
+      setCareers(facultyId ? data.filter((c: Career) => c.faculty_id === facultyId) : data);
     } catch (error) {
       console.error('Error fetching careers', error);
       toast.error('Error al cargar las carreras', {
@@ -137,7 +138,7 @@ const OnboardingView: React.FC = () => {
         position: 'top-center',
       });
       setTimeout(() => {
-        window.location.href = '/';
+        window.location.href = '/panel';
       }, 2000);
     } catch (error) {
       console.error('Error updating user', error);
