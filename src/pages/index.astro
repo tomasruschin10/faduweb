@@ -72,7 +72,7 @@ const facultyCards = orderedFaculties.map((f, i) => {
 
 // Hero stats: round user count to nearest thousand and show as "Nk+".
 // Never expose exact numbers (see FIXES spec).
-const USERS_TOTAL = 14590;
+const USERS_TOTAL = 16000;
 const usersRoundedK = Math.floor(USERS_TOTAL / 1000); // 14 → shown as "14k+"
 const usersNextThousand = Math.ceil(USERS_TOTAL / 1000) * 1000; // 15000 → "+15.000"
 const heroStats = {
@@ -158,6 +158,16 @@ const fmt = new Intl.NumberFormat("es-AR");
         <div class="rounded-3xl bg-[#FFF6F1] px-6 py-14 md:px-14 md:py-20">
           <div class="grid items-center gap-12 md:grid-cols-2">
             <div>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-neutral-500 mb-6">
+                <span>
+                  <span class="font-bold text-[#EB5E29]">{heroStats.usersLabel}</span>{" "}estudiantes
+                </span>
+                <span class="text-neutral-300">·</span>
+                <span>
+                  <span class="font-bold text-[#EB5E29]">{heroStats.faculties}</span>{" "}facultades
+                </span>
+              </div>
+
               <h1 class="text-4xl font-bold leading-tight text-neutral-900 md:text-5xl lg:text-6xl">
                 La comunidad de
                 <span class="text-[#EB5E29]">estudiantes UBA</span>
@@ -167,65 +177,73 @@ const fmt = new Intl.NumberFormat("es-AR");
                 calendario académico y más. Todo lo que necesitás para tu
                 carrera.
               </p>
-              <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div class="mt-8">
                 <HeroCta client:load />
-                <a
-                  href="/mis-opiniones"
-                  class="inline-flex items-center justify-center rounded-2xl border border-neutral-200 bg-white px-7 py-4 font-semibold text-neutral-900 transition hover:border-neutral-300"
-                >
-                  Explorar opiniones
-                </a>
-              </div>
-
-              <div class="mt-10 flex flex-wrap gap-x-4 gap-y-2 text-sm text-neutral-600">
-                <span>
-                  <span class="font-bold text-[#EB5E29]">
-                    {heroStats.usersLabel}
-                  </span>{" "}
-                  estudiantes
-                </span>
-                <span class="text-neutral-400">·</span>
-                <span>
-                  <span class="font-bold text-[#EB5E29]">
-                    {heroStats.faculties}
-                  </span>{" "}
-                  facultades
-                </span>
               </div>
             </div>
 
             <div class="relative flex justify-center">
-              <div class="absolute inset-0 translate-x-4 rotate-[4deg] rounded-[48px] bg-gradient-to-br from-[#EB5E29]/25 to-[#D85A30]/25 blur-3xl"></div>
+              <div class="absolute inset-0 translate-x-4 rotate-[2deg] rounded-[32px] bg-gradient-to-br from-[#EB5E29]/20 to-[#D85A30]/20 blur-3xl"></div>
 
-              <!-- iPhone frame -->
-              <div class="iphone-frame relative">
-                <!-- bezel notch -->
-                <div class="iphone-notch"></div>
-                <!-- speaker / camera dots over the notch -->
-                <div class="iphone-camera"></div>
-                <!-- screen content -->
-                <div class="iphone-screen">
-                  <div class="bg-gradient-to-br from-[#EB5E29] to-[#D85A30] p-6 pt-10 text-white">
-                    <div class="text-xs uppercase opacity-80">Mi carrera</div>
-                    <div class="mt-1 text-4xl font-bold">14/34</div>
-                    <div class="text-xs opacity-80">materias aprobadas</div>
-                    <div class="mt-4 h-2 rounded-full bg-white/30">
-                      <div class="h-full w-[41%] rounded-full bg-white"></div>
-                    </div>
+              <!-- Browser / panel web mockup -->
+              <div class="browser-frame relative">
+                <!-- browser chrome -->
+                <div class="flex items-center gap-3 bg-neutral-100 px-4 py-2.5 border-b border-neutral-200">
+                  <div class="flex gap-1.5 shrink-0">
+                    <div class="w-3 h-3 rounded-full bg-red-400/80"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-400/80"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-400/80"></div>
                   </div>
-                  <div class="space-y-3 p-5">
-                    <div class="rounded-xl border border-neutral-200 p-3">
-                      <div class="text-xs uppercase text-neutral-500">Cursando</div>
-                      <div class="mt-1 text-sm font-semibold text-neutral-900">
-                        Diseño 3 · Teoría 2 · Historia 1
+                  <div class="flex-1 bg-white rounded-md px-3 py-1 text-xs text-neutral-400 text-center">
+                    muyapp.com/panel
+                  </div>
+                </div>
+                <!-- panel content -->
+                <div class="flex bg-neutral-50" style="height: 340px;">
+                  <!-- mini sidebar -->
+                  <div class="w-14 bg-white border-r border-neutral-100 flex flex-col items-center pt-4 pb-3 gap-2">
+                    <div class="w-8 h-8 rounded-xl bg-[#EB5E29] flex items-center justify-center mb-1">
+                      <div class="w-3.5 h-3.5 rounded-sm bg-white/90"></div>
+                    </div>
+                    <div class="w-8 h-8 rounded-xl bg-neutral-100"></div>
+                    <div class="w-8 h-8 rounded-xl bg-neutral-100"></div>
+                    <div class="w-8 h-8 rounded-xl bg-neutral-100"></div>
+                    <div class="w-8 h-8 rounded-xl bg-neutral-100"></div>
+                  </div>
+                  <!-- main content -->
+                  <div class="flex-1 p-3.5 overflow-hidden">
+                    <div class="flex items-center justify-between mb-3">
+                      <div class="text-xs font-bold text-neutral-900">Hola, Valentina 👋</div>
+                      <div class="w-6 h-6 rounded-full bg-[#EB5E29] text-white text-[9px] flex items-center justify-center font-bold shrink-0">VG</div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 mb-3">
+                      <div class="bg-white rounded-lg p-2 border border-neutral-100 text-center">
+                        <div class="text-sm font-bold text-[#EB5E29]">14</div>
+                        <div class="text-[8px] text-neutral-400">aprobadas</div>
+                      </div>
+                      <div class="bg-white rounded-lg p-2 border border-neutral-100 text-center">
+                        <div class="text-sm font-bold text-[#EB5E29]">3</div>
+                        <div class="text-[8px] text-neutral-400">cursando</div>
+                      </div>
+                      <div class="bg-white rounded-lg p-2 border border-neutral-100 text-center">
+                        <div class="text-sm font-bold text-[#EB5E29]">8</div>
+                        <div class="text-[8px] text-neutral-400">opiniones</div>
                       </div>
                     </div>
-                    <div class="rounded-xl bg-orange-50 p-3">
-                      <div class="text-xs uppercase text-orange-700">Próximo evento</div>
-                      <div class="mt-1 text-sm font-semibold text-neutral-900">
-                        Parcial Teoría 2
+                    <div class="space-y-1.5">
+                      <div class="bg-orange-50 rounded-lg p-2.5 border border-orange-100">
+                        <div class="text-[8px] font-semibold uppercase text-orange-600 tracking-wide">Próximo parcial</div>
+                        <div class="text-[11px] font-semibold text-neutral-900 mt-0.5">Estructuras · en 3 días</div>
                       </div>
-                      <div class="text-xs text-neutral-500">En 3 días</div>
+                      <div class="bg-white rounded-lg p-2.5 border border-neutral-100">
+                        <div class="text-[8px] font-semibold uppercase text-neutral-400 tracking-wide">Opinión reciente</div>
+                        <div class="text-[11px] font-semibold text-neutral-900 mt-0.5">Diseño 3 — Cátedra Garofalo</div>
+                        <div class="text-[9px] text-neutral-400 mt-0.5 line-clamp-1">"Muy buena cátedra, explican muy claro..."</div>
+                      </div>
+                      <div class="bg-white rounded-lg p-2.5 border border-neutral-100">
+                        <div class="text-[8px] font-semibold uppercase text-neutral-400 tracking-wide">Grupos</div>
+                        <div class="text-[11px] font-semibold text-neutral-900 mt-0.5">Diseño 3 · 12 mensajes nuevos</div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -478,33 +496,21 @@ const fmt = new Intl.NumberFormat("es-AR");
       </section>
     )}
 
-    <!-- 7. CTA FINAL -->
-    <section class="px-4 py-16 md:py-24">
+    <!-- 7. APP SECTION -->
+    <section class="px-4 py-16 md:py-20">
       <div class="mx-auto max-w-5xl">
-        <div class="rounded-3xl bg-[#FFF6F1] px-6 py-14 text-center md:px-14 md:py-20">
-          <h2 class="text-3xl font-bold text-neutral-900 md:text-4xl">
-            Descargá Muy App gratis
+        <div class="rounded-3xl border border-neutral-200 bg-white px-6 py-12 text-center md:px-14 md:py-16">
+          <div class="text-xs font-semibold uppercase tracking-widest text-neutral-400">
+            También en móvil
+          </div>
+          <h2 class="mt-3 text-2xl font-bold text-neutral-900 md:text-3xl">
+            Llevatelo al celular
           </h2>
-          <p class="mx-auto mt-4 max-w-xl text-neutral-600">
-            Tu progreso, opiniones, materiales y más en tu bolsillo.
+          <p class="mx-auto mt-3 max-w-xl text-neutral-500">
+            Avisos de parciales, chat de tus materias y todo lo que ya tenés en la web, ahora en tu bolsillo.
           </p>
-          <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              href="https://apps.apple.com/app/id1642521024"
-              target="_blank"
-              rel="noopener"
-              class="inline-flex items-center justify-center rounded-2xl bg-[#EB5E29] px-8 py-4 font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:bg-[#D85A30]"
-            >
-              App Store
-            </a>
-            <a
-              href="https://play.google.com/store/apps/details?id=dev.millionsolutions.faduapp"
-              target="_blank"
-              rel="noopener"
-              class="inline-flex items-center justify-center rounded-2xl border border-neutral-300 bg-white px-8 py-4 font-semibold text-neutral-900 transition hover:border-neutral-400"
-            >
-              Google Play
-            </a>
+          <div class="mt-8 flex justify-center">
+            <StoreBadges align="center" />
           </div>
         </div>
       </div>
@@ -574,46 +580,15 @@ const fmt = new Intl.NumberFormat("es-AR");
 </Layout>
 
 <style>
-  /* iPhone frame for the hero mockup */
-  .iphone-frame {
-    width: 290px;
-    padding: 12px;
-    background: #0f172a;
-    border-radius: 46px;
-    box-shadow:
-      0 0 0 2px #1e293b,
-      0 25px 60px -15px rgba(15, 23, 42, 0.6),
-      0 10px 30px -10px rgba(235, 94, 41, 0.25);
-  }
-  .iphone-notch {
-    position: absolute;
-    top: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120px;
-    height: 26px;
-    background: #0f172a;
-    border-radius: 0 0 18px 18px;
-    z-index: 10;
-  }
-  .iphone-camera {
-    position: absolute;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-28px);
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #1e293b;
-    box-shadow:
-      40px 0 0 0 #111827,
-      40px 0 0 1px #1f2937;
-    z-index: 11;
-  }
-  .iphone-screen {
-    position: relative;
+  /* Browser frame for the hero panel web mockup */
+  .browser-frame {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
     overflow: hidden;
-    border-radius: 34px;
-    background: #ffffff;
+    box-shadow:
+      0 25px 60px -15px rgba(15, 23, 42, 0.18),
+      0 10px 30px -10px rgba(235, 94, 41, 0.15);
   }
 </style>

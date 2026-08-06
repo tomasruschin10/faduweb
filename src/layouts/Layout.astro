@@ -40,7 +40,7 @@ const { title, description, url, image, hideCreateOpinionBtn = false } = Astro.p
           gtag('config', 'G-WNJ7S3REXQ');
         </script>
         <title>{title}</title>
-        <AppMetaTags title={title} description={description} url={url} image={image} />
+        <AppMetaTags title={title} description={description} url={url} image={image} hideBanner={true} />
         <slot name="head" />
         <script
           is:inline

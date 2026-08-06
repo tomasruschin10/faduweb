@@ -23,9 +23,9 @@ const AuthButton: React.FC = () => {
 
   if ($isAuthenticated && $currentUser) {
     return (
-      <Button 
-        variant="secondary" 
-        onClick={logout} 
+      <Button
+        variant="secondary"
+        onClick={logout}
       >
         <span>{$currentUser.name}</span>
         <LogOut className="h-4 w-4" />
@@ -33,11 +33,8 @@ const AuthButton: React.FC = () => {
     );
   }
 
-  return (
-    <Button variant="secondary" onClick={openLoginModal}>
-      Iniciar sesión
-    </Button>
-  );
+  // No auth: HeaderCta renders "Crear cuenta" + "Iniciar sesión"
+  return null;
 };
 
 const AuthButtonClientOnly: React.FC = (props) => (

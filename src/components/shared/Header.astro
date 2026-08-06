@@ -1,19 +1,10 @@
 ---
-import { Button } from "@/components/ui/button";
 import AuthButton from "./AuthButton";
 import { Image } from "astro:assets";
 import image from "../../../public/new-logo.png";
-import { isAuthenticated } from '@/stores/authStore';
-import CreateOpinionButton from "./CreateOpinionButton";
 import NavigationLinks from "./NavigationLinks";
 import MobileMenu from "./MobileMenu";
-import FacultySelector from "./FacultySelector";
 import HeaderCta from "./HeaderCta";
-
-interface Props {
-  hideCreateOpinionBtn?: boolean;
-}
-const { hideCreateOpinionBtn = false } = Astro.props;
 ---
 
 <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-neutral-200">
@@ -32,12 +23,9 @@ const { hideCreateOpinionBtn = false } = Astro.props;
         <div class="md:hidden">
           <MobileMenu client:load />
         </div>
-        <div class="hidden md:block">
+        <div class="hidden md:flex items-center gap-2">
           <HeaderCta client:load />
-        </div>
-        <div class="hidden md:flex gap-2">
-          {!hideCreateOpinionBtn && <CreateOpinionButton client:idle />}
-          <AuthButton client:load/>
+          <AuthButton client:load />
         </div>
       </div>
     </div>
