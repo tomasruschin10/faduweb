@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import StoreBadges from "@/components/StoreBadges.astro";
+import HeroCta from "@/components/shared/HeroCta";
 import { FACULTY_SLUGS, slugify, type FacultySlug } from "@/lib/faculty-slug";
 import {
   fetchOpinions,
@@ -167,12 +168,7 @@ const fmt = new Intl.NumberFormat("es-AR");
                 carrera.
               </p>
               <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a
-                  href="/download"
-                  class="inline-flex items-center justify-center rounded-2xl bg-[#EB5E29] px-7 py-4 font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:bg-[#D85A30]"
-                >
-                  Descargar gratis
-                </a>
+                <HeroCta client:load />
                 <a
                   href="/mis-opiniones"
                   class="inline-flex items-center justify-center rounded-2xl border border-neutral-200 bg-white px-7 py-4 font-semibold text-neutral-900 transition hover:border-neutral-300"
