@@ -247,7 +247,7 @@ function PanelProgressCard({
       label: "Dejá una opinión",
       sublabel: "Ayudá a elegir cátedra",
       done: stats.opinions_count > 0,
-      href: "/mis-opiniones",
+      href: "/panel/opiniones",
     },
   ];
 
