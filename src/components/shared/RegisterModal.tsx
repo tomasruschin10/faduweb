@@ -67,8 +67,8 @@ const RegisterModal: React.FC<RegisterModalProps> = ({ isOpen, onClose, onLoginC
         passwordError: null,
         role_id: 2
       }
-      const token = await createUser(payload)
-      login(token);
+      const { token, refreshToken } = await createUser(payload)
+      login(token, refreshToken);
       toast('Registro exitoso.', {
         description: 'Te has registrado correctamente. !Bienvenido!',
         duration: 2000,

@@ -14,15 +14,32 @@ const getInitialToken = () => {
   return null;
 };
 
+const getInitialRefreshToken = () => {
+  if (typeof window !== 'undefined') {
+    try {
+      return localStorage.getItem('refreshToken');
+    } catch {
+      return null;
+    }
+  }
+  return null;
+};
+
 export const authToken = atom<string | null>(getInitialToken());
+export const refreshTokenAtom = atom<string | null>(getInitialRefreshToken());
 export const isAuthenticated = atom<boolean>(!!getInitialToken());
 export const currentUser = atom<User | null>(null);
 export const isInOnboarding = atom<boolean>(false);
 
-export function login(token: string) {
+export function login(token: string, refreshToken?: string) {
   if (typeof window !== 'undefined') {
     try {
       localStorage.setItem('authToken', token);
+      // Solo escribe el refresh token si viene un valor — no pisa el guardado en reloads
+      if (refreshToken !== undefined) {
+        localStorage.setItem('refreshToken', refreshToken);
+        refreshTokenAtom.set(refreshToken);
+      }
     } catch {}
   }
   authToken.set(token);
@@ -50,10 +67,12 @@ export function logout() {
   if (typeof window !== 'undefined') {
     try {
       localStorage.removeItem('authToken');
+      localStorage.removeItem('refreshToken');
     } catch {}
     window.location.href = '/';
   }
   authToken.set(null);
+  refreshTokenAtom.set(null);
   isAuthenticated.set(false);
   currentUser.set(null);
 }

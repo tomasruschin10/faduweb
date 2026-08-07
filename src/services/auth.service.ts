@@ -3,11 +3,11 @@ import Api from "@/services";
 
 export async function loginUser(userOrEmail: string, password: string) {
   try {
-    const data = await Api.post<{token: string}>('/auth/login', {
+    const data = await Api.post<{ token: string; refreshToken: string }>('/auth/login', {
       userOrEmail,
       password,
     })
-    return data.token
+    return data
   } catch (error) {
     throw error;
   }
@@ -24,8 +24,8 @@ export async function validateToken() {
 
 export async function createUser(payload:UserPayload) {
   try {
-    const data = await Api.post<{ token:string }>('/auth/register', payload)
-    return data.token
+    const data = await Api.post<{ token: string; refreshToken: string }>('/auth/register', payload)
+    return data
   } catch (error) {
     throw error;
   }

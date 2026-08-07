@@ -1,5 +1,5 @@
 
-import { authToken, logout } from '@/stores/authStore';
+import { authToken, login, logout, refreshTokenAtom } from '@/stores/authStore';
 import { selectedFaculty } from '@/stores/facultyStore';
 import axios, { type AxiosInstance, type AxiosRequestConfig, type AxiosResponse } from 'axios';
 import { toast } from 'sonner';
@@ -31,36 +31,87 @@ axiosInstance.interceptors.request.use(
   }
 );
 
+// Cola para requests que llegan mientras se está renovando el token
+let isRefreshing = false;
+type QueueItem = { resolve: (token: string) => void; reject: (err: unknown) => void };
+let pendingQueue: QueueItem[] = [];
+
+function processQueue(error: unknown, token: string | null) {
+  pendingQueue.forEach(({ resolve, reject }) => (error ? reject(error) : resolve(token!)));
+  pendingQueue = [];
+}
+
 // Interceptor para las respuestas
 axiosInstance.interceptors.response.use(
   (response) => {
-    // Puedes procesar la respuesta antes de pasarla al código que la solicitó
     return response;
   },
-  (error) => {
-    // Aquí puedes manejar errores globalmente
+  async (error) => {
     if (error.response) {
-      // El servidor respondió con un código de estado fuera del rango 2xx
       console.error('Error de respuesta:', error.response.data);
       console.error('Código de estado:', error.response.status);
 
-      // Verificar si es un error 401 y la URL no es /auth/login
-      if (error.response.status === 401 && !error.config.url.includes('/auth/login')) {
-        // Aplicar lógica de logout
-        logout();
+      const isAuthEndpoint =
+        error.config.url.includes('/auth/login') ||
+        error.config.url.includes('/auth/refresh');
 
-        // Mostrar mensaje al usuario usando Sonner
-        toast.error('Sesión expirada', {
-          description: 'Tu sesión ha expirado. Por favor, inicia sesión nuevamente.',
-          duration: 3000, // 3 segundos
-          position: 'top-center',
-        });
+      if (error.response.status === 401 && !isAuthEndpoint) {
+        const storedRefreshToken = refreshTokenAtom.get();
+
+        if (!storedRefreshToken) {
+          // Sin refresh token — logout directo
+          logout();
+          toast.error('Sesión expirada', {
+            description: 'Tu sesión ha expirado. Por favor, inicia sesión nuevamente.',
+            duration: 3000,
+            position: 'top-center',
+          });
+          return Promise.reject(error);
+        }
+
+        if (isRefreshing) {
+          // Ya hay un refresh en curso — encolar y esperar
+          return new Promise<string>((resolve, reject) => {
+            pendingQueue.push({ resolve, reject });
+          }).then((newToken) => {
+            const retryConfig = { ...error.config };
+            retryConfig.headers = { ...retryConfig.headers, Authorization: `Bearer ${newToken}` };
+            return axiosInstance(retryConfig);
+          });
+        }
+
+        isRefreshing = true;
+
+        try {
+          // Llamada directa con axios (no axiosInstance) para no pasar por este interceptor
+          const baseURL = import.meta.env.PUBLIC_API_URL || 'https://api.masfadu.com/';
+          const { data } = await axios.post<{ token: string; refreshToken: string }>(
+            `${baseURL}auth/refresh`,
+            { refreshToken: storedRefreshToken }
+          );
+
+          login(data.token, data.refreshToken);
+          processQueue(null, data.token);
+
+          const retryConfig = { ...error.config };
+          retryConfig.headers = { ...retryConfig.headers, Authorization: `Bearer ${data.token}` };
+          return axiosInstance(retryConfig);
+        } catch (refreshError) {
+          processQueue(refreshError, null);
+          logout();
+          toast.error('Sesión expirada', {
+            description: 'Tu sesión ha expirado. Por favor, inicia sesión nuevamente.',
+            duration: 3000,
+            position: 'top-center',
+          });
+          return Promise.reject(refreshError);
+        } finally {
+          isRefreshing = false;
+        }
       }
     } else if (error.request) {
-      // La solicitud fue hecha pero no se recibió respuesta
       console.error('Error de solicitud:', error.request);
     } else {
-      // Algo sucedió en la configuración de la solicitud que provocó un error
       console.error('Error:', error.message);
     }
     return Promise.reject(error);

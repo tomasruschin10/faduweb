@@ -25,8 +25,8 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onRegisterClic
     setIsLoading(true);
     setError(null);
     try {
-      const token = await loginUser(email, password);
-      login(token);
+      const { token, refreshToken } = await loginUser(email, password);
+      login(token, refreshToken);
       onClose();
     } catch (error: any) {
       console.error('Error durante el inicio de sesión:', error);
