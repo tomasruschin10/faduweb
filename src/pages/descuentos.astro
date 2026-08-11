@@ -1,8 +1,15 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import { fetchActivePromotions } from "@/lib/ssr-api";
+import { fetchActivePromotions, fetchPublicAdvertisements } from "@/lib/ssr-api";
 
-const promotions = await fetchActivePromotions();
+const [promotions, allAds] = await Promise.all([
+  fetchActivePromotions(),
+  fetchPublicAdvertisements(),
+]);
+
+// Anuncios sin promo asociada — los que tienen promotion_id ya están representados arriba
+const promotionIds = new Set(promotions.map((p) => p.id));
+const ads = allAds.filter((a) => !a.promotion_id || !promotionIds.has(a.promotion_id));
 
 function formatEndDate(iso: string): string {
   if (!iso) return "";
@@ -122,6 +129,63 @@ function formatEndDate(iso: string): string {
         )}
       </div>
     </section>
+
+    <!-- ANUNCIOS -->
+    {ads.length > 0 && (
+      <section class="bg-white py-14">
+        <div class="mx-auto max-w-6xl px-6">
+          <h2 class="text-xl font-bold text-neutral-900 mb-1">Anuncios</h2>
+          <p class="text-sm text-neutral-500 mb-8">Marcas y servicios para estudiantes.</p>
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {ads.map((a) => (
+              <a
+                href={a.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition hover:border-[#EB5E29]/50 hover:shadow-md"
+              >
+                {a.image?.url ? (
+                  <div class="h-44 w-full overflow-hidden bg-neutral-100">
+                    <img
+                      src={a.image.url}
+                      alt={a.title}
+                      class="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                ) : (
+                  <div class="flex h-44 w-full items-center justify-center bg-orange-50">
+                    <span class="text-4xl font-bold text-[#EB5E29]/30">
+                      {(a.partner?.name ?? a.title).charAt(0).toUpperCase()}
+                    </span>
+                  </div>
+                )}
+                <div class="flex flex-1 flex-col p-5">
+                  {a.partner?.name && (
+                    <p class="text-xs font-medium uppercase tracking-wide text-neutral-400">
+                      {a.partner.name}
+                    </p>
+                  )}
+                  <h3 class="mt-1 font-semibold text-neutral-900 leading-snug">
+                    {a.title}
+                  </h3>
+                  {a.date_end && (
+                    <p class="mt-3 text-xs text-neutral-400">
+                      Válido hasta {formatEndDate(a.date_end)}
+                    </p>
+                  )}
+                  <div class="mt-auto pt-5">
+                    <span class="block w-full rounded-xl bg-neutral-100 px-4 py-3 text-center text-sm font-semibold text-neutral-700">
+                      Ver más →
+                    </span>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
 
     <!-- FINAL CTA -->
     <section class="bg-gradient-to-br from-[#EB5E29] to-[#D85A30] py-16 text-white">

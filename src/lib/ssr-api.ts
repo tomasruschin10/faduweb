@@ -469,6 +469,33 @@ export type WebPromotion = {
   // coupon_code intentionally omitted — stripped server-side before serialization
 };
 
+export type WebAdvertisement = {
+  id: number;
+  title: string;
+  url: string;
+  date_end: string;
+  promotion_id: number | null;
+  image: { url: string } | null;
+  partner: { name: string } | null;
+};
+
+export async function fetchPublicAdvertisements(
+  facultyId?: number,
+): Promise<WebAdvertisement[]> {
+  const qs = facultyId ? `?faculty_id=${facultyId}` : "";
+  const data = await fetchJson<any[]>(`/advertisement/all/public${qs}`);
+  if (!Array.isArray(data)) return [];
+  return data.map((a): WebAdvertisement => ({
+    id: a.id,
+    title: a.title ?? "",
+    url: a.url ?? "",
+    date_end: a.date_end ?? "",
+    promotion_id: a.promotion_id ?? null,
+    image: a.image?.url ? { url: a.image.url } : null,
+    partner: a.partner?.name ? { name: a.partner.name } : null,
+  }));
+}
+
 export async function fetchActivePromotions(): Promise<WebPromotion[]> {
   const data = await fetchJson<any[]>("/promotions/active");
   if (!Array.isArray(data)) return [];
