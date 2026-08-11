@@ -54,6 +54,7 @@ const RegisterModal: React.FC<RegisterModalProps> = ({ isOpen, onClose, onLoginC
   }, []);
 
   const onSubmit: SubmitHandler<RegisterFormInputs> = async (data) => {
+    track('Registro intentado');
     try {
       setError(null);
       const payload = {
@@ -70,7 +71,7 @@ const RegisterModal: React.FC<RegisterModalProps> = ({ isOpen, onClose, onLoginC
       }
       const { token, refreshToken } = await createUser(payload)
       login(token, refreshToken);
-      track('Registro completado', { faculty_id: parseInt(data.faculty_id) });
+      track('Registro exitoso', { faculty_id: parseInt(data.faculty_id) });
       toast('Registro exitoso.', {
         description: 'Te has registrado correctamente. !Bienvenido!',
         duration: 2000,
@@ -80,6 +81,7 @@ const RegisterModal: React.FC<RegisterModalProps> = ({ isOpen, onClose, onLoginC
       window.location.href = '/onboarding';
     } catch (error:any) {
       console.error('Error durante el registro:', error);
+      track('Registro fallido', { status: error?.response?.status ?? null });
       if (error.response && error.response.status === 400) {
         setError('El email ya está registrado');
       } else {

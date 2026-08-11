@@ -52,6 +52,7 @@ function ScoreEditor({ userSubjectId, initialScore, disabled, onSaved }: ScoreEd
     const prev = value;
     try {
       await updateUserSubjectScore(userSubjectId, n);
+      track('Nota guardada (NoteEntry)', { score: n });
       setEditing(false);
       onSaved(n);
     } catch {
@@ -221,7 +222,7 @@ export default function MySubjectsView() {
     try {
       const us = await createUserSubject($user!.id, s.id);
       patchSubject(catId, s.id, (prev) => ({ ...prev, userSubject: us }));
-      track('Materia marcada', { subject_id: s.id, subject_name: s.name });
+      track('Cursando materia agregada', { subject_id: s.id, subject_name: s.name });
     } catch {
       toast.error("No se pudo marcar la materia", {
         description: "Revisá tu conexión e intentá de nuevo.",

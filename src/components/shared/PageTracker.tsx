@@ -3,7 +3,7 @@ import { track } from '@/lib/amplitude';
 
 export function PageTracker() {
   useEffect(() => {
-    track('Page View', {
+    track('Pantalla visitada', {
       page_path: window.location.pathname,
       page_title: document.title,
     });
