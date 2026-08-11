@@ -1,0 +1,68 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { PlannerView } from '@/components/planner/PlannerView';
+import {
+  fetchCareerPublicSubjects,
+  fetchCareersWithCorrelatives,
+} from '@/lib/ssr-api';
+
+const { id } = Astro.params as { id: string };
+const careerId = Number(id);
+if (!careerId || isNaN(careerId)) {
+  return new Response('Carrera inválida', { status: 400 });
+}
+
+const [subjects, careers] = await Promise.all([
+  fetchCareerPublicSubjects(careerId),
+  fetchCareersWithCorrelatives(),
+]);
+
+if (!subjects || subjects.length === 0) {
+  return new Response('Carrera no encontrada o sin correlativas', { status: 404 });
+}
+
+const careerInfo = careers.find((c) => c.id === careerId);
+const careerName = careerInfo?.name ?? `Carrera ${careerId}`;
+const facultyName = careerInfo?.faculty_name ?? '';
+
+const canonicalUrl = `https://muyapp.com/planificador/${careerId}`;
+
+const titleFaculty = facultyName ? ` — ${facultyName}` : '';
+const pageTitle = `Planificá ${careerName}${titleFaculty} · UBA — Muy App`;
+const pageDescription = `Armá un plan de estudio para ${careerName}${facultyName ? ` (${facultyName}, UBA)` : ' (UBA)'} cuatrimestre a cuatrimestre. Indicá cuántos años llevás y cuántos querés tardar — el planificador respeta las correlativas.`;
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  url={canonicalUrl}
+>
+  <main class="bg-white min-h-screen">
+    <PlannerView
+      subjects={subjects}
+      careerName={careerName}
+      careerId={careerId}
+      facultyName={facultyName}
+      client:load
+    />
+
+    <!-- FINAL CTA -->
+    <section class="border-t border-neutral-100 bg-neutral-50 py-12">
+      <div class="mx-auto max-w-3xl px-6 text-center">
+        <h2 class="text-xl font-bold text-neutral-900">
+          Seguí tu progreso con Muy App
+        </h2>
+        <p class="mx-auto mt-2 max-w-md text-sm text-neutral-500">
+          Además de planificar, podés marcar materias como cursando,
+          opinar de cátedras y conectar con compañeros de carrera.
+        </p>
+        <a
+          href="/download"
+          class="mt-5 inline-flex items-center rounded-2xl bg-[#EB5E29] px-6 py-3 font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:bg-[#D85A30]"
+        >
+          Descargar la app →
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>

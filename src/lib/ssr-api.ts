@@ -327,6 +327,36 @@ export async function fetchChairsForSitemap(): Promise<ChairEntry[]> {
   });
 }
 
+// ── Career planner ───────────────────────────────────────────────────────────
+
+export type CareerWithCorrelatives = {
+  id: number;
+  name: string;
+  faculty_name: string;
+  subjects_with_correlatives: number;
+};
+
+/**
+ * GET /career/with-correlatives — careers that have at least one subject
+ * with prerequisites. Used by the planner index page.
+ */
+export async function fetchCareersWithCorrelatives(): Promise<CareerWithCorrelatives[]> {
+  return cachedFetch('careers:with-correlatives', async () => {
+    const data = await fetchJson<CareerWithCorrelatives[]>('/career/with-correlatives');
+    return data ?? [];
+  });
+}
+
+/**
+ * GET /subject/career-public/:id — subjects for a career with their
+ * prerequisites (subjectParent[]) and category year. Shape matches
+ * ApiSubject from planner.ts.
+ */
+export async function fetchCareerPublicSubjects(careerId: number): Promise<any[]> {
+  const data = await fetchJson<any[]>(`/subject/career-public/${careerId}`);
+  return data ?? [];
+}
+
 export type CorrelativeEntry = { id: number; name: string };
 
 /**

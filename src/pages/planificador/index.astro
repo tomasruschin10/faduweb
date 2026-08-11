@@ -1,0 +1,92 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { PlannerIndex } from '@/components/planner/PlannerIndex';
+import { fetchCareersWithCorrelatives } from '@/lib/ssr-api';
+
+const careers = await fetchCareersWithCorrelatives();
+
+const facultyCount = new Set(careers.map((c) => c.faculty_name)).size;
+const canonicalUrl = 'https://muyapp.com/planificador';
+---
+
+<Layout
+  title="Planificá tu carrera en la UBA — Muy App"
+  description={`Elegí tu carrera y armá un plan de estudio cuatrimestre a cuatrimestre según tus correlativas. ${careers.length} carreras de ${facultyCount} facultades de la UBA.`}
+  url={canonicalUrl}
+>
+  <main class="bg-white">
+    <!-- HERO -->
+    <section class="bg-gradient-to-br from-orange-50 via-white to-orange-50 py-14 md:py-20">
+      <div class="mx-auto max-w-3xl px-6 text-center">
+        <span class="inline-block rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-[#EB5E29] uppercase tracking-wide">
+          Nuevo
+        </span>
+        <h1 class="mt-4 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Planificá tu carrera en la UBA
+        </h1>
+        <p class="mx-auto mt-4 max-w-xl text-lg text-neutral-600">
+          Indicá en qué año estás y cuánto tiempo querés tardar. El
+          planificador te arma un cronograma cuatrimestre a cuatrimestre
+          respetando las correlativas.
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-4 text-sm text-neutral-500">
+          <div class="flex items-center gap-1.5">
+            <svg class="size-4 text-[#EB5E29]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="10" />
+            </svg>
+            {careers.length} carreras disponibles
+          </div>
+          <div class="flex items-center gap-1.5">
+            <svg class="size-4 text-[#EB5E29]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="10" />
+            </svg>
+            Sin registro
+          </div>
+          <div class="flex items-center gap-1.5">
+            <svg class="size-4 text-[#EB5E29]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="10" />
+            </svg>
+            Cuatrimestre a cuatrimestre
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAREER LIST -->
+    <section class="py-14">
+      <div class="mx-auto max-w-5xl px-6">
+        <h2 class="mb-2 text-xl font-bold text-neutral-900">
+          Elegí tu carrera
+        </h2>
+        <p class="mb-8 text-sm text-neutral-500">
+          Carreras con correlativas cargadas en nuestro sistema.
+        </p>
+        <PlannerIndex careers={careers} client:load />
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="border-t border-neutral-100 bg-neutral-50 py-14">
+      <div class="mx-auto max-w-4xl px-6">
+        <h2 class="mb-8 text-center text-xl font-bold text-neutral-900">
+          ¿Cómo funciona?
+        </h2>
+        <div class="grid gap-6 sm:grid-cols-3">
+          {[
+            { n: '1', title: 'Elegí tu carrera', body: 'Buscá tu carrera entre las disponibles de la UBA.' },
+            { n: '2', title: 'Indicá dónde estás', body: 'Decinos en qué año estás y cuántos años querés tardar.' },
+            { n: '3', title: 'Obtené tu plan', body: 'Recibís un cronograma cuatrimestre a cuatrimestre respetando las correlativas.' },
+          ].map((step) => (
+            <div class="text-center">
+              <div class="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-[#EB5E29] text-lg font-bold text-white">
+                {step.n}
+              </div>
+              <h3 class="font-semibold text-neutral-900">{step.title}</h3>
+              <p class="mt-1 text-sm text-neutral-500">{step.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
