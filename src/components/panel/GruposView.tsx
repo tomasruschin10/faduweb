@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { authToken, currentUser } from "@/stores/authStore";
 import Api from "@/services";
+import { track } from "@/lib/amplitude";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -219,6 +220,7 @@ export default function GruposView() {
 
     setChatLoading(false);
     schedulePoll(group.group_id);
+    track('Grupo abierto', { subject_id: group.subject_id, subject_name: group.subject_name });
   }
 
   // ── Send ──────────────────────────────────────────────────────────────────
@@ -238,6 +240,7 @@ export default function GruposView() {
         setMessages((prev) => [...prev, msg]);
         scrollToBottom(true);
       }
+      track('Mensaje enviado', { subject_id: selected.subject_id, group_id: selected.group_id });
       setInputValue("");
     } catch (err: any) {
       if (err?.response?.status === 403) setNotMember(true);

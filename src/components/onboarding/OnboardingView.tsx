@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { isAuthenticated, getCurrentUser, login } from '@/stores/authStore';
+import { track } from '@/lib/amplitude';
 import { toast } from 'sonner';
 import type { Career } from '@/interfaces/Career';
 import { getCareersByFaculty } from '@/services/career.service';
@@ -51,6 +52,7 @@ const OnboardingView: React.FC = () => {
       const newToken = await revalidateToken();
       login(newToken);
       setSelectedCareerId(careerId);
+      track('Onboarding paso 1', { career_id: careerId });
       setSubjectsLoading(true);
       setStep(2);
       const cats = await getUserSubjectCategories(careerId);
@@ -80,6 +82,7 @@ const OnboardingView: React.FC = () => {
 
   const handleFinish = async () => {
     if (!currentUser) return;
+    track('Onboarding completado', { subjects_selected: selectedSubjectIds.size });
     if (selectedSubjectIds.size > 0) {
       await Promise.allSettled(
         [...selectedSubjectIds].map(subjectId => createUserSubject(currentUser.id, subjectId))
@@ -197,7 +200,7 @@ const OnboardingView: React.FC = () => {
                 Listo
               </button>
               <button
-                onClick={() => { window.location.href = '/panel'; }}
+                onClick={() => { track('Onboarding materias omitido'); window.location.href = '/panel'; }}
                 className="text-sm text-neutral-400 hover:text-neutral-600 transition-colors text-center cursor-pointer"
               >
                 lo hago después →

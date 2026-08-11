@@ -1,11 +1,20 @@
 import { useEffect } from 'react';
-import { login } from '@/stores/authStore';
+import { useStore } from '@nanostores/react';
+import { login, currentUser } from '@/stores/authStore';
+import { initAmplitude, identifyUser } from '@/lib/amplitude';
 
 export function AuthInitializer() {
+  const $user = useStore(currentUser);
+
   useEffect(() => {
+    initAmplitude();
     const token = localStorage.getItem('authToken');
     if (token) login(token);
   }, []);
+
+  useEffect(() => {
+    if ($user?.id) identifyUser($user.id);
+  }, [$user?.id]);
 
   return null;
 }

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useStore } from "@nanostores/react";
 import { Loader2 } from "lucide-react";
+import { track } from "@/lib/amplitude";
 import { toast } from "sonner";
 import { currentUser } from "@/stores/authStore";
 import { openLoginModal } from "@/stores/modalStore";
@@ -220,6 +221,7 @@ export default function MySubjectsView() {
     try {
       const us = await createUserSubject($user!.id, s.id);
       patchSubject(catId, s.id, (prev) => ({ ...prev, userSubject: us }));
+      track('Materia marcada', { subject_id: s.id, subject_name: s.name });
     } catch {
       toast.error("No se pudo marcar la materia", {
         description: "Revisá tu conexión e intentá de nuevo.",

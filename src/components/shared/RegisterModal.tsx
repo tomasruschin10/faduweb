@@ -8,6 +8,7 @@ import { X, Loader2, AlertCircle } from 'lucide-react';
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { createUser } from '@/services/auth.service';
 import { login } from '@/stores/authStore';
+import { track } from '@/lib/amplitude';
 import { toast } from 'sonner';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { faculties, fetchFaculties } from '@/stores/facultyStore';
@@ -69,6 +70,7 @@ const RegisterModal: React.FC<RegisterModalProps> = ({ isOpen, onClose, onLoginC
       }
       const { token, refreshToken } = await createUser(payload)
       login(token, refreshToken);
+      track('Registro completado', { faculty_id: parseInt(data.faculty_id) });
       toast('Registro exitoso.', {
         description: 'Te has registrado correctamente. !Bienvenido!',
         duration: 2000,

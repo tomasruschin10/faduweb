@@ -6,6 +6,7 @@ import AppMetaTags from '@/components/shared/AppMetaTags.astro';
 import FacultyInitializer from '@/components/FacultyInitializer';
 import GoogleAnalytics from '@/components/shared/GoogleAnalytics.astro';
 import PanelNav from '@/components/panel/PanelNav';
+import { PageTracker } from '@/components/shared/PageTracker';
 
 interface Props {
   title: string;
@@ -36,6 +37,7 @@ const { title, description } = Astro.props;
   </head>
   <body class="bg-neutral-50 min-h-screen">
     <AuthInitializer client:load />
+    <PageTracker client:load />
     <FacultyInitializer client:load />
     <Toaster client:load />
     <PanelNav client:load />
