@@ -1,4 +1,6 @@
 import { useState, useMemo, useCallback } from 'react';
+import { useStore } from '@nanostores/react';
+import { isAuthenticated } from '@/stores/authStore';
 import { buildPlan, type ApiSubject, type PlanResult } from '@/lib/planner';
 import { track } from '@/lib/amplitude';
 import { openRegisterModal } from '@/stores/modalStore';
@@ -31,6 +33,8 @@ function yearLabel(n: number): string {
 type Step = 'year' | 'target' | 'result';
 
 export function PlannerView({ subjects, careerName, careerId, facultyName }: Props) {
+  const $isAuth = useStore(isAuthenticated);
+
   // ── Derived from subjects ──────────────────────────────────────────────────
   const availableYears = useMemo(() => {
     const set = new Set<number>();
@@ -336,17 +340,34 @@ export function PlannerView({ subjects, careerName, careerId, facultyName }: Pro
 
                 {/* CTA */}
                 <div className="mt-8 rounded-2xl bg-gradient-to-br from-[#EB5E29] to-[#D85A30] p-6 text-center text-white">
-                  <h3 className="text-lg font-bold">Guardá tu plan</h3>
-                  <p className="mt-1 text-sm text-white/80">
-                    Creá tu cuenta gratuita para guardar el plan y seguir tu
-                    progreso en la app.
-                  </p>
-                  <button
-                    onClick={() => openRegisterModal()}
-                    className="mt-4 rounded-xl bg-white px-6 py-2.5 font-semibold text-[#EB5E29] transition hover:bg-neutral-100"
-                  >
-                    Crear cuenta gratis →
-                  </button>
+                  {$isAuth ? (
+                    <>
+                      <h3 className="text-lg font-bold">¿Qué estás cursando?</h3>
+                      <p className="mt-1 text-sm text-white/80">
+                        Marcá tus materias aprobadas y en curso desde tu panel.
+                      </p>
+                      <a
+                        href="/panel/materias"
+                        className="mt-4 inline-block rounded-xl bg-white px-6 py-2.5 font-semibold text-[#EB5E29] transition hover:bg-neutral-100"
+                      >
+                        Ir a mi panel →
+                      </a>
+                    </>
+                  ) : (
+                    <>
+                      <h3 className="text-lg font-bold">Guardá tu plan</h3>
+                      <p className="mt-1 text-sm text-white/80">
+                        Creá tu cuenta gratuita para guardar el plan y seguir tu
+                        progreso en la app.
+                      </p>
+                      <button
+                        onClick={() => openRegisterModal()}
+                        className="mt-4 rounded-xl bg-white px-6 py-2.5 font-semibold text-[#EB5E29] transition hover:bg-neutral-100"
+                      >
+                        Crear cuenta gratis →
+                      </button>
+                    </>
+                  )}
                 </div>
 
                 {/* Subject picker accordion */}
