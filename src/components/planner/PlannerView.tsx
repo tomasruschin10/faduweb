@@ -131,6 +131,73 @@ export function PlannerView({ subjects, careerName, careerId, facultyName }: Pro
     setShowPicker(false);
   }
 
+  function downloadPdf() {
+    if (!result?.feasible) return;
+
+    const quarterLabel = (q: number) =>
+      q === 1 ? '1er cuatrimestre' : '2do cuatrimestre';
+
+    const yearsHtml = result.plan
+      .map(
+        (yr) => `
+      <div class="year">
+        <div class="year-header">AÑO ${yr.year}</div>
+        <div class="quarters">
+          ${yr.quarters
+            .map(
+              (qt) => `
+            <div class="quarter">
+              <div class="quarter-label">${quarterLabel(qt.quarter)}</div>
+              <ul>
+                ${qt.subjects.map((s) => `<li>${s.name}</li>`).join('')}
+              </ul>
+            </div>`,
+            )
+            .join('')}
+        </div>
+      </div>`,
+      )
+      .join('');
+
+    const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plan de carrera — ${careerName}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; color: #171717; padding: 32px; font-size: 13px; }
+    h1 { font-size: 22px; font-weight: 700; margin-bottom: 2px; }
+    .meta { color: #737373; font-size: 12px; margin-bottom: 24px; }
+    .year { margin-bottom: 24px; }
+    .year-header { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #737373; border-bottom: 1px solid #e5e5e5; padding-bottom: 6px; margin-bottom: 10px; }
+    .quarters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .quarter-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #EB5E29; margin-bottom: 6px; }
+    ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    li { background: #f5f5f5; border-radius: 6px; padding: 4px 10px; font-size: 12px; color: #404040; }
+    .disclaimer { margin-top: 24px; border: 1px solid #e5e5e5; border-radius: 8px; padding: 12px 14px; font-size: 11px; color: #737373; background: #fafafa; }
+    .footer { margin-top: 20px; font-size: 10px; color: #a3a3a3; text-align: center; }
+    @media print { body { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <h1>${careerName}</h1>
+  <p class="meta">${facultyName} · UBA · ${result.totalSubjects} materias en ${result.targetYears} ${result.targetYears === 1 ? 'año' : 'años'}</p>
+  ${yearsHtml}
+  <div class="disclaimer">ℹ ${result.disclaimer}</div>
+  <div class="footer">Generado con muyapp.com/planificador</div>
+</body>
+</html>`;
+
+    const win = window.open('', '_blank');
+    if (!win) return;
+    win.document.write(html);
+    win.document.close();
+    win.addEventListener('load', () => {
+      win.print();
+    });
+  }
+
   // ── Render ─────────────────────────────────────────────────────────────────
 
   return (
@@ -266,12 +333,25 @@ export function PlannerView({ subjects, careerName, careerId, facultyName }: Pro
                   </p>
                 )}
               </div>
-              <button
-                onClick={reset}
-                className="text-xs text-neutral-400 hover:text-[#EB5E29]"
-              >
-                Empezar de nuevo
-              </button>
+              <div className="flex items-center gap-3">
+                {result.feasible && (
+                  <button
+                    onClick={downloadPdf}
+                    className="flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-600 transition hover:border-[#EB5E29]/50 hover:text-[#EB5E29]"
+                  >
+                    <svg className="size-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                      <path d="M12 3v12m0 0l-4-4m4 4l4-4M3 17v2a2 2 0 002 2h14a2 2 0 002-2v-2" />
+                    </svg>
+                    Descargar PDF
+                  </button>
+                )}
+                <button
+                  onClick={reset}
+                  className="text-xs text-neutral-400 hover:text-[#EB5E29]"
+                >
+                  Empezar de nuevo
+                </button>
+              </div>
             </div>
 
             {/* Infeasible */}
