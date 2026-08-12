@@ -1,0 +1,16 @@
+---
+import PanelLayout from "@/layouts/PanelLayout.astro";
+import PlansView from "@/components/panel/PlansView";
+---
+
+<PanelLayout title="Mis planes — Panel Muy App">
+  <div class="mx-auto max-w-3xl px-4 py-8">
+    <div class="mb-6">
+      <h1 class="text-2xl font-bold text-neutral-900">Mis planes</h1>
+      <p class="mt-1 text-sm text-neutral-500">
+        Planes de carrera guardados desde el planificador.
+      </p>
+    </div>
+    <PlansView client:load />
+  </div>
+</PanelLayout>

@@ -4,6 +4,8 @@ import { isAuthenticated } from '@/stores/authStore';
 import { buildPlan, type ApiSubject, type PlanResult } from '@/lib/planner';
 import { track } from '@/lib/amplitude';
 import { openRegisterModal } from '@/stores/modalStore';
+import Api from '@/services';
+import { toast } from 'sonner';
 
 // ── Props ─────────────────────────────────────────────────────────────────────
 
@@ -67,6 +69,8 @@ export function PlannerView({ subjects, careerName, careerId, facultyName }: Pro
   const [targetYears, setTargetYears] = useState<number>(maxYear);
   const [result, setResult] = useState<PlanResult | null>(null);
   const [showPicker, setShowPicker] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   // ── Actions ────────────────────────────────────────────────────────────────
 
@@ -129,6 +133,31 @@ export function PlannerView({ subjects, careerName, careerId, facultyName }: Pro
     setStep('year');
     setResult(null);
     setShowPicker(false);
+    setSaved(false);
+  }
+
+  async function savePlan() {
+    if (!result || !result.feasible || saving || saved) return;
+    setSaving(true);
+    try {
+      await Api.post('user-plan', {
+        career_id: careerId,
+        target_years: result.targetYears,
+        approved_subject_ids: [...approvedIds],
+        plan_snapshot: result.plan,
+        name: `Mi plan de ${careerName}`,
+      });
+      setSaved(true);
+      toast.success('Plan guardado', {
+        description: 'Podés verlo en tu panel.',
+        action: { label: 'Ver planes →', onClick: () => { window.location.href = '/panel/planes'; } },
+        duration: 6000,
+      });
+    } catch {
+      toast.error('No se pudo guardar el plan. Intentá de nuevo.');
+    } finally {
+      setSaving(false);
+    }
   }
 
   function downloadPdf() {
@@ -334,6 +363,36 @@ export function PlannerView({ subjects, careerName, careerId, facultyName }: Pro
                 )}
               </div>
               <div className="flex items-center gap-3">
+                {result.feasible && $isAuth && (
+                  <button
+                    onClick={savePlan}
+                    disabled={saving || saved}
+                    className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
+                      saved
+                        ? 'border-green-200 bg-green-50 text-green-700 cursor-default'
+                        : 'border-neutral-200 bg-white text-neutral-600 hover:border-[#EB5E29]/50 hover:text-[#EB5E29]'
+                    }`}
+                  >
+                    {saved ? (
+                      <>
+                        <svg className="size-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                          <path d="M5 13l4 4L19 7" />
+                        </svg>
+                        Guardado
+                      </>
+                    ) : saving ? (
+                      'Guardando…'
+                    ) : (
+                      <>
+                        <svg className="size-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                          <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
+                          <path d="M17 21v-8H7v8M7 3v5h8" />
+                        </svg>
+                        Guardar plan
+                      </>
+                    )}
+                  </button>
+                )}
                 {result.feasible && (
                   <button
                     onClick={downloadPdf}
