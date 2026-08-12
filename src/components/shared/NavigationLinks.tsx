@@ -7,7 +7,6 @@ const linkClass =
 const NavigationLinks: React.FC = () => {
   return (
     <nav className="flex items-center space-x-6">
-      <a href="/#facultades" className={linkClass}>Facultades</a>
       <a href="/mis-opiniones" className={linkClass}>Opiniones</a>
       <a href="/ofertas" className={linkClass}>Ofertas</a>
       <a href="/blog" className={linkClass}>Blog</a>
