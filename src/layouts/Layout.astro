@@ -51,7 +51,11 @@ const { title, description, url, image, hideCreateOpinionBtn = false } = Astro.p
         </script>
     </head>
     <body>
-        <AuthInitializer client:load amplitudeKey={import.meta.env.PUBLIC_AMPLITUDE_WEB_KEY ?? ''} />
+        {/* Amplitude public key — travels to the client anyway.
+            Hardcoded because DigitalOcean App Platform does not pass
+            env vars as --build-arg to docker build, so import.meta.env
+            is always empty at Vite build time in this setup. */}
+        <AuthInitializer client:load amplitudeKey="0ff10507ee8a02a9b5e860d3c59149df" />
         <FacultyInitializer client:idle/>
         <Toaster client:idle />
         <OnboardingModal client:idle/>
