@@ -48,37 +48,11 @@ function avatarPalette(seed?: string | null) {
   return AVATAR_PALETTES[h % AVATAR_PALETTES.length];
 }
 
-const FEATURES = [
-  {
-    href: "/mis-opiniones",
-    title: "Opiniones de cátedras",
-    description: "Leé lo que dicen los que ya cursaron antes de elegir.",
-    icon: "opinion",
-  },
-  {
-    href: "/planificador",
-    title: "Planificá tu carrera",
-    description: "Armá un plan año a año según tus correlativas.",
-    icon: "plan",
-  },
-  {
-    href: "/panel/materias",
-    title: "Llevá tus notas y tu promedio",
-    description: "Registrá aprobadas, notas y seguí tu avance en tiempo real.",
-    icon: "notes",
-  },
-  {
-    href: "/panel/grupos",
-    title: "Chat con los que cursan lo mismo",
-    description: "Grupos automáticos por materia para coordinarte con tus compañeros.",
-    icon: "chat",
-  },
-];
 ---
 
 <Layout
-  title="Muy App — La herramienta para llevar tu carrera UBA"
-  description="Opiniones de cátedras, planificador de carrera, notas y chat con compañeros. Todo lo que necesitás para tu carrera en la UBA."
+  title="Muy App — Tu carrera, ordenada"
+  description="Notas, promedio, correlativas, plan de estudios y grupos por materia. El panel para llevar tu carrera UBA."
   url="https://muyapp.com/"
   image="https://muyapp.com/logo.png"
 >
@@ -101,20 +75,21 @@ const FEATURES = [
               </div>
 
               <h1 class="text-4xl font-bold leading-tight text-neutral-900 md:text-5xl lg:text-6xl">
-                La herramienta para llevar tu
-                <span class="text-[#EB5E29]">carrera UBA</span>
+                Tu carrera,
+                <span class="text-[#EB5E29]">ordenada</span>
               </h1>
               <p class="mt-6 max-w-xl text-lg text-neutral-600">
-                Opiniones de cátedras, planificador, notas y chat con
-                compañeros. Todo en un lugar.
+                Notas, promedio, correlativas, plan de estudios y grupos
+                por materia. Todo en un panel.
               </p>
               <div class="mt-8">
                 <HeroCta client:load />
               </div>
             </div>
 
-            <div class="relative flex justify-center">
+            <div class="relative flex flex-col items-center gap-2">
               <div class="absolute inset-0 translate-x-4 rotate-[2deg] rounded-[32px] bg-gradient-to-br from-[#EB5E29]/20 to-[#D85A30]/20 blur-3xl"></div>
+              <p class="relative text-xs font-medium text-neutral-400 tracking-wide">Así se ve tu panel</p>
               <div class="browser-frame relative">
                 <div class="flex items-center gap-3 bg-neutral-100 px-4 py-2.5 border-b border-neutral-200">
                   <div class="flex gap-1.5 shrink-0">
@@ -180,7 +155,7 @@ const FEATURES = [
     </section>
 
     <!-- 2. QUÉ PODÉS HACER -->
-    <section class="px-4 py-12 md:py-16 border-t border-neutral-100">
+    <section id="features" class="px-4 py-12 md:py-16 border-t border-neutral-100">
       <div class="mx-auto max-w-6xl">
         <h2 class="text-2xl font-bold text-neutral-900">Qué podés hacer</h2>
         <FeatureCards client:load />

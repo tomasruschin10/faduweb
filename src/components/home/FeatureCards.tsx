@@ -56,9 +56,14 @@ function IconWrapper({ children }: { children: React.ReactNode }) {
   );
 }
 
-function CardBody({ title, description }: { title: string; description: string }) {
+function CardBody({ title, description, panelChip }: { title: string; description: string; panelChip?: boolean }) {
   return (
     <div>
+      {panelChip && (
+        <span className="mb-2 inline-block rounded-full bg-orange-100 px-2.5 py-0.5 text-[10px] font-semibold text-orange-700">
+          En tu panel
+        </span>
+      )}
       <h3 className="font-semibold text-neutral-900 group-hover:text-[#EB5E29] leading-snug">{title}</h3>
       <p className="mt-1 text-sm text-neutral-500 leading-snug">{description}</p>
     </div>
@@ -103,6 +108,7 @@ export default function FeatureCards() {
           <CardBody
             title="Llevá tus notas y tu promedio"
             description="Registrá aprobadas, notas y seguí tu avance en tiempo real."
+            panelChip
           />
         </a>
       ) : (
@@ -111,6 +117,7 @@ export default function FeatureCards() {
           <CardBody
             title="Llevá tus notas y tu promedio"
             description="Registrá aprobadas, notas y seguí tu avance en tiempo real."
+            panelChip
           />
         </button>
       )}
@@ -122,6 +129,7 @@ export default function FeatureCards() {
           <CardBody
             title="Chat con los que cursan lo mismo"
             description="Grupos automáticos por materia para coordinarte con compañeros."
+            panelChip
           />
         </a>
       ) : (
@@ -130,6 +138,7 @@ export default function FeatureCards() {
           <CardBody
             title="Chat con los que cursan lo mismo"
             description="Grupos automáticos por materia para coordinarte con compañeros."
+            panelChip
           />
         </button>
       )}
