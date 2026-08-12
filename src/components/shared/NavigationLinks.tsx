@@ -11,6 +11,7 @@ const NavigationLinks: React.FC = () => {
       <a href="/mis-opiniones" className={linkClass}>Opiniones</a>
       <a href="/ofertas" className={linkClass}>Ofertas</a>
       <a href="/blog" className={linkClass}>Blog</a>
+      <a href="/planificador" className={linkClass}>Planificador</a>
     </nav>
   );
 };

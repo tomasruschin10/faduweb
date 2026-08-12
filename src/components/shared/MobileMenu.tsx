@@ -10,6 +10,7 @@ const PUBLIC_LINKS = [
   { label: "Opiniones", href: "/mis-opiniones" },
   { label: "Ofertas", href: "/ofertas" },
   { label: "Blog", href: "/blog" },
+  { label: "Planificador", href: "/planificador" },
 ];
 
 export default function MobileMenu() {
