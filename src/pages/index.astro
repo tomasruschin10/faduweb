@@ -2,7 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import StoreBadges from "@/components/StoreBadges.astro";
 import HeroCta from "@/components/shared/HeroCta";
-import FeatureCards from "@/components/home/FeatureCards";
+import FeaturesCta from "@/components/shared/FeaturesCta";
 import { slugify } from "@/lib/faculty-slug";
 import {
   fetchOpinions,
@@ -155,10 +155,211 @@ function avatarPalette(seed?: string | null) {
     </section>
 
     <!-- 2. QUÉ PODÉS HACER -->
-    <section id="features" class="px-4 py-12 md:py-16 border-t border-neutral-100">
+    <section id="features" class="px-4 py-16 md:py-24 border-t border-neutral-100">
       <div class="mx-auto max-w-6xl">
-        <h2 class="text-2xl font-bold text-neutral-900">Qué podés hacer</h2>
-        <FeatureCards client:load />
+
+        <!-- Section header -->
+        <div class="text-center mb-14">
+          <h2 class="text-3xl font-bold text-neutral-900 md:text-4xl leading-tight">
+            Todo para tu carrera,<br class="hidden sm:block" /> en un panel
+          </h2>
+        </div>
+
+        <!-- 3 feature blocks -->
+        <div class="grid gap-10 md:grid-cols-3">
+
+          <!-- Block 1: Notas y promedio -->
+          <div class="flex flex-col items-center">
+            <div class="feature-frame w-full mb-7">
+              <!-- Browser chrome -->
+              <div class="flex items-center gap-2.5 bg-neutral-100 px-3.5 py-2 border-b border-neutral-200">
+                <div class="flex gap-1 shrink-0">
+                  <div class="w-2.5 h-2.5 rounded-full bg-red-400/80"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-green-400/80"></div>
+                </div>
+                <div class="flex-1 bg-white rounded px-2 py-0.5 text-[10px] text-neutral-400 text-center truncate">
+                  muyapp.com/panel/materias
+                </div>
+              </div>
+              <!-- Content -->
+              <div class="bg-neutral-50 p-4" style="height:280px; overflow:hidden;">
+                <!-- Header row -->
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold text-neutral-900">Mis materias</span>
+                  <span class="text-[11px] font-bold text-[#EB5E29] bg-orange-50 px-2.5 py-0.5 rounded-full border border-orange-100">
+                    Promedio: 8.2
+                  </span>
+                </div>
+                <!-- Approved rows -->
+                <div class="space-y-1.5">
+                  {[
+                    { name: "Álgebra I", grade: "9" },
+                    { name: "Física I", grade: "7" },
+                    { name: "Introducción al Diseño", grade: "8" },
+                  ].map(({ name, grade }) => (
+                    <div class="bg-white rounded-xl px-3 py-2.5 border border-neutral-100 flex items-center justify-between">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <div class="w-4 h-4 rounded-full bg-green-500 flex items-center justify-center shrink-0">
+                          <svg class="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2 5l2.5 2.5L8 3" />
+                          </svg>
+                        </div>
+                        <span class="text-[11px] text-neutral-700 truncate">{name}</span>
+                      </div>
+                      <span class="text-[11px] font-bold text-neutral-800 bg-neutral-100 px-2 py-0.5 rounded-md ml-2 shrink-0">{grade}</span>
+                    </div>
+                  ))}
+                  <!-- In-progress row -->
+                  <div class="bg-orange-50 rounded-xl px-3 py-2.5 border border-orange-100 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <div class="w-4 h-4 rounded-full border-2 border-[#EB5E29] shrink-0"></div>
+                      <span class="text-[11px] font-medium text-[#EB5E29]">Diseño 2</span>
+                    </div>
+                    <span class="text-[10px] text-[#EB5E29] font-medium">cursando</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-neutral-900 text-center leading-snug">
+              Llevá tus notas y tu promedio
+            </h3>
+            <p class="mt-2 text-sm text-neutral-500 text-center leading-relaxed max-w-xs">
+              Marcá qué cursás, cargá tus notas y mirá tu avance en tiempo real.
+            </p>
+          </div>
+
+          <!-- Block 2: Planificador -->
+          <div class="flex flex-col items-center">
+            <div class="feature-frame w-full mb-7">
+              <div class="flex items-center gap-2.5 bg-neutral-100 px-3.5 py-2 border-b border-neutral-200">
+                <div class="flex gap-1 shrink-0">
+                  <div class="w-2.5 h-2.5 rounded-full bg-red-400/80"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-green-400/80"></div>
+                </div>
+                <div class="flex-1 bg-white rounded px-2 py-0.5 text-[10px] text-neutral-400 text-center truncate">
+                  muyapp.com/planificador
+                </div>
+              </div>
+              <div class="bg-neutral-50 p-4" style="height:280px; overflow:hidden;">
+                <span class="text-xs font-bold text-neutral-900 mb-3 block">Mi plan de carrera</span>
+                <!-- Year 1 -->
+                <div class="mb-2.5">
+                  <span class="text-[9px] font-bold text-neutral-400 uppercase tracking-widest">Año 1</span>
+                  <div class="mt-1.5 bg-white rounded-xl border border-neutral-100 p-2.5 space-y-2">
+                    <div>
+                      <div class="text-[9px] text-neutral-400 mb-1">1° cuatrimestre</div>
+                      <div class="flex flex-wrap gap-1">
+                        <span class="bg-orange-50 text-orange-700 text-[10px] px-2 py-0.5 rounded-full border border-orange-100 font-medium">Álgebra I</span>
+                        <span class="bg-orange-50 text-orange-700 text-[10px] px-2 py-0.5 rounded-full border border-orange-100 font-medium">Introducción</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="text-[9px] text-neutral-400 mb-1">2° cuatrimestre</div>
+                      <div class="flex flex-wrap gap-1">
+                        <span class="bg-neutral-100 text-neutral-600 text-[10px] px-2 py-0.5 rounded-full">Física I</span>
+                        <span class="bg-neutral-100 text-neutral-600 text-[10px] px-2 py-0.5 rounded-full">Morfología</span>
+                        <span class="bg-neutral-100 text-neutral-600 text-[10px] px-2 py-0.5 rounded-full">Historia</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Year 2 -->
+                <div>
+                  <span class="text-[9px] font-bold text-neutral-400 uppercase tracking-widest">Año 2</span>
+                  <div class="mt-1.5 bg-white rounded-xl border border-neutral-100 p-2.5">
+                    <div class="text-[9px] text-neutral-400 mb-1">1° cuatrimestre</div>
+                    <div class="flex flex-wrap gap-1">
+                      <span class="bg-neutral-100 text-neutral-600 text-[10px] px-2 py-0.5 rounded-full">Diseño 2</span>
+                      <span class="bg-neutral-100 text-neutral-600 text-[10px] px-2 py-0.5 rounded-full">Materiales</span>
+                      <span class="bg-neutral-100 text-neutral-600 text-[10px] px-2 py-0.5 rounded-full">Estructuras</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-neutral-900 text-center leading-snug">
+              Planificá tu carrera
+            </h3>
+            <p class="mt-2 text-sm text-neutral-500 text-center leading-relaxed max-w-xs">
+              Armá tu plan año por año respetando las correlativas.
+            </p>
+          </div>
+
+          <!-- Block 3: Opiniones -->
+          <div class="flex flex-col items-center">
+            <div class="feature-frame w-full mb-7">
+              <div class="flex items-center gap-2.5 bg-neutral-100 px-3.5 py-2 border-b border-neutral-200">
+                <div class="flex gap-1 shrink-0">
+                  <div class="w-2.5 h-2.5 rounded-full bg-red-400/80"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-green-400/80"></div>
+                </div>
+                <div class="flex-1 bg-white rounded px-2 py-0.5 text-[10px] text-neutral-400 text-center truncate">
+                  muyapp.com/mis-opiniones
+                </div>
+              </div>
+              <div class="bg-neutral-50 p-4" style="height:280px; overflow:hidden;">
+                <span class="text-xs font-bold text-neutral-900 mb-3 block">Opiniones de cátedras</span>
+                <!-- Main opinion card -->
+                <div class="bg-white rounded-xl border border-neutral-100 p-3 mb-2">
+                  <div class="flex items-start justify-between mb-2.5">
+                    <div>
+                      <div class="text-[11px] font-bold text-neutral-900">Diseño 3</div>
+                      <div class="text-[10px] text-neutral-400">Cátedra Garofalo</div>
+                    </div>
+                    <div class="flex gap-px text-[#EB5E29] text-[11px] leading-none shrink-0">
+                      ★★★★<span class="text-neutral-300">★</span>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-1.5 mb-2.5">
+                    <div class="bg-neutral-50 rounded-lg p-1.5 border border-neutral-100">
+                      <div class="text-[9px] text-neutral-400 mb-0.5">Costo</div>
+                      <div class="flex gap-px text-[#EB5E29] text-[11px] leading-none">
+                        ★★★<span class="text-neutral-300">★★</span>
+                      </div>
+                    </div>
+                    <div class="bg-neutral-50 rounded-lg p-1.5 border border-neutral-100">
+                      <div class="text-[9px] text-neutral-400 mb-0.5">Exigencia</div>
+                      <div class="flex gap-px text-[#EB5E29] text-[11px] leading-none">
+                        ★★★★<span class="text-neutral-300">★</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="text-[10px] text-neutral-500 italic leading-snug line-clamp-2">
+                    "Muy buena cátedra, los profes explican claro y son accesibles en los parciales..."
+                  </p>
+                </div>
+                <!-- Second card, peeking -->
+                <div class="bg-white rounded-xl border border-neutral-100 p-3 opacity-60">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <div class="text-[11px] font-bold text-neutral-900">Estructuras</div>
+                      <div class="text-[10px] text-neutral-400">Cátedra López</div>
+                    </div>
+                    <div class="flex gap-px text-[#EB5E29] text-[11px] leading-none shrink-0">
+                      ★★★<span class="text-neutral-300">★★</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-neutral-900 text-center leading-snug">
+              Elegí bien cada cátedra
+            </h3>
+            <p class="mt-2 text-sm text-neutral-500 text-center leading-relaxed max-w-xs">
+              Leé opiniones de los que ya cursaron antes de anotarte.
+            </p>
+          </div>
+
+        </div><!-- /grid -->
+
+        <!-- CTA -->
+        <div class="mt-14 flex justify-center">
+          <FeaturesCta client:load />
+        </div>
+
       </div>
     </section>
 
@@ -341,5 +542,14 @@ function avatarPalette(seed?: string | null) {
     box-shadow:
       0 25px 60px -15px rgba(15, 23, 42, 0.18),
       0 10px 30px -10px rgba(235, 94, 41, 0.15);
+  }
+  /* Same as browser-frame but without max-width cap — fills feature columns */
+  .feature-frame {
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow:
+      0 20px 50px -12px rgba(15, 23, 42, 0.14),
+      0 8px 24px -8px rgba(235, 94, 41, 0.10);
   }
 </style>
