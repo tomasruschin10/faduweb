@@ -2,86 +2,22 @@
 import Layout from "@/layouts/Layout.astro";
 import StoreBadges from "@/components/StoreBadges.astro";
 import HeroCta from "@/components/shared/HeroCta";
-import { FACULTY_SLUGS, slugify, type FacultySlug } from "@/lib/faculty-slug";
+import { slugify } from "@/lib/faculty-slug";
 import {
   fetchOpinions,
-  fetchOpinionsMeta,
-  fetchJobOffers,
-  fetchBlogPosts,
-  fetchAllCareers,
   fetchPublicAdvertisements,
   type WebOpinion,
-  type WebJobOffer,
-  type WebBlogPost,
-  type Career,
 } from "@/lib/ssr-api";
 
-
-// All 13 UBA faculties — ordered so the ones with real data come first.
-const DATA_READY_SLUGS = [
-  "fadu",
-  "economicas",
-  "derecho",
-  "ingenieria",
-  "medicina",
-  "exactas",
-];
-const orderedFaculties: FacultySlug[] = [
-  ...DATA_READY_SLUGS.map((s) => FACULTY_SLUGS.find((f) => f.slug === s)!),
-  ...FACULTY_SLUGS.filter((f) => !DATA_READY_SLUGS.includes(f.slug)),
-].filter(Boolean) as FacultySlug[];
-
-// Fetch everything in parallel.
-const [
-  recentOpinions,
-  recentOffers,
-  recentPostsRes,
-  allCareers,
-  homeAds,
-  ...perFacultyOpinions
-] = await Promise.all([
+const [recentOpinions, homeAds] = await Promise.all([
   fetchOpinions({ limit: 6 }),
-  fetchJobOffers({ limit: 4 }),
-  fetchBlogPosts({ limit: 3 }),
-  fetchAllCareers(),
   fetchPublicAdvertisements(),
-  ...orderedFaculties.map((f) =>
-    fetchOpinionsMeta({ facultyId: f.id, limit: 1 }),
-  ),
 ]);
-const recentPosts = recentPostsRes.data;
 
-// Career count per faculty — group allCareers by faculty_id.
-const careersByFaculty = new Map<number, Career[]>();
-for (const c of allCareers) {
-  if (!c.faculty_id) continue;
-  if (!careersByFaculty.has(c.faculty_id))
-    careersByFaculty.set(c.faculty_id, []);
-  careersByFaculty.get(c.faculty_id)!.push(c);
-}
-
-// Build faculty cards with real stats.
-const facultyCards = orderedFaculties.map((f, i) => {
-  const careers = careersByFaculty.get(f.id) ?? [];
-  const meta = perFacultyOpinions[i] ?? { total: 0 };
-  const hasData = careers.length > 0 || meta.total > 0;
-  return {
-    ...f,
-    careerCount: careers.length,
-    opinionCount: meta.total,
-    hasData,
-  };
-});
-
-// Hero stats: round user count to nearest thousand and show as "Nk+".
-// Never expose exact numbers (see FIXES spec).
 const USERS_TOTAL = 16000;
-const usersRoundedK = Math.floor(USERS_TOTAL / 1000); // 14 → shown as "14k+"
-const usersNextThousand = Math.ceil(USERS_TOTAL / 1000) * 1000; // 15000 → "+15.000"
 const heroStats = {
-  usersLabel: `${usersRoundedK}k+`,
-  usersPlusLabel: `+${new Intl.NumberFormat("es-AR").format(usersNextThousand)}`,
-  faculties: FACULTY_SLUGS.length, // 13 once slugs are up-to-date
+  usersLabel: `${Math.floor(USERS_TOTAL / 1000)}k+`,
+  faculties: 13,
 };
 
 function previewText(input: string | null | undefined, max = 160): string {
@@ -90,46 +26,12 @@ function previewText(input: string | null | undefined, max = 160): string {
   return clean.length > max ? `${clean.slice(0, max)}…` : clean;
 }
 
-function sourceBadge(
-  source: WebJobOffer["source"],
-): { label: string; bg: string; fg: string } {
-  switch (source) {
-    case "google_jobs":
-      return { label: "Google Jobs", bg: "#E6F1FB", fg: "#185FA5" };
-    case "linkedin":
-      return { label: "LinkedIn", bg: "#0A66C2", fg: "#FFFFFF" };
-    case "zonajobs":
-      return { label: "ZonaJobs", bg: "#E1F5EE", fg: "#0F6E56" };
-    default:
-      return { label: "Manual", bg: "#FCE7DC", fg: "#EB5E29" };
-  }
-}
-
-function relativeTime(iso?: string): string {
-  if (!iso) return "";
-  const ms = Date.now() - new Date(iso).getTime();
-  const d = Math.floor(ms / 86400000);
-  if (d <= 0) return "Hoy";
-  if (d === 1) return "Hace 1 día";
-  if (d < 7) return `Hace ${d} días`;
-  if (d < 30) return `Hace ${Math.floor(d / 7)} sem`;
-  return `Hace ${Math.floor(d / 30)} m`;
-}
-
-function readingTime(content?: string): string {
-  if (!content) return "3 min";
-  const words = content.replace(/\s+/g, " ").trim().split(" ").length;
-  const minutes = Math.max(1, Math.round(words / 220));
-  return `${minutes} min de lectura`;
-}
-
 function initialsFor(input?: string | null): string {
   if (!input) return "??";
   const parts = input.trim().split(/\s+/).slice(0, 2);
   return parts.map((p) => p[0]?.toUpperCase() ?? "").join("") || "??";
 }
 
-// Deterministic palette for opinion avatars based on faculty/subject name.
 const AVATAR_PALETTES: { bg: string; fg: string }[] = [
   { bg: "#FCE7DC", fg: "#EB5E29" },
   { bg: "#E6F1FB", fg: "#185FA5" },
@@ -145,18 +47,44 @@ function avatarPalette(seed?: string | null) {
   return AVATAR_PALETTES[h % AVATAR_PALETTES.length];
 }
 
-const fmt = new Intl.NumberFormat("es-AR");
+const FEATURES = [
+  {
+    href: "/mis-opiniones",
+    title: "Opiniones de cátedras",
+    description: "Leé lo que dicen los que ya cursaron antes de elegir.",
+    icon: "opinion",
+  },
+  {
+    href: "/planificador",
+    title: "Planificá tu carrera",
+    description: "Armá un plan año a año según tus correlativas.",
+    icon: "plan",
+  },
+  {
+    href: "/panel/materias",
+    title: "Llevá tus notas y tu promedio",
+    description: "Registrá aprobadas, notas y seguí tu avance en tiempo real.",
+    icon: "notes",
+  },
+  {
+    href: "/panel/grupos",
+    title: "Chat con los que cursan lo mismo",
+    description: "Grupos automáticos por materia para coordinarte con tus compañeros.",
+    icon: "chat",
+  },
+];
 ---
 
 <Layout
-  title="Muy App — La comunidad de estudiantes UBA"
-  description="Opiniones de cátedras, materiales, ofertas laborales, calendario académico y más. Todo lo que necesitás para tu carrera en la UBA."
+  title="Muy App — La herramienta para llevar tu carrera UBA"
+  description="Opiniones de cátedras, planificador de carrera, notas y chat con compañeros. Todo lo que necesitás para tu carrera en la UBA."
   url="https://muyapp.com/"
   image="https://muyapp.com/logo.png"
 >
   <main class="bg-white">
+
     <!-- 1. HERO -->
-    <section class="px-4 pt-4 pb-12 md:pt-8 md:pb-16">
+    <section class="px-4 pb-12 md:pb-16">
       <div class="mx-auto max-w-6xl">
         <div class="rounded-3xl bg-[#FFF6F1] px-6 py-14 md:px-14 md:py-20">
           <div class="grid items-center gap-12 md:grid-cols-2">
@@ -172,13 +100,12 @@ const fmt = new Intl.NumberFormat("es-AR");
               </div>
 
               <h1 class="text-4xl font-bold leading-tight text-neutral-900 md:text-5xl lg:text-6xl">
-                La comunidad de
-                <span class="text-[#EB5E29]">estudiantes UBA</span>
+                La herramienta para llevar tu
+                <span class="text-[#EB5E29]">carrera UBA</span>
               </h1>
               <p class="mt-6 max-w-xl text-lg text-neutral-600">
-                Opiniones de cátedras, materiales, ofertas laborales,
-                calendario académico y más. Todo lo que necesitás para tu
-                carrera.
+                Opiniones de cátedras, planificador, notas y chat con
+                compañeros. Todo en un lugar.
               </p>
               <div class="mt-8">
                 <HeroCta client:load />
@@ -187,10 +114,7 @@ const fmt = new Intl.NumberFormat("es-AR");
 
             <div class="relative flex justify-center">
               <div class="absolute inset-0 translate-x-4 rotate-[2deg] rounded-[32px] bg-gradient-to-br from-[#EB5E29]/20 to-[#D85A30]/20 blur-3xl"></div>
-
-              <!-- Browser / panel web mockup -->
               <div class="browser-frame relative">
-                <!-- browser chrome -->
                 <div class="flex items-center gap-3 bg-neutral-100 px-4 py-2.5 border-b border-neutral-200">
                   <div class="flex gap-1.5 shrink-0">
                     <div class="w-3 h-3 rounded-full bg-red-400/80"></div>
@@ -201,9 +125,7 @@ const fmt = new Intl.NumberFormat("es-AR");
                     muyapp.com/panel
                   </div>
                 </div>
-                <!-- panel content -->
                 <div class="flex bg-neutral-50" style="height: 340px;">
-                  <!-- mini sidebar -->
                   <div class="w-14 bg-white border-r border-neutral-100 flex flex-col items-center pt-4 pb-3 gap-2">
                     <div class="w-8 h-8 rounded-xl bg-[#EB5E29] flex items-center justify-center mb-1">
                       <div class="w-3.5 h-3.5 rounded-sm bg-white/90"></div>
@@ -213,7 +135,6 @@ const fmt = new Intl.NumberFormat("es-AR");
                     <div class="w-8 h-8 rounded-xl bg-neutral-100"></div>
                     <div class="w-8 h-8 rounded-xl bg-neutral-100"></div>
                   </div>
-                  <!-- main content -->
                   <div class="flex-1 p-3.5 overflow-hidden">
                     <div class="flex items-center justify-between mb-3">
                       <div class="text-xs font-bold text-neutral-900">Hola, Valentina 👋</div>
@@ -257,60 +178,81 @@ const fmt = new Intl.NumberFormat("es-AR");
       </div>
     </section>
 
-    <!-- 2. QUICK-NAV PILLS -->
-    <nav class="px-4 py-3 border-b border-neutral-100 bg-white">
-      <div class="mx-auto max-w-6xl flex gap-2 overflow-x-auto" style="scrollbar-width:none;">
-        <a href="#facultades" class="shrink-0 rounded-full border border-neutral-200 bg-white px-4 py-1.5 text-sm font-medium text-neutral-600 hover:border-[#EB5E29]/60 hover:text-[#EB5E29] transition-colors">Facultades</a>
-        <a href="#opiniones"  class="shrink-0 rounded-full border border-neutral-200 bg-white px-4 py-1.5 text-sm font-medium text-neutral-600 hover:border-[#EB5E29]/60 hover:text-[#EB5E29] transition-colors">Opiniones</a>
-        <a href="#ofertas"    class="shrink-0 rounded-full border border-neutral-200 bg-white px-4 py-1.5 text-sm font-medium text-neutral-600 hover:border-[#EB5E29]/60 hover:text-[#EB5E29] transition-colors">Ofertas</a>
-        <a href="#blog"       class="shrink-0 rounded-full border border-neutral-200 bg-white px-4 py-1.5 text-sm font-medium text-neutral-600 hover:border-[#EB5E29]/60 hover:text-[#EB5E29] transition-colors">Blog</a>
-        <a href="#anuncios"   class="shrink-0 rounded-full border border-neutral-200 bg-white px-4 py-1.5 text-sm font-medium text-neutral-600 hover:border-[#EB5E29]/60 hover:text-[#EB5E29] transition-colors">Anuncios</a>
-        <a href="/planificador" class="shrink-0 rounded-full bg-[#EB5E29] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#D85A30] transition-colors">Planificador →</a>
-      </div>
-    </nav>
-
-    <!-- 3. FACULTADES -->
-    <section id="facultades" class="px-4 py-10 md:py-12">
+    <!-- 2. QUÉ PODÉS HACER -->
+    <section class="px-4 py-12 md:py-16 border-t border-neutral-100">
       <div class="mx-auto max-w-6xl">
-        <div class="flex items-center justify-between mb-5">
-          <h2 class="text-xl font-bold text-neutral-900">Facultades</h2>
-          <a href="/facultades" class="text-xs font-semibold text-[#EB5E29] hover:underline shrink-0">
-            Ver todas →
+        <h2 class="text-2xl font-bold text-neutral-900">Qué podés hacer</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+          <!-- Opiniones -->
+          <a href="/mis-opiniones" class="group flex flex-col gap-4 rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#EB5E29]">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-neutral-900 group-hover:text-[#EB5E29] leading-snug">Opiniones de cátedras</h3>
+              <p class="mt-1 text-sm text-neutral-500 leading-snug">Leé lo que dicen los que ya cursaron antes de elegir.</p>
+            </div>
           </a>
-        </div>
-        <div class="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory" style="scrollbar-width:none; mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent); -webkit-mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent);">
-          {facultyCards.map((f) => (
-            <a
-              href={`/facultad/${f.slug}`}
-              class="group shrink-0 w-40 rounded-2xl border border-neutral-200 bg-white p-3.5 transition hover:border-[#EB5E29]/50 hover:shadow-md snap-start"
-            >
-              <div class="text-sm font-bold text-neutral-900 group-hover:text-[#EB5E29] line-clamp-2 leading-snug">
-                {f.shortName}
-              </div>
-              <div class="mt-2 flex flex-wrap gap-x-2 gap-y-0.5 text-xs">
-                {f.careerCount > 0 && (
-                  <span class="text-[#EB5E29] font-medium">
-                    {f.careerCount} {f.careerCount === 1 ? "carrera" : "carreras"}
-                  </span>
-                )}
-                {f.opinionCount > 0 && (
-                  <span class="text-neutral-400">
-                    {fmt.format(f.opinionCount)} op.
-                  </span>
-                )}
-                {!f.hasData && (
-                  <span class="text-neutral-300">Próximamente</span>
-                )}
-              </div>
-            </a>
-          ))}
+
+          <!-- Planificador -->
+          <a href="/planificador" class="group flex flex-col gap-4 rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#EB5E29]">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-neutral-900 group-hover:text-[#EB5E29] leading-snug">Planificá tu carrera</h3>
+              <p class="mt-1 text-sm text-neutral-500 leading-snug">Armá un plan año a año según tus correlativas.</p>
+            </div>
+          </a>
+
+          <!-- Notas -->
+          <a href="/panel/materias" class="group flex flex-col gap-4 rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#EB5E29]">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-neutral-900 group-hover:text-[#EB5E29] leading-snug">Llevá tus notas y tu promedio</h3>
+              <p class="mt-1 text-sm text-neutral-500 leading-snug">Registrá aprobadas, notas y seguí tu avance en tiempo real.</p>
+            </div>
+          </a>
+
+          <!-- Chat -->
+          <a href="/panel/grupos" class="group flex flex-col gap-4 rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#EB5E29]">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                <path d="M16 3.13a4 4 0 010 7.75"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-neutral-900 group-hover:text-[#EB5E29] leading-snug">Chat con los que cursan lo mismo</h3>
+              <p class="mt-1 text-sm text-neutral-500 leading-snug">Grupos automáticos por materia para coordinarte con compañeros.</p>
+            </div>
+          </a>
+
         </div>
       </div>
     </section>
 
     <!-- 3. ÚLTIMAS OPINIONES -->
     {recentOpinions.length > 0 && (
-      <section id="opiniones" class="px-4 py-10 md:py-12">
+      <section id="opiniones" class="px-4 py-12 md:py-16 border-t border-neutral-100">
         <div class="mx-auto max-w-6xl">
           <div class="flex items-center justify-between mb-5">
             <h2 class="text-xl font-bold text-neutral-900">Últimas opiniones</h2>
@@ -362,124 +304,9 @@ const fmt = new Intl.NumberFormat("es-AR");
       </section>
     )}
 
-    <!-- 4. SPONSOR BANNER -->
-    <section class="px-4 py-8">
-      <div class="mx-auto max-w-6xl">
-        <div class="overflow-hidden rounded-2xl bg-[#1a1a1a] px-6 py-10 md:px-12 md:py-12">
-          <div class="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
-            <div class="flex-1">
-              <div class="text-xs font-semibold uppercase tracking-widest text-neutral-500">
-                Publicitar con nosotros
-              </div>
-              <h3 class="mt-2 text-xl font-bold text-white md:text-2xl">
-                ¿Querés llegar a {heroStats.usersPlusLabel} estudiantes UBA?
-              </h3>
-              <p class="mt-2 max-w-lg text-sm text-neutral-400">
-                Banners, posts de blog sponsored y campañas segmentadas por facultad.
-              </p>
-            </div>
-            <a
-              href="mailto:hola@muyapp.com?subject=Quiero%20publicitar%20en%20Muy%20App"
-              class="shrink-0 inline-flex items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-100"
-            >
-              Contactanos
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. OFERTAS LABORALES -->
-    {recentOffers.length > 0 && (
-      <section id="ofertas" class="px-4 py-10 md:py-12">
-        <div class="mx-auto max-w-6xl">
-          <div class="flex items-center justify-between mb-5">
-            <h2 class="text-xl font-bold text-neutral-900">Ofertas laborales</h2>
-            <a href="/ofertas" class="text-xs font-semibold text-[#EB5E29] hover:underline shrink-0">
-              Ver todas →
-            </a>
-          </div>
-          <div class="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory" style="scrollbar-width:none; mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent); -webkit-mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent);">
-            {recentOffers.map((o: WebJobOffer) => {
-              const badge = sourceBadge(o.source);
-              return (
-                <a
-                  href={o.url}
-                  target="_blank"
-                  rel="noopener"
-                  class="shrink-0 w-72 block rounded-2xl border border-neutral-200 bg-white p-4 transition hover:border-[#EB5E29]/50 hover:shadow-md snap-start"
-                >
-                  <div class="flex items-start justify-between gap-3">
-                    <div class="flex-1 min-w-0">
-                      <h3 class="font-semibold text-sm text-neutral-900 line-clamp-2">{o.title}</h3>
-                      <div class="mt-1 text-xs text-neutral-500 line-clamp-1">
-                        {[o.company, o.location].filter(Boolean).join(" · ") || "—"}
-                      </div>
-                      <div class="mt-2 text-xs text-neutral-400">
-                        {relativeTime(o.created_at)}
-                      </div>
-                    </div>
-                    <span
-                      class="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold"
-                      style={`background:${badge.bg}; color:${badge.fg};`}
-                    >
-                      {badge.label}
-                    </span>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-    )}
-
-    <!-- 6. BLOG -->
-    {recentPosts.length > 0 && (
-      <section id="blog" class="px-4 py-10 md:py-12">
-        <div class="mx-auto max-w-6xl">
-          <div class="flex items-center justify-between mb-5">
-            <h2 class="text-xl font-bold text-neutral-900">Blog</h2>
-            <a href="/blog" class="text-xs font-semibold text-[#EB5E29] hover:underline shrink-0">
-              Ver todos →
-            </a>
-          </div>
-          <div class="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory" style="scrollbar-width:none; mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent); -webkit-mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent);">
-            {recentPosts.map((post: WebBlogPost) => (
-              <a
-                href={`/blog/${post.slug}`}
-                class="group shrink-0 w-64 block overflow-hidden rounded-2xl border border-neutral-200 bg-white transition hover:border-[#EB5E29]/50 hover:shadow-md snap-start"
-              >
-                {post.cover_image_url ? (
-                  <img
-                    src={post.cover_image_url}
-                    alt={post.title}
-                    class="h-28 w-full object-cover"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div class="flex h-28 w-full items-center justify-center bg-gradient-to-br from-[#EB5E29] to-[#D85A30]">
-                    <span class="text-lg font-bold text-white">Muy App</span>
-                  </div>
-                )}
-                <div class="p-4">
-                  <h3 class="line-clamp-2 text-sm font-semibold text-neutral-900 group-hover:text-[#EB5E29]">
-                    {post.title}
-                  </h3>
-                  <div class="mt-2 text-xs text-neutral-400">
-                    {readingTime(post.content)}
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-    )}
-
-    <!-- 7. ANUNCIOS -->
+    <!-- 4. ANUNCIOS -->
     {homeAds.length > 0 && (
-      <section id="anuncios" class="px-4 py-10 md:py-12 bg-neutral-50">
+      <section id="anuncios" class="px-4 py-12 md:py-16 border-t border-neutral-100 bg-neutral-50">
         <div class="mx-auto max-w-6xl">
           <div class="flex items-center justify-between mb-5">
             <h2 class="text-xl font-bold text-neutral-900">Anuncios</h2>
@@ -522,8 +349,8 @@ const fmt = new Intl.NumberFormat("es-AR");
       </section>
     )}
 
-    <!-- 7. APP SECTION -->
-    <section class="px-4 py-16 md:py-20">
+    <!-- 5. APP -->
+    <section class="px-4 py-16 md:py-20 border-t border-neutral-100">
       <div class="mx-auto max-w-5xl">
         <div class="rounded-3xl border border-neutral-200 bg-white px-6 py-12 text-center md:px-14 md:py-16">
           <div class="text-xs font-semibold uppercase tracking-widest text-neutral-400">
@@ -542,50 +369,40 @@ const fmt = new Intl.NumberFormat("es-AR");
       </div>
     </section>
 
-    <!-- 8. FOOTER -->
+    <!-- FOOTER -->
     <footer class="border-t border-neutral-200 bg-white">
       <div class="mx-auto max-w-6xl px-4 py-14">
         <div class="grid gap-10 md:grid-cols-3">
           <div>
             <div class="text-xl font-bold text-neutral-900">Muy App</div>
             <p class="mt-3 max-w-xs text-sm text-neutral-600">
-              La comunidad de estudiantes de la UBA. Hecha por estudiantes,
-              para estudiantes.
+              La herramienta para llevar tu carrera en la UBA. Hecha por
+              estudiantes, para estudiantes.
             </p>
           </div>
 
           <div class="grid grid-cols-2 gap-6">
             <div>
-              <div class="text-xs font-semibold uppercase text-neutral-500">
-                Explorar
-              </div>
+              <div class="text-xs font-semibold uppercase text-neutral-500">Explorar</div>
               <ul class="mt-3 space-y-2 text-sm text-neutral-700">
-                <li><a href="/#facultades" class="hover:text-[#EB5E29]">Facultades</a></li>
+                <li><a href="/facultades" class="hover:text-[#EB5E29]">Facultades</a></li>
                 <li><a href="/mis-opiniones" class="hover:text-[#EB5E29]">Opiniones</a></li>
+                <li><a href="/planificador" class="hover:text-[#EB5E29]">Planificador</a></li>
                 <li><a href="/ofertas" class="hover:text-[#EB5E29]">Ofertas</a></li>
                 <li><a href="/blog" class="hover:text-[#EB5E29]">Blog</a></li>
               </ul>
             </div>
             <div>
-              <div class="text-xs font-semibold uppercase text-neutral-500">
-                Muy App
-              </div>
+              <div class="text-xs font-semibold uppercase text-neutral-500">Muy App</div>
               <ul class="mt-3 space-y-2 text-sm text-neutral-700">
                 <li><a href="/download" class="hover:text-[#EB5E29]">Descargar</a></li>
-                <li>
-                  <a
-                    href="mailto:hola@muyapp.com"
-                    class="hover:text-[#EB5E29]"
-                  >Contacto</a>
-                </li>
+                <li><a href="mailto:hola@muyapp.com" class="hover:text-[#EB5E29]">Contacto</a></li>
               </ul>
             </div>
           </div>
 
           <div>
-            <div class="text-xs font-semibold uppercase text-neutral-500">
-              Descargá la app
-            </div>
+            <div class="text-xs font-semibold uppercase text-neutral-500">Descargá la app</div>
             <div class="mt-4">
               <StoreBadges />
             </div>
@@ -594,19 +411,15 @@ const fmt = new Intl.NumberFormat("es-AR");
 
         <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-neutral-200 pt-8 text-xs text-neutral-500 md:flex-row">
           <div>© {new Date().getFullYear()} Muy App — Hecho por estudiantes UBA</div>
-          <div>
-            <a href="/download" class="text-[#EB5E29] hover:underline">
-              Descargá la app
-            </a>
-          </div>
+          <a href="/download" class="text-[#EB5E29] hover:underline">Descargá la app</a>
         </div>
       </div>
     </footer>
+
   </main>
 </Layout>
 
 <style>
-  /* Browser frame for the hero panel web mockup */
   .browser-frame {
     width: 100%;
     max-width: 420px;
