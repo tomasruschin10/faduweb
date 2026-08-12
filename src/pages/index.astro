@@ -257,100 +257,31 @@ const fmt = new Intl.NumberFormat("es-AR");
       </div>
     </section>
 
-    <!-- 2. ANUNCIOS -->
-    {homeAds.length > 0 && (
-      <section class="px-4 py-12 md:py-16 bg-neutral-50">
-        <div class="mx-auto max-w-6xl">
-          <h2 class="text-2xl font-bold text-neutral-900 md:text-3xl mb-8">
-            Anuncios
-          </h2>
-          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {homeAds.map((a) => {
-              const href = a.promotion_id
-                ? `/descuentos#promo-${a.promotion_id}`
-                : a.url;
-              const external = !a.promotion_id;
-              return (
-                <a
-                  href={href}
-                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  class="flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition hover:border-[#EB5E29]/50 hover:shadow-md"
-                >
-                  {a.image?.url ? (
-                    <div class="h-40 w-full overflow-hidden bg-neutral-100">
-                      <img
-                        src={a.image.url}
-                        alt={a.title}
-                        class="h-full w-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : (
-                    <div class="flex h-40 w-full items-center justify-center bg-orange-50">
-                      <span class="text-4xl font-bold text-[#EB5E29]/30">
-                        {(a.partner?.name ?? a.title).charAt(0).toUpperCase()}
-                      </span>
-                    </div>
-                  )}
-                  <div class="flex flex-1 flex-col p-5">
-                    {a.partner?.name && (
-                      <p class="text-xs font-medium uppercase tracking-wide text-neutral-400">
-                        {a.partner.name}
-                      </p>
-                    )}
-                    <h3 class="mt-1 font-semibold text-neutral-900 leading-snug">
-                      {a.title}
-                    </h3>
-                    <div class="mt-auto pt-4">
-                      <span class="block w-full rounded-xl bg-neutral-100 px-4 py-2.5 text-center text-sm font-semibold text-neutral-700">
-                        Ver más →
-                      </span>
-                    </div>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-    )}
-
-    <!-- 3. ELEGÍ TU FACULTAD -->
-    <section id="facultades" class="px-4 py-16 md:py-20">
+    <!-- 2. FACULTADES -->
+    <section id="facultades" class="px-4 py-10 md:py-12">
       <div class="mx-auto max-w-6xl">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <h2 class="text-3xl font-bold text-neutral-900 md:text-4xl">
-            Elegí tu facultad
-          </h2>
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="text-xl font-bold text-neutral-900">Facultades</h2>
         </div>
-
-        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory" style="scrollbar-width:none;">
           {facultyCards.map((f) => (
             <a
               href={`/facultad/${f.slug}`}
-              class="group block rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md"
+              class="group shrink-0 w-48 rounded-2xl border border-neutral-200 bg-white p-4 transition hover:border-[#EB5E29]/50 hover:shadow-md snap-start"
             >
-              <div class="text-xl font-bold text-neutral-900 group-hover:text-[#EB5E29]">
+              <div class="text-base font-bold text-neutral-900 group-hover:text-[#EB5E29] line-clamp-1">
                 {f.shortName}
               </div>
-              <div class="mt-1 text-sm text-neutral-500">{f.seoName}</div>
-              <div class="mt-5 text-sm font-semibold">
+              <div class="mt-0.5 text-xs text-neutral-500 line-clamp-1">{f.seoName}</div>
+              <div class="mt-3 text-xs font-semibold">
                 {f.hasData ? (
                   <span class="text-[#EB5E29]">
                     {f.careerCount > 0
                       ? `${f.careerCount} ${f.careerCount === 1 ? "carrera" : "carreras"}`
-                      : "Ver facultad"}
-                    {f.opinionCount > 0 && (
-                      <>
-                        {" — "}
-                        {f.opinionCount >= 100
-                          ? `${Math.floor(f.opinionCount / 10) * 10}+ opiniones`
-                          : `${f.opinionCount} ${f.opinionCount === 1 ? "opinión" : "opiniones"}`}
-                      </>
-                    )}
+                      : "Ver →"}
                   </span>
                 ) : (
-                  <span class="text-neutral-400">Próximamente</span>
+                  <span class="text-neutral-300">Próximamente</span>
                 )}
               </div>
             </a>
@@ -359,24 +290,18 @@ const fmt = new Intl.NumberFormat("es-AR");
       </div>
     </section>
 
-    <!-- 4. ÚLTIMAS OPINIONES -->
+    <!-- 3. ÚLTIMAS OPINIONES -->
     {recentOpinions.length > 0 && (
-      <section class="px-4 py-16 md:py-20">
+      <section class="px-4 py-10 md:py-12">
         <div class="mx-auto max-w-6xl">
-          <div class="flex flex-wrap items-end justify-between gap-4">
-            <h2 class="text-3xl font-bold text-neutral-900 md:text-4xl">
-              Últimas opiniones
-            </h2>
-            <a
-              href="/mis-opiniones"
-              class="text-sm font-semibold text-[#EB5E29] hover:underline"
-            >
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="text-xl font-bold text-neutral-900">Últimas opiniones</h2>
+            <a href="/mis-opiniones" class="text-xs font-semibold text-[#EB5E29] hover:underline shrink-0">
               Ver todas →
             </a>
           </div>
-
-          <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {recentOpinions.slice(0, 3).map((op: WebOpinion) => {
+          <div class="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory" style="scrollbar-width:none;">
+            {recentOpinions.slice(0, 6).map((op: WebOpinion) => {
               const seed = op.subject?.name || op.title;
               const palette = avatarPalette(seed);
               return (
@@ -388,43 +313,29 @@ const fmt = new Intl.NumberFormat("es-AR");
                         : `/materia/${op.subject_id}`
                       : "/mis-opiniones"
                   }
-                  class="group flex flex-col rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md"
+                  class="group shrink-0 w-64 flex flex-col rounded-2xl border border-neutral-200 bg-white p-4 transition hover:border-[#EB5E29]/50 hover:shadow-md snap-start"
                 >
-                  <div class="flex items-start gap-3">
+                  <div class="flex items-center gap-2">
                     <div
-                      class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold"
+                      class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold"
                       style={`background:${palette.bg}; color:${palette.fg};`}
                     >
                       {initialsFor(op.subject?.name || op.title)}
                     </div>
-                    <div class="flex-1">
+                    <div class="min-w-0">
                       <div class="text-sm font-semibold text-neutral-900 line-clamp-1">
                         {op.subject?.name || "Materia"}
                       </div>
                       {op.professor && (
-                        <div class="text-xs text-neutral-500">
-                          Cátedra {op.professor}
+                        <div class="text-xs text-neutral-400 line-clamp-1">
+                          {op.professor}
                         </div>
                       )}
                     </div>
                   </div>
-
-                  <p class="mt-4 flex-1 text-sm italic text-neutral-600 line-clamp-4">
-                    "{previewText(op.description || op.title, 200)}"
+                  <p class="mt-3 text-xs italic text-neutral-500 line-clamp-4 flex-1">
+                    "{previewText(op.description || op.title, 160)}"
                   </p>
-
-                  <div class="mt-4 flex flex-wrap gap-2">
-                    {op.professor && (
-                      <span class="rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700">
-                        {op.professor}
-                      </span>
-                    )}
-                    {op.subject?.name && (
-                      <span class="rounded-full bg-orange-100 px-3 py-1 text-xs font-medium text-orange-700">
-                        {op.subject.name}
-                      </span>
-                    )}
-                  </div>
                 </a>
               );
             })}
@@ -434,25 +345,24 @@ const fmt = new Intl.NumberFormat("es-AR");
     )}
 
     <!-- 4. SPONSOR BANNER -->
-    <section class="px-4 py-10">
+    <section class="px-4 py-8">
       <div class="mx-auto max-w-6xl">
-        <div class="overflow-hidden rounded-3xl bg-[#1a1a1a] px-6 py-12 md:px-14 md:py-16">
-          <div class="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+        <div class="overflow-hidden rounded-2xl bg-[#1a1a1a] px-6 py-10 md:px-12 md:py-12">
+          <div class="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
             <div class="flex-1">
               <div class="text-xs font-semibold uppercase tracking-widest text-neutral-500">
                 Publicitar con nosotros
               </div>
-              <h3 class="mt-3 text-2xl font-bold text-white md:text-3xl">
+              <h3 class="mt-2 text-xl font-bold text-white md:text-2xl">
                 ¿Querés llegar a {heroStats.usersPlusLabel} estudiantes UBA?
               </h3>
-              <p class="mt-3 max-w-xl text-sm text-neutral-400 md:text-base">
-                Banners, posts de blog sponsored y campañas segmentadas por
-                facultad. Contactanos y armamos algo que funcione para tu marca.
+              <p class="mt-2 max-w-lg text-sm text-neutral-400">
+                Banners, posts de blog sponsored y campañas segmentadas por facultad.
               </p>
             </div>
             <a
               href="mailto:hola@muyapp.com?subject=Quiero%20publicitar%20en%20Muy%20App"
-              class="inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-100"
+              class="shrink-0 inline-flex items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-100"
             >
               Contactanos
             </a>
@@ -463,21 +373,15 @@ const fmt = new Intl.NumberFormat("es-AR");
 
     <!-- 5. OFERTAS LABORALES -->
     {recentOffers.length > 0 && (
-      <section class="px-4 py-16 md:py-20">
+      <section class="px-4 py-10 md:py-12">
         <div class="mx-auto max-w-6xl">
-          <div class="flex flex-wrap items-end justify-between gap-4">
-            <h2 class="text-3xl font-bold text-neutral-900 md:text-4xl">
-              Ofertas laborales
-            </h2>
-            <a
-              href="/ofertas"
-              class="text-sm font-semibold text-[#EB5E29] hover:underline"
-            >
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="text-xl font-bold text-neutral-900">Ofertas laborales</h2>
+            <a href="/ofertas" class="text-xs font-semibold text-[#EB5E29] hover:underline shrink-0">
               Ver todas →
             </a>
           </div>
-
-          <div class="mt-10 grid gap-4 md:grid-cols-2">
+          <div class="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory" style="scrollbar-width:none;">
             {recentOffers.map((o: WebJobOffer) => {
               const badge = sourceBadge(o.source);
               return (
@@ -485,21 +389,20 @@ const fmt = new Intl.NumberFormat("es-AR");
                   href={o.url}
                   target="_blank"
                   rel="noopener"
-                  class="block rounded-2xl border border-neutral-200 bg-white p-6 transition hover:border-[#EB5E29]/50 hover:shadow-md"
+                  class="shrink-0 w-72 block rounded-2xl border border-neutral-200 bg-white p-4 transition hover:border-[#EB5E29]/50 hover:shadow-md snap-start"
                 >
-                  <div class="flex items-start justify-between gap-4">
-                    <div class="flex-1">
-                      <h3 class="font-semibold text-neutral-900">{o.title}</h3>
-                      <div class="mt-1 text-sm text-neutral-600">
-                        {[o.company, o.location].filter(Boolean).join(" · ") ||
-                          "—"}
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex-1 min-w-0">
+                      <h3 class="font-semibold text-sm text-neutral-900 line-clamp-2">{o.title}</h3>
+                      <div class="mt-1 text-xs text-neutral-500 line-clamp-1">
+                        {[o.company, o.location].filter(Boolean).join(" · ") || "—"}
                       </div>
-                      <div class="mt-3 text-xs text-neutral-500">
+                      <div class="mt-2 text-xs text-neutral-400">
                         {relativeTime(o.created_at)}
                       </div>
                     </div>
                     <span
-                      class="shrink-0 rounded-full px-3 py-1 text-xs font-semibold"
+                      class="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold"
                       style={`background:${badge.bg}; color:${badge.fg};`}
                     >
                       {badge.label}
@@ -515,43 +418,87 @@ const fmt = new Intl.NumberFormat("es-AR");
 
     <!-- 6. BLOG -->
     {recentPosts.length > 0 && (
-      <section class="px-4 py-16 md:py-20">
+      <section class="px-4 py-10 md:py-12">
         <div class="mx-auto max-w-6xl">
-          <div class="flex flex-wrap items-end justify-between gap-4">
-            <h2 class="text-3xl font-bold text-neutral-900 md:text-4xl">Blog</h2>
-            <a href="/blog" class="text-sm font-semibold text-[#EB5E29] hover:underline">
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="text-xl font-bold text-neutral-900">Blog</h2>
+            <a href="/blog" class="text-xs font-semibold text-[#EB5E29] hover:underline shrink-0">
               Ver todos →
             </a>
           </div>
-
-          <div class="mt-10 grid gap-5 md:grid-cols-3">
+          <div class="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory" style="scrollbar-width:none;">
             {recentPosts.map((post: WebBlogPost) => (
               <a
                 href={`/blog/${post.slug}`}
-                class="group block overflow-hidden rounded-2xl border border-neutral-200 bg-white transition hover:border-[#EB5E29]/50 hover:shadow-md"
+                class="group shrink-0 w-64 block overflow-hidden rounded-2xl border border-neutral-200 bg-white transition hover:border-[#EB5E29]/50 hover:shadow-md snap-start"
               >
                 {post.cover_image_url ? (
                   <img
                     src={post.cover_image_url}
                     alt={post.title}
-                    class="h-40 w-full object-cover"
+                    class="h-28 w-full object-cover"
                     loading="lazy"
                   />
                 ) : (
-                  <div class="flex h-40 w-full items-center justify-center bg-gradient-to-br from-[#EB5E29] to-[#D85A30]">
-                    <span class="text-2xl font-bold text-white">Muy App</span>
+                  <div class="flex h-28 w-full items-center justify-center bg-gradient-to-br from-[#EB5E29] to-[#D85A30]">
+                    <span class="text-lg font-bold text-white">Muy App</span>
                   </div>
                 )}
-                <div class="p-5">
-                  <h3 class="line-clamp-2 text-base font-semibold text-neutral-900 group-hover:text-[#EB5E29]">
+                <div class="p-4">
+                  <h3 class="line-clamp-2 text-sm font-semibold text-neutral-900 group-hover:text-[#EB5E29]">
                     {post.title}
                   </h3>
-                  <div class="mt-3 text-xs text-neutral-500">
+                  <div class="mt-2 text-xs text-neutral-400">
                     {readingTime(post.content)}
                   </div>
                 </div>
               </a>
             ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- 7. ANUNCIOS -->
+    {homeAds.length > 0 && (
+      <section class="px-4 py-10 md:py-12 bg-neutral-50">
+        <div class="mx-auto max-w-6xl">
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="text-xl font-bold text-neutral-900">Anuncios</h2>
+            <a href="/descuentos" class="text-xs font-semibold text-[#EB5E29] hover:underline shrink-0">
+              Ver todos →
+            </a>
+          </div>
+          <div class="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory" style="scrollbar-width:none;">
+            {homeAds.map((a) => {
+              const href = a.promotion_id ? `/descuentos#promo-${a.promotion_id}` : a.url;
+              const external = !a.promotion_id;
+              return (
+                <a
+                  href={href}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  class="shrink-0 w-52 flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition hover:border-[#EB5E29]/50 hover:shadow-md snap-start"
+                >
+                  {a.image?.url ? (
+                    <div class="h-28 w-full overflow-hidden bg-neutral-100">
+                      <img src={a.image.url} alt={a.title} class="h-full w-full object-cover" loading="lazy" />
+                    </div>
+                  ) : (
+                    <div class="flex h-28 w-full items-center justify-center bg-orange-50">
+                      <span class="text-3xl font-bold text-[#EB5E29]/30">
+                        {(a.partner?.name ?? a.title).charAt(0).toUpperCase()}
+                      </span>
+                    </div>
+                  )}
+                  <div class="p-3">
+                    {a.partner?.name && (
+                      <p class="text-[10px] font-medium uppercase tracking-wide text-neutral-400">{a.partner.name}</p>
+                    )}
+                    <h3 class="mt-0.5 text-sm font-semibold text-neutral-900 line-clamp-2 leading-snug">{a.title}</h3>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
