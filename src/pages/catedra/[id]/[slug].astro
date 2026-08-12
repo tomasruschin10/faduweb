@@ -10,6 +10,7 @@ import {
 } from "@/lib/ssr-api";
 import { getFacultySlugById, slugify } from "@/lib/faculty-slug";
 import OpinarButton from "@/components/opinions/OpinarButton";
+import CommunityJoinBanner from "@/components/shared/CommunityJoinBanner";
 
 const { id, slug } = Astro.params as { id: string; slug: string };
 const subjectId = Number(id);
@@ -314,22 +315,7 @@ const jsonLd: Record<string, unknown> = {
     </section>
 
     <!-- CTA -->
-    <section class="bg-gradient-to-br from-[#EB5E29] to-[#D85A30] py-16 text-white">
-      <div class="mx-auto max-w-4xl px-6 text-center">
-        <h2 class="text-3xl font-bold">
-          Descargá Muy App para ver todo
-        </h2>
-        <p class="mx-auto mt-3 max-w-xl text-white/90">
-          Opiniones completas, materiales, progreso académico y todas las cátedras de {subject.name}.
-        </p>
-        <a
-          href="/download"
-          class="mt-8 inline-flex items-center justify-center rounded-2xl bg-white px-8 py-4 font-semibold text-[#EB5E29] shadow-lg transition hover:bg-neutral-100"
-        >
-          Descargar gratis
-        </a>
-      </div>
-    </section>
+    <CommunityJoinBanner client:idle />
 
   </main>
 </Layout>

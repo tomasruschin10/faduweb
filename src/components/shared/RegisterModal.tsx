@@ -125,6 +125,7 @@ const RegisterModal: React.FC<RegisterModalProps> = ({ isOpen, onClose, onLoginC
 
         {/* Title */}
         <h2 className="text-2xl font-bold text-neutral-900 text-center mb-1">Creá tu cuenta</h2>
+        <p className="text-sm font-medium text-[#EB5E29] text-center mb-1">Sumate a 16 mil estudiantes de la UBA.</p>
         <p className="text-sm text-neutral-500 text-center mb-6">Es gratis, siempre.</p>
 
         {/* Form */}
