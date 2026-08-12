@@ -9,6 +9,7 @@ import {
   fetchJobOffers,
   fetchBlogPosts,
   fetchAllCareers,
+  fetchPublicAdvertisements,
   type WebOpinion,
   type WebJobOffer,
   type WebBlogPost,
@@ -36,12 +37,14 @@ const [
   recentOffers,
   recentPostsRes,
   allCareers,
+  homeAds,
   ...perFacultyOpinions
 ] = await Promise.all([
   fetchOpinions({ limit: 6 }),
   fetchJobOffers({ limit: 4 }),
   fetchBlogPosts({ limit: 3 }),
   fetchAllCareers(),
+  fetchPublicAdvertisements(),
   ...orderedFaculties.map((f) =>
     fetchOpinionsMeta({ facultyId: f.id, limit: 1 }),
   ),
@@ -254,7 +257,65 @@ const fmt = new Intl.NumberFormat("es-AR");
       </div>
     </section>
 
-    <!-- 2. ELEGÍ TU FACULTAD -->
+    <!-- 2. ANUNCIOS -->
+    {homeAds.length > 0 && (
+      <section class="px-4 py-12 md:py-16 bg-neutral-50">
+        <div class="mx-auto max-w-6xl">
+          <h2 class="text-2xl font-bold text-neutral-900 md:text-3xl mb-8">
+            Anuncios
+          </h2>
+          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {homeAds.map((a) => {
+              const href = a.promotion_id
+                ? `/descuentos#promo-${a.promotion_id}`
+                : a.url;
+              const external = !a.promotion_id;
+              return (
+                <a
+                  href={href}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  class="flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition hover:border-[#EB5E29]/50 hover:shadow-md"
+                >
+                  {a.image?.url ? (
+                    <div class="h-40 w-full overflow-hidden bg-neutral-100">
+                      <img
+                        src={a.image.url}
+                        alt={a.title}
+                        class="h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                  ) : (
+                    <div class="flex h-40 w-full items-center justify-center bg-orange-50">
+                      <span class="text-4xl font-bold text-[#EB5E29]/30">
+                        {(a.partner?.name ?? a.title).charAt(0).toUpperCase()}
+                      </span>
+                    </div>
+                  )}
+                  <div class="flex flex-1 flex-col p-5">
+                    {a.partner?.name && (
+                      <p class="text-xs font-medium uppercase tracking-wide text-neutral-400">
+                        {a.partner.name}
+                      </p>
+                    )}
+                    <h3 class="mt-1 font-semibold text-neutral-900 leading-snug">
+                      {a.title}
+                    </h3>
+                    <div class="mt-auto pt-4">
+                      <span class="block w-full rounded-xl bg-neutral-100 px-4 py-2.5 text-center text-sm font-semibold text-neutral-700">
+                        Ver más →
+                      </span>
+                    </div>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- 3. ELEGÍ TU FACULTAD -->
     <section id="facultades" class="px-4 py-16 md:py-20">
       <div class="mx-auto max-w-6xl">
         <div class="flex flex-wrap items-end justify-between gap-4">
@@ -298,7 +359,7 @@ const fmt = new Intl.NumberFormat("es-AR");
       </div>
     </section>
 
-    <!-- 3. ÚLTIMAS OPINIONES -->
+    <!-- 4. ÚLTIMAS OPINIONES -->
     {recentOpinions.length > 0 && (
       <section class="px-4 py-16 md:py-20">
         <div class="mx-auto max-w-6xl">
