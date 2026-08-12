@@ -2,12 +2,14 @@ import * as amplitude from '@amplitude/analytics-browser';
 
 let initialized = false;
 
-export function initAmplitude() {
+export function initAmplitude(key?: string) {
   if (initialized || typeof window === 'undefined') return;
-  const key = import.meta.env.PUBLIC_AMPLITUDE_WEB_KEY;
-  console.log('[Amplitude] initAmplitude called — key present:', !!key);
-  if (!key) return;
-  amplitude.init(key, { defaultTracking: false });
+  // Key passed as prop from .astro (guaranteed build-time replacement).
+  // Falls back to import.meta.env for any callers that don't pass it yet.
+  const resolvedKey = key || import.meta.env.PUBLIC_AMPLITUDE_WEB_KEY;
+  console.log('[Amplitude] initAmplitude called — key present:', !!resolvedKey);
+  if (!resolvedKey) return;
+  amplitude.init(resolvedKey, { defaultTracking: false });
   initialized = true;
   console.log('[Amplitude] initialized ok');
 }

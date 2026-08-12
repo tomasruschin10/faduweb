@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useStore } from "@nanostores/react";
 import { Button } from "@/components/ui/button";
 import { isAuthenticated } from "@/stores/authStore";
@@ -14,7 +14,11 @@ const PUBLIC_LINKS = [
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
+  // Start as false to match SSR output; update after mount to avoid #418
+  const [mounted, setMounted] = useState(false);
   const $auth = useStore(isAuthenticated);
+  useEffect(() => { setMounted(true); }, []);
+  const showAuth = mounted && $auth;
 
   return (
     <div className="relative">
@@ -49,7 +53,7 @@ export default function MobileMenu() {
           ))}
 
           <li className="border-t border-neutral-100 mt-1 pt-2">
-            {$auth ? (
+            {showAuth ? (
               <a
                 href="/panel"
                 className="block px-3 py-2 rounded-md text-sm font-semibold text-white bg-[#EB5E29] hover:bg-[#D85A30] text-center transition"

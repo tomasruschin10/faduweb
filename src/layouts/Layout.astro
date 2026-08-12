@@ -51,7 +51,7 @@ const { title, description, url, image, hideCreateOpinionBtn = false } = Astro.p
         </script>
     </head>
     <body>
-        <AuthInitializer client:load/>
+        <AuthInitializer client:load amplitudeKey={import.meta.env.PUBLIC_AMPLITUDE_WEB_KEY ?? ''} />
         <FacultyInitializer client:idle/>
         <Toaster client:idle />
         <OnboardingModal client:idle/>

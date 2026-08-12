@@ -36,7 +36,7 @@ const { title, description } = Astro.props;
     <AppMetaTags title={title} description={description} hideBanner={true} />
   </head>
   <body class="bg-neutral-50 min-h-screen">
-    <AuthInitializer client:load />
+    <AuthInitializer client:load amplitudeKey={import.meta.env.PUBLIC_AMPLITUDE_WEB_KEY ?? ''} />
     <PageTracker client:load />
     <FacultyInitializer client:load />
     <Toaster client:load />
