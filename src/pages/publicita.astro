@@ -4,33 +4,6 @@ import Layout from "@/layouts/Layout.astro";
 const contacto = (asunto: string) =>
   `mailto:hola@muyapp.com?subject=${encodeURIComponent(asunto)}`;
 
-const formatos = [
-  {
-    nombre: "Aviso laboral destacado",
-    precio: "USD 40",
-    detalle: "Tu búsqueda fijada arriba en Ofertas, donde la ven los estudiantes de la carrera que buscás. Ideal para pasantías y perfiles junior.",
-    asunto: "Quiero destacar una búsqueda en Muy",
-  },
-  {
-    nombre: "Pack de 5 avisos",
-    precio: "USD 150",
-    detalle: "Cinco búsquedas destacadas para usar durante el año. Pensado para estudios, agencias y consultoras de RR.HH.",
-    asunto: "Quiero el pack de 5 avisos en Muy",
-  },
-  {
-    nombre: "Banner mensual",
-    precio: "Desde USD 100",
-    detalle: "Tu marca en la app y en la web durante un mes, segmentada por facultad. Para imprentas, librerías de arte, cursos y comercios cerca de la facultad.",
-    asunto: "Quiero un banner en Muy",
-  },
-  {
-    nombre: "Patrocinio de temporada",
-    precio: "A consultar",
-    detalle: "Presencia destacada en la temporada alta (diciembre a febrero), cuando más estudiantes usan la app y eligen cátedra. Incluye banner y nota en el blog.",
-    asunto: "Quiero patrocinar el arranque de cursada en Muy",
-  },
-];
-
 // Usuarios activos por mes en la app (Amplitude, dic 2025 a nov 2026)
 const activos = [
   { mes: "Dic", v: 1834 }, { mes: "Ene", v: 2243 }, { mes: "Feb", v: 1666 },
@@ -49,15 +22,56 @@ const porFacultad = [
 const totalOpiniones = porFacultad.reduce((a, b) => a + b.v, 0);
 
 const numeros = [
-  { valor: "+16.000", texto: "estudiantes registrados" },
+  { valor: "+12.000", texto: "estudiantes de FADU registrados" },
   { valor: "Hasta 2.200", texto: "estudiantes activos por mes" },
   { valor: "+5.000", texto: "opiniones de cátedras" },
-  { valor: "13", texto: "facultades de la UBA" },
+  { valor: "8 de cada 10", texto: "opiniones son de diseño y arquitectura" },
+];
+
+const paraQuien = [
+  { t: "Imprentas, ploteos y copiadoras", d: "Que te elijan en cada entrega y en cada final." },
+  { t: "Librerías de arte y materiales", d: "Llegá al estudiante que arma su kit de primer año." },
+  { t: "Cursos y escuelas de diseño", d: "UX, 3D, motion, ilustración: tu próximo alumno ya está en Muy." },
+  { t: "Estudios, agencias y empresas", d: "Encontrá pasantes y juniors de diseño y arquitectura." },
+  { t: "Marcas para jóvenes", d: "Bancos, billeteras, tecnología y descuentos para estudiantes." },
+];
+
+const formatos = [
+  {
+    nombre: "Aviso laboral destacado",
+    precio: "USD 40",
+    detalle: "Tu búsqueda fijada arriba en Ofertas, donde la ven los estudiantes de la carrera que buscás. Ideal para pasantías y perfiles junior.",
+    asunto: "Quiero destacar una búsqueda en Muy",
+  },
+  {
+    nombre: "Pack de 5 avisos",
+    precio: "USD 150",
+    detalle: "Cinco búsquedas destacadas para usar durante el año. Pensado para estudios, agencias y consultoras de RR.HH.",
+    asunto: "Quiero el pack de 5 avisos en Muy",
+  },
+  {
+    nombre: "Banner mensual",
+    precio: "Desde USD 100",
+    detalle: "Tu marca en la app y en la web durante un mes, segmentada por facultad. Te diseñamos la pieza sin costo extra.",
+    asunto: "Quiero un banner en Muy",
+  },
+  {
+    nombre: "Patrocinio de temporada",
+    precio: "A consultar",
+    detalle: "Presencia destacada en la temporada alta (diciembre a febrero), cuando más estudiantes usan la app y eligen cátedra. Incluye banner y nota en el blog.",
+    asunto: "Quiero patrocinar la temporada alta en Muy",
+  },
+];
+
+const pasos = [
+  { n: "1", t: "Nos escribís", d: "Contanos qué querés comunicar y a qué estudiantes querés llegar." },
+  { n: "2", t: "Armamos la pieza", d: "Somos diseñadores: te la diseñamos con el tono de Muy, sin costo extra." },
+  { n: "3", t: "Sale y medimos", d: "Publicamos y al terminar te mandamos cuántos estudiantes la vieron y tocaron." },
 ];
 ---
 
 <Layout
-  title="Publicitá en Muy App — llegá a estudiantes de la UBA"
+  title="Publicitá en Muy App — llegá a estudiantes de diseño y arquitectura de la UBA"
   description="Avisos laborales, banners y patrocinios para llegar a estudiantes de la UBA, sobre todo de diseño y arquitectura (FADU)."
   url="https://muyapp.com/publicita"
 >
@@ -65,9 +79,12 @@ const numeros = [
     <section class="bg-neutral-900 text-white py-16">
       <div class="mx-auto max-w-6xl px-6">
         <p class="text-xs font-semibold uppercase tracking-widest text-neutral-400">Publicitá en Muy</p>
-        <h1 class="mt-4 text-4xl font-bold md:text-5xl max-w-3xl">Llegá a estudiantes de la UBA justo cuando eligen, cursan y buscan trabajo</h1>
-        <p class="mt-5 max-w-2xl text-neutral-300">Muy es la app que usan los estudiantes para elegir cátedra, organizar la cursada y encontrar ofertas laborales. La mayoría estudia diseño y arquitectura en FADU.</p>
-        <a href={contacto("Quiero publicitar en Muy")} class="mt-8 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90">Escribinos</a>
+        <h1 class="mt-4 text-4xl font-bold md:text-5xl max-w-3xl">Que los estudiantes de diseño y arquitectura de la UBA conozcan tu marca</h1>
+        <p class="mt-5 max-w-2xl text-neutral-300">Muy es la app que usan los estudiantes de FADU para elegir cátedra, organizar la cursada y buscar trabajo. Tu anuncio aparece justo ahí, en el momento en que deciden.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={contacto("Quiero publicitar en Muy")} class="inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90">Quiero publicitar</a>
+          <a href="#formatos" class="inline-flex items-center justify-center rounded-xl border border-neutral-600 px-6 py-3 text-sm font-semibold text-white transition hover:border-white">Ver precios</a>
+        </div>
       </div>
     </section>
 
@@ -114,6 +131,20 @@ const numeros = [
 
     <section class="bg-neutral-50 py-14">
       <div class="mx-auto max-w-6xl px-6">
+        <h2 class="text-2xl font-bold text-neutral-900">Para quién es</h2>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {paraQuien.map((p) => (
+            <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+              <div class="font-semibold text-neutral-900">{p.t}</div>
+              <p class="mt-2 text-sm text-neutral-600">{p.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="formatos" class="py-14">
+      <div class="mx-auto max-w-6xl px-6">
         <h2 class="text-2xl font-bold text-neutral-900">Formatos y precios</h2>
         <div class="mt-8 grid gap-6 md:grid-cols-2">
           {formatos.map((f) => (
@@ -130,6 +161,21 @@ const numeros = [
       </div>
     </section>
 
+    <section class="bg-neutral-50 py-14">
+      <div class="mx-auto max-w-6xl px-6">
+        <h2 class="text-2xl font-bold text-neutral-900">Cómo funciona</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          {pasos.map((p) => (
+            <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+              <div class="flex h-9 w-9 items-center justify-center rounded-full bg-[#EB5E29] text-sm font-bold text-white">{p.n}</div>
+              <div class="mt-4 font-semibold text-neutral-900">{p.t}</div>
+              <p class="mt-2 text-sm text-neutral-600">{p.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <section class="py-14">
       <div class="mx-auto max-w-6xl px-6">
         <h2 class="text-2xl font-bold text-neutral-900">Cuándo conviene aparecer</h2>
@@ -137,6 +183,18 @@ const numeros = [
           <div class="rounded-2xl border border-neutral-200 p-6"><div class="font-semibold text-neutral-900">Diciembre a febrero</div><p class="mt-2">Finales e inscripciones: es cuando más estudiantes usan la app.</p></div>
           <div class="rounded-2xl border border-neutral-200 p-6"><div class="font-semibold text-neutral-900">Julio y agosto</div><p class="mt-2">Finales de invierno y arranque del segundo cuatrimestre.</p></div>
           <div class="rounded-2xl border border-neutral-200 p-6"><div class="font-semibold text-neutral-900">Noviembre</div><p class="mt-2">Cierre de cursada: buen momento para pasantías de verano.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-16">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="rounded-3xl bg-neutral-900 px-8 py-12 text-white md:flex md:items-center md:justify-between md:gap-8">
+          <div>
+            <h2 class="text-2xl font-bold md:text-3xl">La temporada alta ya empezó</h2>
+            <p class="mt-2 text-neutral-300">Escribinos y te contamos qué formato le sirve a tu marca.</p>
+          </div>
+          <a href={contacto("Quiero publicitar en Muy")} class="mt-6 inline-flex shrink-0 items-center justify-center rounded-xl bg-[#EB5E29] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90 md:mt-0">Quiero publicitar</a>
         </div>
       </div>
     </section>
