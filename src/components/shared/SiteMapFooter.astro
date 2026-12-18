@@ -1,0 +1,64 @@
+---
+/**
+ * Mapa del sitio en el footer: facultades + materias más consultadas.
+ * Sirve para que Google llegue a todas las páginas importantes desde
+ * cualquier página del sitio (links internos).
+ */
+import { FACULTY_SLUGS, slugify } from "@/lib/faculty-slug";
+import { fetchAllSubjects } from "@/lib/ssr-api";
+
+let topSubjects: { id: number; name: string }[] = [];
+try {
+  const all = await fetchAllSubjects();
+  const seen = new Set<string>();
+  topSubjects = all
+    .filter((s) => (s.opinionsCount ?? 0) > 0 && s.name)
+    .sort((a, b) => (b.opinionsCount ?? 0) - (a.opinionsCount ?? 0))
+    .filter((s) => {
+      const k = s.name.trim().toLowerCase();
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    })
+    .slice(0, 24)
+    .map((s) => ({ id: s.id, name: s.name }));
+} catch {
+  topSubjects = [];
+}
+---
+
+<section class="border-t border-neutral-200 bg-neutral-50 mt-12">
+  <div class="mx-auto max-w-6xl px-6 py-10 grid gap-10 md:grid-cols-[1fr_2fr_1fr]">
+    <div>
+      <h2 class="text-sm font-semibold text-neutral-900">Facultades</h2>
+      <ul class="mt-3 space-y-1.5 text-sm text-neutral-600">
+        {FACULTY_SLUGS.map((f) => (
+          <li><a href={`/facultad/${f.slug}`} class="hover:text-[#EB5E29]">{f.shortName}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    {topSubjects.length > 0 && (
+      <div>
+        <h2 class="text-sm font-semibold text-neutral-900">Materias más consultadas</h2>
+        <ul class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-neutral-600">
+          {topSubjects.map((s) => (
+            <li><a href={`/materia/${s.id}/${slugify(s.name)}`} class="hover:text-[#EB5E29]">Opiniones de {s.name}</a></li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <div>
+      <h2 class="text-sm font-semibold text-neutral-900">Muy App</h2>
+      <ul class="mt-3 space-y-1.5 text-sm text-neutral-600">
+        <li><a href="/facultades" class="hover:text-[#EB5E29]">Todas las facultades</a></li>
+        <li><a href="/blog" class="hover:text-[#EB5E29]">Blog</a></li>
+        <li><a href="/ofertas" class="hover:text-[#EB5E29]">Ofertas laborales</a></li>
+        <li><a href="/descuentos" class="hover:text-[#EB5E29]">Descuentos</a></li>
+        <li><a href="/planificador" class="hover:text-[#EB5E29]">Planificador</a></li>
+        <li><a href="/publicita" class="hover:text-[#EB5E29]">Publicitá en Muy</a></li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,97 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const contacto = (asunto: string) =>
+  `mailto:hola@muyapp.com?subject=${encodeURIComponent(asunto)}`;
+
+const formatos = [
+  {
+    nombre: "Aviso laboral destacado",
+    precio: "USD 40",
+    detalle: "Tu búsqueda fijada arriba en Ofertas y difundida entre los estudiantes de la carrera que buscás. Ideal para pasantías y perfiles junior.",
+    asunto: "Quiero destacar una búsqueda en Muy",
+  },
+  {
+    nombre: "Pack de 5 avisos",
+    precio: "USD 150",
+    detalle: "Cinco búsquedas destacadas para usar durante el año. Pensado para estudios, agencias y consultoras de RR.HH.",
+    asunto: "Quiero el pack de 5 avisos en Muy",
+  },
+  {
+    nombre: "Banner mensual",
+    precio: "Desde USD 100",
+    detalle: "Tu marca en la app y en la web durante un mes, segmentada por facultad. Para imprentas, librerías de arte, cursos y comercios cerca de la facultad.",
+    asunto: "Quiero un banner en Muy",
+  },
+  {
+    nombre: "Patrocinio de temporada",
+    precio: "A consultar",
+    detalle: "Presencia destacada en el arranque de cursada (febrero y marzo), cuando los estudiantes eligen cátedra. Incluye banner, nota en el blog y difusión.",
+    asunto: "Quiero patrocinar el arranque de cursada en Muy",
+  },
+];
+
+const numeros = [
+  { valor: "+16.000", texto: "estudiantes registrados" },
+  { valor: "Hasta 2.200", texto: "estudiantes activos por mes" },
+  { valor: "+5.000", texto: "opiniones de cátedras" },
+  { valor: "13", texto: "facultades de la UBA" },
+];
+---
+
+<Layout
+  title="Publicitá en Muy App — llegá a estudiantes de la UBA"
+  description="Avisos laborales, banners y patrocinios para llegar a estudiantes de la UBA, sobre todo de diseño y arquitectura (FADU)."
+  url="https://muyapp.com/publicita"
+>
+  <main class="bg-white">
+    <section class="bg-neutral-900 text-white py-16">
+      <div class="mx-auto max-w-6xl px-6">
+        <p class="text-xs font-semibold uppercase tracking-widest text-neutral-400">Publicitá en Muy</p>
+        <h1 class="mt-4 text-4xl font-bold md:text-5xl max-w-3xl">Llegá a estudiantes de la UBA justo cuando eligen, cursan y buscan trabajo</h1>
+        <p class="mt-5 max-w-2xl text-neutral-300">Muy es la app que usan los estudiantes para elegir cátedra, organizar la cursada y encontrar ofertas laborales. La mayoría estudia diseño y arquitectura en FADU.</p>
+        <a href={contacto("Quiero publicitar en Muy")} class="mt-8 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90">Escribinos</a>
+      </div>
+    </section>
+
+    <section class="py-14">
+      <div class="mx-auto max-w-6xl px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+        {numeros.map((n) => (
+          <div class="rounded-2xl border border-neutral-200 p-6">
+            <div class="text-3xl font-bold text-neutral-900">{n.valor}</div>
+            <div class="mt-1 text-sm text-neutral-600">{n.texto}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="bg-neutral-50 py-14">
+      <div class="mx-auto max-w-6xl px-6">
+        <h2 class="text-2xl font-bold text-neutral-900">Formatos y precios</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          {formatos.map((f) => (
+            <div class="flex flex-col rounded-2xl border border-neutral-200 bg-white p-6">
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 class="text-lg font-semibold text-neutral-900">{f.nombre}</h3>
+                <span class="shrink-0 text-lg font-bold text-[#EB5E29]">{f.precio}</span>
+              </div>
+              <p class="mt-3 flex-1 text-sm text-neutral-600">{f.detalle}</p>
+              <a href={contacto(f.asunto)} class="mt-5 inline-flex w-fit items-center rounded-xl border border-neutral-300 px-4 py-2 text-sm font-semibold text-neutral-900 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Lo quiero</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-14">
+      <div class="mx-auto max-w-6xl px-6">
+        <h2 class="text-2xl font-bold text-neutral-900">Cuándo conviene aparecer</h2>
+        <div class="mt-6 grid gap-6 md:grid-cols-3 text-sm text-neutral-600">
+          <div class="rounded-2xl border border-neutral-200 p-6"><div class="font-semibold text-neutral-900">Febrero y marzo</div><p class="mt-2">Arranque de cursada: es cuando más estudiantes entran a elegir cátedra.</p></div>
+          <div class="rounded-2xl border border-neutral-200 p-6"><div class="font-semibold text-neutral-900">Julio y agosto</div><p class="mt-2">Finales de invierno y arranque del segundo cuatrimestre.</p></div>
+          <div class="rounded-2xl border border-neutral-200 p-6"><div class="font-semibold text-neutral-900">Noviembre</div><p class="mt-2">Cierre de cursada: buen momento para pasantías de verano.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

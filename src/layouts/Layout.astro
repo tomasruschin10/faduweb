@@ -1,5 +1,6 @@
 ---
 import Header from '@/components/shared/Header.astro';
+import SiteMapFooter from '@/components/shared/SiteMapFooter.astro';
 import '../styles/global.css';
 import { AuthProvider } from '@/context/AuthContext';
 import { AuthInitializer } from '@/components/AuthInitializer';
@@ -64,7 +65,8 @@ const { title, description, url, image, hideCreateOpinionBtn = false } = Astro.p
         <ContentLoader client:idle>
             <slot />
         </ContentLoader>
-        <footer class="border-t border-neutral-200 bg-white py-6 mt-8">
+        <SiteMapFooter />
+        <footer class="border-t border-neutral-200 bg-white py-6">
           <div class="mx-auto max-w-6xl px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-neutral-500">
             <span>© {new Date().getFullYear()} Muy App — 16 mil estudiantes de las 13 facultades de la UBA. Hecha por estudiantes, para estudiantes.</span>
             <nav class="flex gap-6">
