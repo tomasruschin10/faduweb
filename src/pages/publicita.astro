@@ -6,267 +6,322 @@ const contacto = (asunto: string) =>
 
 // Usuarios activos por mes en la app (Amplitude, dic 2025 a nov 2026)
 const activos = [
-  { mes: "Dic", v: 1834 }, { mes: "Ene", v: 2243 }, { mes: "Feb", v: 1666 },
-  { mes: "Mar", v: 991 }, { mes: "Abr", v: 1315 }, { mes: "May", v: 770 },
-  { mes: "Jun", v: 841 }, { mes: "Jul", v: 1204 }, { mes: "Ago", v: 1300 },
-  { mes: "Sep", v: 673 }, { mes: "Oct", v: 677 }, { mes: "Nov", v: 1358 },
+  { mes: "D", v: 1834 }, { mes: "E", v: 2243 }, { mes: "F", v: 1666 },
+  { mes: "M", v: 991 }, { mes: "A", v: 1315 }, { mes: "M", v: 770 },
+  { mes: "J", v: 841 }, { mes: "J", v: 1204 }, { mes: "A", v: 1300 },
+  { mes: "S", v: 673 }, { mes: "O", v: 677 }, { mes: "N", v: 1358 },
 ];
 const maxActivos = Math.max(...activos.map((a) => a.v));
 
-// Opiniones por facultad (base de opiniones de Muy, 5.181 opiniones)
-const porFacultad = [
-  { f: "FADU", v: 4327 }, { f: "Agronomía", v: 233 }, { f: "Derecho", v: 154 },
-  { f: "Medicina", v: 124 }, { f: "Económicas", v: 97 }, { f: "Filosofía y Letras", v: 91 },
-  { f: "Otras", v: 155 },
-];
-const totalOpiniones = porFacultad.reduce((a, b) => a + b.v, 0);
-
-const numeros = [
-  { valor: "+12.000", texto: "estudiantes de FADU registrados" },
-  { valor: "Hasta 2.200", texto: "estudiantes activos por mes" },
-  { valor: "+5.000", texto: "opiniones de cátedras" },
-  { valor: "8 de cada 10", texto: "opiniones son de diseño y arquitectura" },
+const materias = [
+  "ICP I", "Taller de Dibujo", "Morfología I", "Diseño Gráfico I", "Tipografía I",
+  "Semiología", "Tecnología I", "Historia I", "Matemática", "IPC", "Fotografía",
+  "Ilustración", "Diseño Industrial I", "Arquitectura I", "Indumentaria I", "Imagen y Sonido",
 ];
 
-const paraQuien = [
-  { t: "Imprentas, ploteos y copiadoras", d: "Que te elijan en cada entrega y en cada final." },
-  { t: "Librerías de arte y materiales", d: "Llegá al estudiante que arma su kit de primer año." },
-  { t: "Cursos y escuelas de diseño", d: "UX, 3D, motion, ilustración: tu próximo alumno ya está en Muy." },
-  { t: "Estudios, agencias y empresas", d: "Encontrá pasantes y juniors de diseño y arquitectura." },
-  { t: "Marcas para jóvenes", d: "Bancos, billeteras, tecnología y descuentos para estudiantes." },
-];
-
-const canales = [
-  { t: "App de Muy", n: "Hasta 2.200", d: "estudiantes activos por mes" },
-  { t: "Mail", n: "+16.000", d: "estudiantes en la base, segmentables por facultad y carrera" },
-  { t: "Web y blog", n: "Google", d: "notas que quedan publicadas y siguen trayendo visitas" },
-  { t: "Instagram de Muy", n: "Posts y stories", d: "contenido hecho para estudiantes, no publicidad fría" },
+const voces = [
+  { m: "Morfología I", t: "Muy buena cátedra, exigente, te piden maquetas y además láminas. Aprendés mucho." },
+  { m: "Tecnología I", t: "Hermosa cátedra y materia. Aprendí muchísimo y se nota la vocación de los docentes." },
+  { m: "Tipografía I", t: "Súper experimental pero exigente. La recomiendo siempre y cuando estés al día." },
 ];
 
 const planes = [
   {
     nombre: "Búsqueda laboral",
-    precio: "USD 40",
+    precio: "$59.000",
     sub: "por búsqueda",
-    para: "Estudios, agencias y empresas que buscan pasantes o juniors.",
+    para: "Para estudios, agencias y empresas que buscan pasantes o juniors.",
     incluye: [
-      "Aviso fijado arriba en Ofertas durante 30 días",
-      "Incluido en el mail de ofertas a los estudiantes de la carrera",
-      "Reporte de cuántos lo vieron y tocaron",
+      "Tu búsqueda fijada arriba en Ofertas por 30 días",
+      "Incluida en el mail de ofertas de la carrera",
+      "Reporte de cuántos la vieron y tocaron",
     ],
-    asunto: "Quiero el plan Búsqueda laboral en Muy",
+    cta: "Publicar mi búsqueda",
+    asunto: "Quiero publicar una búsqueda en Muy",
     destacado: false,
   },
   {
     nombre: "Marca local",
-    precio: "USD 250",
+    precio: "$349.000",
     sub: "por mes",
-    para: "Imprentas, librerías de arte, cursos y comercios para estudiantes.",
+    para: "Para imprentas, librerías de arte, cursos y marcas para estudiantes.",
     incluye: [
       "Banner en la app y en la web durante 1 mes",
       "1 mail dedicado a la facultad que elijas",
-      "1 post y 3 stories en el Instagram de Muy",
-      "Diseño de todas las piezas incluido",
+      "1 post + 3 stories en el Instagram de Muy",
+      "Diseño de todas las piezas, sin costo extra",
       "Reporte de resultados al terminar",
     ],
+    cta: "Quiero este plan",
     asunto: "Quiero el plan Marca local en Muy",
     destacado: true,
   },
   {
     nombre: "Temporada alta",
-    precio: "USD 600",
+    precio: "$890.000",
     sub: "diciembre a febrero",
-    para: "Marcas que quieren estar cuando más estudiantes usan la app.",
+    para: "Para estar en el momento en que más estudiantes usan la app.",
     incluye: [
       "Banner en la app y en la web durante 2 meses",
       "2 mails dedicados a la facultad o carrera que elijas",
-      "Nota patrocinada en el blog, que queda publicada",
-      "2 posts y 6 stories en el Instagram de Muy",
+      "Nota patrocinada en el blog, publicada para siempre",
+      "2 posts + 6 stories en el Instagram de Muy",
       "Diseño incluido y reporte mensual",
     ],
+    cta: "Reservar la temporada",
     asunto: "Quiero el plan Temporada alta en Muy",
     destacado: false,
   },
 ];
 
 const sueltos = [
-  { nombre: "Mail dedicado", precio: "USD 150", detalle: "Un mail solo con tu marca a los estudiantes de la facultad o carrera que elijas.", asunto: "Quiero un mail dedicado en Muy" },
-  { nombre: "Post + stories", precio: "USD 80", detalle: "1 post y 3 stories en el Instagram de Muy, con la pieza diseñada por nosotros.", asunto: "Quiero post y stories en Muy" },
-  { nombre: "Nota en el blog", precio: "USD 120", detalle: "Una nota sobre tu marca o tu curso que queda publicada y aparece en Google.", asunto: "Quiero una nota en el blog de Muy" },
-  { nombre: "Pack de 5 búsquedas", precio: "USD 150", detalle: "Cinco avisos laborales destacados para usar durante el año.", asunto: "Quiero el pack de 5 búsquedas en Muy" },
+  { nombre: "Mail dedicado", precio: "$199.000", detalle: "Un mail solo con tu marca a la facultad o carrera que elijas.", asunto: "Quiero un mail dedicado en Muy" },
+  { nombre: "Post + stories", precio: "$119.000", detalle: "1 post y 3 stories en el Instagram de Muy, diseñados por nosotros.", asunto: "Quiero post y stories en Muy" },
+  { nombre: "Nota en el blog", precio: "$179.000", detalle: "Una nota sobre tu marca o tu curso que queda en Google.", asunto: "Quiero una nota en el blog de Muy" },
+  { nombre: "5 búsquedas", precio: "$199.000", detalle: "Cinco avisos laborales destacados para usar en el año.", asunto: "Quiero el pack de 5 búsquedas en Muy" },
 ];
 
-const pasos = [
-  { n: "1", t: "Nos escribís", d: "Contanos qué querés comunicar y a qué estudiantes querés llegar." },
-  { n: "2", t: "Armamos la pieza", d: "Somos diseñadores: te la diseñamos con el tono de Muy, sin costo extra." },
-  { n: "3", t: "Sale y medimos", d: "Publicamos y al terminar te mandamos cuántos estudiantes la vieron y tocaron." },
+const faqs = [
+  { q: "¿Cómo pago?", a: "Por transferencia o Mercado Pago. Te mandamos factura." },
+  { q: "¿Cuánto tarda en salir?", a: "Con la pieza aprobada, sale en 48 horas hábiles." },
+  { q: "¿Tengo que tener diseño?", a: "No. Somos diseñadores: armamos todas las piezas con vos." },
+  { q: "¿Puedo elegir a quién le llega?", a: "Sí. Segmentamos por facultad y, en el mail, también por carrera." },
 ];
 ---
 
 <Layout
   title="Publicitá en Muy App — llegá a estudiantes de diseño y arquitectura de la UBA"
-  description="Avisos laborales, banners y patrocinios para llegar a estudiantes de la UBA, sobre todo de diseño y arquitectura (FADU)."
+  description="Banners, mails, redes y avisos laborales para llegar a estudiantes de la UBA, sobre todo de diseño y arquitectura (FADU). Precios en pesos."
   url="https://muyapp.com/publicita"
 >
-  <main class="bg-white">
-    <section class="bg-neutral-900 text-white py-16">
-      <div class="mx-auto max-w-6xl px-6">
-        <p class="text-xs font-semibold uppercase tracking-widest text-neutral-400">Publicitá en Muy</p>
-        <h1 class="mt-4 text-4xl font-bold md:text-5xl max-w-3xl">Que los estudiantes de diseño y arquitectura de la UBA conozcan tu marca</h1>
-        <p class="mt-5 max-w-2xl text-neutral-300">Muy es la app que usan los estudiantes de FADU para elegir cátedra, organizar la cursada y buscar trabajo. Tu anuncio aparece justo ahí, en el momento en que deciden.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href={contacto("Quiero publicitar en Muy")} class="inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90">Quiero publicitar</a>
-          <a href="#formatos" class="inline-flex items-center justify-center rounded-xl border border-neutral-600 px-6 py-3 text-sm font-semibold text-white transition hover:border-white">Ver precios</a>
-        </div>
-      </div>
-    </section>
+  <main class="bg-white overflow-hidden">
 
-    <section class="py-14">
-      <div class="mx-auto max-w-6xl px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
-        {numeros.map((n) => (
-          <div class="rounded-2xl border border-neutral-200 p-6">
-            <div class="text-3xl font-bold text-neutral-900">{n.valor}</div>
-            <div class="mt-1 text-sm text-neutral-600">{n.texto}</div>
+    <!-- HERO -->
+    <section class="relative bg-[#141414] text-white">
+      <div class="pointer-events-none absolute -top-40 -right-40 h-[520px] w-[520px] rounded-full bg-[#EB5E29] opacity-30 blur-[120px]"></div>
+      <div class="pointer-events-none absolute -bottom-52 -left-32 h-[420px] w-[420px] rounded-full bg-[#EB5E29] opacity-20 blur-[120px]"></div>
+      <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-[1.25fr_1fr] md:py-28">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/80">
+            <span class="h-2 w-2 rounded-full bg-[#EB5E29] animate-pulse"></span>
+            Temporada alta: diciembre a febrero
+          </span>
+          <h1 class="mt-6 text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl">
+            Tu marca, donde los estudiantes de <span class="text-[#EB5E29]">diseño</span> deciden.
+          </h1>
+          <p class="mt-6 max-w-xl text-lg text-white/70">
+            Muy es la app que usan miles de estudiantes de FADU para elegir cátedra, organizar la cursada y buscar su primer trabajo. Aparecé justo ahí.
+          </p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href={contacto("Quiero publicitar en Muy")} class="inline-flex items-center justify-center rounded-2xl bg-[#EB5E29] px-7 py-4 text-sm font-semibold text-white shadow-[0_10px_40px_-10px_rgba(235,94,41,0.8)] transition hover:-translate-y-0.5">Quiero publicitar</a>
+            <a href="#planes" class="inline-flex items-center justify-center rounded-2xl border border-white/20 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/5">Ver planes y precios</a>
           </div>
-        ))}
-      </div>
-    </section>
+        </div>
 
-    <section class="pb-14">
-      <div class="mx-auto max-w-6xl px-6 grid gap-6 md:grid-cols-2">
-        <div class="rounded-2xl border border-neutral-200 p-6">
-          <h2 class="text-lg font-semibold text-neutral-900">Estudiantes activos por mes</h2>
-          <p class="mt-1 text-xs text-neutral-500">App de Muy, diciembre 2025 a noviembre 2026</p>
-          <div class="mt-6 flex h-48 items-end gap-2">
-            {activos.map((a) => (
-              <div class="flex flex-1 flex-col items-center justify-end h-full gap-1">
-                <span class="text-[10px] text-neutral-500">{a.v.toLocaleString("es-AR")}</span>
-                <div class="w-full rounded-t-md bg-[#EB5E29]" style={`height:${Math.round((a.v / maxActivos) * 100)}%`}></div>
-                <span class="text-[11px] text-neutral-600">{a.mes}</span>
+        <!-- Mockup de la app con tu marca -->
+        <div class="relative mx-auto w-[280px]">
+          <div class="rotate-[4deg] rounded-[2.5rem] border border-white/10 bg-[#1f1f1f] p-3 shadow-2xl">
+            <div class="rounded-[2rem] bg-[#faf7f5] p-4 text-neutral-900">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-neutral-500"><span>Muy</span><span>Cursando</span></div>
+              <div class="mt-3 rounded-2xl bg-white p-3 shadow-sm">
+                <div class="text-xs text-neutral-500">Morfología I</div>
+                <div class="mt-1 text-sm font-semibold">46 cursando con vos</div>
+                <div class="mt-2 h-1.5 rounded-full bg-neutral-100"><div class="h-1.5 w-2/3 rounded-full bg-[#EB5E29]"></div></div>
               </div>
-            ))}
-          </div>
-        </div>
-        <div class="rounded-2xl border border-neutral-200 p-6">
-          <h2 class="text-lg font-semibold text-neutral-900">Opiniones por facultad</h2>
-          <p class="mt-1 text-xs text-neutral-500">{totalOpiniones.toLocaleString("es-AR")} opiniones de cátedras cargadas por estudiantes</p>
-          <div class="mt-6 space-y-3">
-            {porFacultad.map((x) => (
-              <div>
-                <div class="flex justify-between text-sm text-neutral-700"><span>{x.f}</span><span>{Math.round((x.v / totalOpiniones) * 100)}%</span></div>
-                <div class="mt-1 h-2 w-full rounded-full bg-neutral-100"><div class="h-2 rounded-full bg-[#EB5E29]" style={`width:${Math.max(1, Math.round((x.v / totalOpiniones) * 100))}%`}></div></div>
+              <div class="mt-3 rounded-2xl bg-gradient-to-br from-[#EB5E29] to-[#ff8a5c] p-4 text-white shadow-md">
+                <div class="text-[10px] font-semibold uppercase tracking-widest opacity-80">Patrocinado</div>
+                <div class="mt-1 text-base font-bold leading-tight">Tu marca acá</div>
+                <div class="mt-1 text-xs opacity-90">10% off para estudiantes de FADU</div>
+                <div class="mt-3 inline-block rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#EB5E29]">Ver más</div>
               </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-neutral-50 py-14">
-      <div class="mx-auto max-w-6xl px-6">
-        <h2 class="text-2xl font-bold text-neutral-900">Para quién es</h2>
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {paraQuien.map((p) => (
-            <div class="rounded-2xl border border-neutral-200 bg-white p-5">
-              <div class="font-semibold text-neutral-900">{p.t}</div>
-              <p class="mt-2 text-sm text-neutral-600">{p.d}</p>
+              <div class="mt-3 rounded-2xl bg-white p-3 shadow-sm">
+                <div class="text-xs text-neutral-500">Ofertas para vos</div>
+                <div class="mt-1 text-sm font-semibold">Diseñador/a Jr. · Destacada</div>
+              </div>
             </div>
+          </div>
+          <div class="absolute -left-10 top-10 rotate-[-6deg] rounded-2xl bg-white px-4 py-3 text-neutral-900 shadow-xl">
+            <div class="text-2xl font-bold">+16.000</div><div class="text-[11px] text-neutral-500">estudiantes registrados</div>
+          </div>
+          <div class="absolute -right-8 bottom-12 rotate-[5deg] rounded-2xl bg-white px-4 py-3 text-neutral-900 shadow-xl">
+            <div class="text-2xl font-bold">8 de 10</div><div class="text-[11px] text-neutral-500">son de diseño y arquitectura</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marquee de materias -->
+      <div class="relative border-t border-white/10 py-4">
+        <div class="marquee flex w-max gap-8 whitespace-nowrap text-sm text-white/50">
+          {[...materias, ...materias].map((m) => (<span>{m} <span class="text-[#EB5E29]">✦</span></span>))}
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO: por qué Muy -->
+    <section class="py-20">
+      <div class="mx-auto max-w-6xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-widest text-[#EB5E29]">Por qué Muy</p>
+        <h2 class="mt-3 max-w-2xl text-4xl font-bold tracking-tight text-neutral-900">No es un público cualquiera. Es el estudiante de diseño, en el momento en que decide.</h2>
+
+        <div class="mt-12 grid gap-4 md:grid-cols-6">
+          <div class="rounded-3xl bg-[#141414] p-7 text-white md:col-span-4">
+            <div class="flex items-baseline justify-between">
+              <h3 class="text-lg font-semibold">Estudiantes activos por mes</h3>
+              <span class="text-xs text-white/50">dic 2025 – nov 2026</span>
+            </div>
+            <div class="mt-8 flex h-44 items-end gap-2">
+              {activos.map((a) => (
+                <div class="flex h-full flex-1 flex-col items-center justify-end gap-2">
+                  <div class={`w-full rounded-t-lg ${a.v === maxActivos ? "bg-[#EB5E29]" : "bg-white/20"}`} style={`height:${Math.round((a.v / maxActivos) * 100)}%`}></div>
+                  <span class="text-[11px] text-white/50">{a.mes}</span>
+                </div>
+              ))}
+            </div>
+            <p class="mt-5 text-sm text-white/60">Pico en enero: <span class="font-semibold text-white">2.243 estudiantes</span> en un solo mes.</p>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-3xl bg-[#EB5E29] p-7 text-white md:col-span-2">
+            <div class="text-sm font-semibold uppercase tracking-widest opacity-80">FADU</div>
+            <div>
+              <div class="text-7xl font-bold leading-none">84%</div>
+              <p class="mt-3 text-sm opacity-90">de las opiniones de Muy son de estudiantes de diseño y arquitectura.</p>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-neutral-200 p-7 md:col-span-2">
+            <div class="text-5xl font-bold text-neutral-900">+5.000</div>
+            <p class="mt-2 text-sm text-neutral-600">opiniones de cátedras escritas por los propios estudiantes.</p>
+          </div>
+          <div class="rounded-3xl border border-neutral-200 p-7 md:col-span-2">
+            <div class="text-5xl font-bold text-neutral-900">+600</div>
+            <p class="mt-2 text-sm text-neutral-600">ofertas laborales publicadas para estudiantes.</p>
+          </div>
+          <div class="rounded-3xl border border-neutral-200 p-7 md:col-span-2">
+            <div class="text-5xl font-bold text-neutral-900">13</div>
+            <p class="mt-2 text-sm text-neutral-600">facultades de la UBA, con FADU a la cabeza.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOCES -->
+    <section class="bg-[#faf7f5] py-20">
+      <div class="mx-auto max-w-6xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-widest text-[#EB5E29]">Así hablan en Muy</p>
+        <h2 class="mt-3 max-w-2xl text-4xl font-bold tracking-tight text-neutral-900">Una comunidad que escribe, opina y se recomienda.</h2>
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          {voces.map((v) => (
+            <figure class="rounded-3xl bg-white p-7 shadow-sm">
+              <blockquote class="text-lg leading-snug text-neutral-800">“{v.t}”</blockquote>
+              <figcaption class="mt-5 text-xs font-semibold uppercase tracking-widest text-neutral-400">Opinión sobre {v.m}</figcaption>
+            </figure>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="py-14">
+    <!-- CANALES -->
+    <section class="py-20">
       <div class="mx-auto max-w-6xl px-6">
-        <h2 class="text-2xl font-bold text-neutral-900">Un mensaje, cuatro canales</h2>
-        <p class="mt-2 max-w-2xl text-neutral-600">Tu marca no aparece en un solo lugar: la combinamos en la app, el mail, la web y las redes para que el estudiante la vea varias veces.</p>
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {canales.map((c) => (
-            <div class="rounded-2xl border border-neutral-200 p-5">
-              <div class="text-xs font-semibold uppercase tracking-widest text-neutral-500">{c.t}</div>
-              <div class="mt-3 text-2xl font-bold text-neutral-900">{c.n}</div>
-              <p class="mt-1 text-sm text-neutral-600">{c.d}</p>
-            </div>
-          ))}
+        <p class="text-sm font-semibold uppercase tracking-widest text-[#EB5E29]">Un mensaje, cuatro canales</p>
+        <h2 class="mt-3 max-w-2xl text-4xl font-bold tracking-tight text-neutral-900">Te ven en la app, en el mail, en Google y en Instagram.</h2>
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-3xl border border-neutral-200 p-6"><div class="text-3xl">📱</div><div class="mt-4 font-semibold">App</div><p class="mt-1 text-sm text-neutral-600">Banner donde los estudiantes eligen cátedra y miran ofertas.</p></div>
+          <div class="rounded-3xl border border-neutral-200 p-6"><div class="text-3xl">✉️</div><div class="mt-4 font-semibold">Mail</div><p class="mt-1 text-sm text-neutral-600">A +16.000 estudiantes, segmentado por facultad y carrera.</p></div>
+          <div class="rounded-3xl border border-neutral-200 p-6"><div class="text-3xl">🔎</div><div class="mt-4 font-semibold">Web y blog</div><p class="mt-1 text-sm text-neutral-600">Notas que quedan en Google y siguen trayendo visitas.</p></div>
+          <div class="rounded-3xl border border-neutral-200 p-6"><div class="text-3xl">✨</div><div class="mt-4 font-semibold">Instagram</div><p class="mt-1 text-sm text-neutral-600">Posts y stories con el tono de Muy, no publicidad fría.</p></div>
         </div>
       </div>
     </section>
 
-    <section id="formatos" class="bg-neutral-50 py-14">
-      <div class="mx-auto max-w-6xl px-6">
-        <h2 class="text-2xl font-bold text-neutral-900">Planes</h2>
-        <p class="mt-2 text-neutral-600">Elegí el que se ajuste a lo que buscás. Todos incluyen diseño de las piezas y reporte de resultados.</p>
-        <div class="mt-8 grid gap-6 lg:grid-cols-3">
+    <!-- PLANES -->
+    <section id="planes" class="relative bg-[#141414] py-24 text-white">
+      <div class="pointer-events-none absolute left-1/2 top-0 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-[#EB5E29] opacity-20 blur-[140px]"></div>
+      <div class="relative mx-auto max-w-6xl px-6">
+        <div class="text-center">
+          <p class="text-sm font-semibold uppercase tracking-widest text-[#EB5E29]">Planes</p>
+          <h2 class="mt-3 text-4xl font-bold tracking-tight md:text-5xl">Elegí cómo aparecer</h2>
+          <p class="mt-3 text-white/60">Precios finales en pesos. Todos incluyen diseño y reporte de resultados.</p>
+        </div>
+        <div class="mt-14 grid gap-6 lg:grid-cols-3">
           {planes.map((p) => (
-            <div class={`relative flex flex-col rounded-2xl bg-white p-7 ${p.destacado ? "border-2 border-[#EB5E29] shadow-lg" : "border border-neutral-200"}`}>
-              {p.destacado && <span class="absolute -top-3 left-7 rounded-full bg-[#EB5E29] px-3 py-1 text-xs font-semibold text-white">El más elegido</span>}
-              <h3 class="text-lg font-semibold text-neutral-900">{p.nombre}</h3>
-              <p class="mt-1 text-sm text-neutral-500">{p.para}</p>
-              <div class="mt-5 flex items-baseline gap-2">
-                <span class="text-4xl font-bold text-neutral-900">{p.precio}</span>
-                <span class="text-sm text-neutral-500">{p.sub}</span>
+            <div class={`relative flex flex-col rounded-3xl p-8 ${p.destacado ? "bg-white text-neutral-900 lg:-translate-y-4 shadow-[0_30px_80px_-20px_rgba(235,94,41,0.6)]" : "border border-white/10 bg-white/5"}`}>
+              {p.destacado && <span class="absolute -top-3 left-8 rounded-full bg-[#EB5E29] px-3 py-1 text-xs font-semibold text-white">🔥 El más elegido</span>}
+              <h3 class="text-xl font-semibold">{p.nombre}</h3>
+              <p class={`mt-2 text-sm ${p.destacado ? "text-neutral-500" : "text-white/60"}`}>{p.para}</p>
+              <div class="mt-6 flex items-baseline gap-2">
+                <span class="text-5xl font-bold tracking-tight">{p.precio}</span>
               </div>
-              <ul class="mt-6 flex-1 space-y-3 text-sm text-neutral-700">
+              <span class={`mt-1 text-sm ${p.destacado ? "text-neutral-500" : "text-white/50"}`}>{p.sub}</span>
+              <ul class="mt-7 flex-1 space-y-3 text-sm">
                 {p.incluye.map((i) => (
-                  <li class="flex gap-2"><span class="mt-0.5 font-bold text-[#EB5E29]">✓</span><span>{i}</span></li>
+                  <li class="flex gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EB5E29] text-[11px] font-bold text-white">✓</span><span class={p.destacado ? "text-neutral-700" : "text-white/80"}>{i}</span></li>
                 ))}
               </ul>
-              <a href={contacto(p.asunto)} class={`mt-7 inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold transition ${p.destacado ? "bg-[#EB5E29] text-white hover:opacity-90" : "border border-neutral-300 text-neutral-900 hover:border-[#EB5E29] hover:text-[#EB5E29]"}`}>Quiero este plan</a>
+              <a href={contacto(p.asunto)} class={`mt-8 inline-flex items-center justify-center rounded-2xl px-5 py-4 text-sm font-semibold transition hover:-translate-y-0.5 ${p.destacado ? "bg-[#EB5E29] text-white" : "bg-white text-neutral-900"}`}>{p.cta}</a>
             </div>
           ))}
         </div>
 
-        <h3 class="mt-14 text-lg font-semibold text-neutral-900">También por separado</h3>
-        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {sueltos.map((s) => (
-            <a href={contacto(s.asunto)} class="group flex flex-col rounded-2xl border border-neutral-200 bg-white p-5 transition hover:border-[#EB5E29]">
-              <div class="flex items-baseline justify-between gap-3">
-                <span class="font-semibold text-neutral-900">{s.nombre}</span>
-                <span class="shrink-0 font-bold text-[#EB5E29]">{s.precio}</span>
-              </div>
-              <p class="mt-2 text-sm text-neutral-600">{s.detalle}</p>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="py-14">
-      <div class="mx-auto max-w-6xl px-6">
-        <h2 class="text-2xl font-bold text-neutral-900">Cómo funciona</h2>
-        <div class="mt-8 grid gap-6 md:grid-cols-3">
-          {pasos.map((p) => (
-            <div class="rounded-2xl border border-neutral-200 bg-white p-6">
-              <div class="flex h-9 w-9 items-center justify-center rounded-full bg-[#EB5E29] text-sm font-bold text-white">{p.n}</div>
-              <div class="mt-4 font-semibold text-neutral-900">{p.t}</div>
-              <p class="mt-2 text-sm text-neutral-600">{p.d}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="py-14">
-      <div class="mx-auto max-w-6xl px-6">
-        <h2 class="text-2xl font-bold text-neutral-900">Cuándo conviene aparecer</h2>
-        <div class="mt-6 grid gap-6 md:grid-cols-3 text-sm text-neutral-600">
-          <div class="rounded-2xl border border-neutral-200 p-6"><div class="font-semibold text-neutral-900">Diciembre a febrero</div><p class="mt-2">Finales e inscripciones: es cuando más estudiantes usan la app.</p></div>
-          <div class="rounded-2xl border border-neutral-200 p-6"><div class="font-semibold text-neutral-900">Julio y agosto</div><p class="mt-2">Finales de invierno y arranque del segundo cuatrimestre.</p></div>
-          <div class="rounded-2xl border border-neutral-200 p-6"><div class="font-semibold text-neutral-900">Noviembre</div><p class="mt-2">Cierre de cursada: buen momento para pasantías de verano.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="pb-16">
-      <div class="mx-auto max-w-6xl px-6">
-        <div class="rounded-3xl bg-neutral-900 px-8 py-12 text-white md:flex md:items-center md:justify-between md:gap-8">
-          <div>
-            <h2 class="text-2xl font-bold md:text-3xl">La temporada alta ya empezó</h2>
-            <p class="mt-2 text-neutral-300">Escribinos y te contamos qué formato le sirve a tu marca.</p>
+        <div class="mt-16">
+          <h3 class="text-center text-lg font-semibold text-white/80">O armalo a tu medida</h3>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {sueltos.map((s) => (
+              <a href={contacto(s.asunto)} class="group rounded-3xl border border-white/10 bg-white/5 p-6 transition hover:border-[#EB5E29]">
+                <div class="font-semibold">{s.nombre}</div>
+                <div class="mt-2 text-2xl font-bold text-[#EB5E29]">{s.precio}</div>
+                <p class="mt-2 text-sm text-white/60">{s.detalle}</p>
+              </a>
+            ))}
           </div>
-          <a href={contacto("Quiero publicitar en Muy")} class="mt-6 inline-flex shrink-0 items-center justify-center rounded-xl bg-[#EB5E29] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90 md:mt-0">Quiero publicitar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="py-20">
+      <div class="mx-auto max-w-6xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-widest text-[#EB5E29]">Cómo funciona</p>
+        <h2 class="mt-3 text-4xl font-bold tracking-tight text-neutral-900">En 48 horas estás adentro.</h2>
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <div><div class="text-6xl font-bold text-[#EB5E29]/20">01</div><div class="mt-2 text-lg font-semibold">Nos escribís</div><p class="mt-1 text-sm text-neutral-600">Contanos qué querés comunicar y a quién.</p></div>
+          <div><div class="text-6xl font-bold text-[#EB5E29]/20">02</div><div class="mt-2 text-lg font-semibold">Diseñamos</div><p class="mt-1 text-sm text-neutral-600">Armamos las piezas con el tono de Muy y las aprobás.</p></div>
+          <div><div class="text-6xl font-bold text-[#EB5E29]/20">03</div><div class="mt-2 text-lg font-semibold">Sale y medimos</div><p class="mt-1 text-sm text-neutral-600">Publicamos y te mandamos cuántos la vieron y tocaron.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="bg-[#faf7f5] py-20">
+      <div class="mx-auto max-w-3xl px-6">
+        <h2 class="text-3xl font-bold tracking-tight text-neutral-900">Preguntas frecuentes</h2>
+        <div class="mt-8 divide-y divide-neutral-200">
+          {faqs.map((f) => (
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-neutral-900">{f.q}<span class="text-[#EB5E29] transition group-open:rotate-45">+</span></summary>
+              <p class="mt-3 text-neutral-600">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="py-20">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="relative overflow-hidden rounded-[2.5rem] bg-[#EB5E29] px-8 py-16 text-center text-white md:px-16">
+          <div class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/20 blur-3xl"></div>
+          <h2 class="relative text-4xl font-bold tracking-tight md:text-5xl">Que te conozcan antes de que arranque la cursada.</h2>
+          <p class="relative mx-auto mt-4 max-w-xl text-white/90">Los lugares de la temporada alta son limitados. Escribinos y te armamos una propuesta en el día.</p>
+          <a href={contacto("Quiero publicitar en Muy")} class="relative mt-8 inline-flex items-center justify-center rounded-2xl bg-[#141414] px-8 py-4 text-sm font-semibold text-white transition hover:-translate-y-0.5">Quiero publicitar</a>
         </div>
       </div>
     </section>
   </main>
 </Layout>
+
+<style>
+  .marquee { animation: marquee 40s linear infinite; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+</style>
