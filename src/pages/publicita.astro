@@ -8,7 +8,7 @@ const formatos = [
   {
     nombre: "Aviso laboral destacado",
     precio: "USD 40",
-    detalle: "Tu búsqueda fijada arriba en Ofertas y difundida entre los estudiantes de la carrera que buscás. Ideal para pasantías y perfiles junior.",
+    detalle: "Tu búsqueda fijada arriba en Ofertas, donde la ven los estudiantes de la carrera que buscás. Ideal para pasantías y perfiles junior.",
     asunto: "Quiero destacar una búsqueda en Muy",
   },
   {
@@ -26,10 +26,27 @@ const formatos = [
   {
     nombre: "Patrocinio de temporada",
     precio: "A consultar",
-    detalle: "Presencia destacada en el arranque de cursada (febrero y marzo), cuando los estudiantes eligen cátedra. Incluye banner, nota en el blog y difusión.",
+    detalle: "Presencia destacada en la temporada alta (diciembre a febrero), cuando más estudiantes usan la app y eligen cátedra. Incluye banner y nota en el blog.",
     asunto: "Quiero patrocinar el arranque de cursada en Muy",
   },
 ];
+
+// Usuarios activos por mes en la app (Amplitude, dic 2025 a nov 2026)
+const activos = [
+  { mes: "Dic", v: 1834 }, { mes: "Ene", v: 2243 }, { mes: "Feb", v: 1666 },
+  { mes: "Mar", v: 991 }, { mes: "Abr", v: 1315 }, { mes: "May", v: 770 },
+  { mes: "Jun", v: 841 }, { mes: "Jul", v: 1204 }, { mes: "Ago", v: 1300 },
+  { mes: "Sep", v: 673 }, { mes: "Oct", v: 677 }, { mes: "Nov", v: 1358 },
+];
+const maxActivos = Math.max(...activos.map((a) => a.v));
+
+// Opiniones por facultad (base de opiniones de Muy, 5.181 opiniones)
+const porFacultad = [
+  { f: "FADU", v: 4327 }, { f: "Agronomía", v: 233 }, { f: "Derecho", v: 154 },
+  { f: "Medicina", v: 124 }, { f: "Económicas", v: 97 }, { f: "Filosofía y Letras", v: 91 },
+  { f: "Otras", v: 155 },
+];
+const totalOpiniones = porFacultad.reduce((a, b) => a + b.v, 0);
 
 const numeros = [
   { valor: "+16.000", texto: "estudiantes registrados" },
@@ -65,6 +82,36 @@ const numeros = [
       </div>
     </section>
 
+    <section class="pb-14">
+      <div class="mx-auto max-w-6xl px-6 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-neutral-200 p-6">
+          <h2 class="text-lg font-semibold text-neutral-900">Estudiantes activos por mes</h2>
+          <p class="mt-1 text-xs text-neutral-500">App de Muy, diciembre 2025 a noviembre 2026</p>
+          <div class="mt-6 flex h-48 items-end gap-2">
+            {activos.map((a) => (
+              <div class="flex flex-1 flex-col items-center justify-end h-full gap-1">
+                <span class="text-[10px] text-neutral-500">{a.v.toLocaleString("es-AR")}</span>
+                <div class="w-full rounded-t-md bg-[#EB5E29]" style={`height:${Math.round((a.v / maxActivos) * 100)}%`}></div>
+                <span class="text-[11px] text-neutral-600">{a.mes}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="rounded-2xl border border-neutral-200 p-6">
+          <h2 class="text-lg font-semibold text-neutral-900">Opiniones por facultad</h2>
+          <p class="mt-1 text-xs text-neutral-500">{totalOpiniones.toLocaleString("es-AR")} opiniones de cátedras cargadas por estudiantes</p>
+          <div class="mt-6 space-y-3">
+            {porFacultad.map((x) => (
+              <div>
+                <div class="flex justify-between text-sm text-neutral-700"><span>{x.f}</span><span>{Math.round((x.v / totalOpiniones) * 100)}%</span></div>
+                <div class="mt-1 h-2 w-full rounded-full bg-neutral-100"><div class="h-2 rounded-full bg-[#EB5E29]" style={`width:${Math.max(1, Math.round((x.v / totalOpiniones) * 100))}%`}></div></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="bg-neutral-50 py-14">
       <div class="mx-auto max-w-6xl px-6">
         <h2 class="text-2xl font-bold text-neutral-900">Formatos y precios</h2>
@@ -87,7 +134,7 @@ const numeros = [
       <div class="mx-auto max-w-6xl px-6">
         <h2 class="text-2xl font-bold text-neutral-900">Cuándo conviene aparecer</h2>
         <div class="mt-6 grid gap-6 md:grid-cols-3 text-sm text-neutral-600">
-          <div class="rounded-2xl border border-neutral-200 p-6"><div class="font-semibold text-neutral-900">Febrero y marzo</div><p class="mt-2">Arranque de cursada: es cuando más estudiantes entran a elegir cátedra.</p></div>
+          <div class="rounded-2xl border border-neutral-200 p-6"><div class="font-semibold text-neutral-900">Diciembre a febrero</div><p class="mt-2">Finales e inscripciones: es cuando más estudiantes usan la app.</p></div>
           <div class="rounded-2xl border border-neutral-200 p-6"><div class="font-semibold text-neutral-900">Julio y agosto</div><p class="mt-2">Finales de invierno y arranque del segundo cuatrimestre.</p></div>
           <div class="rounded-2xl border border-neutral-200 p-6"><div class="font-semibold text-neutral-900">Noviembre</div><p class="mt-2">Cierre de cursada: buen momento para pasantías de verano.</p></div>
         </div>
