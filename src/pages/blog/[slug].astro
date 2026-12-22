@@ -51,11 +51,26 @@ function previewText(input: string | null | undefined, max = 180): string {
   return input.length > max ? `${input.slice(0, max)}…` : input;
 }
 
-const seoTitle = post.seo_title || `${post.title} — Muy App`;
-const seoDesc =
-  post.seo_description ||
-  post.excerpt ||
-  previewText(post.content?.replace(/[#*_`>\-]/g, ""), 155);
+// Fallback title: add year if the post title doesn't already have one.
+// CTR win — "Veterinaria UBA" vs "Veterinaria UBA 2027: guía completa"
+const CURRENT_YEAR = new Date().getFullYear() + 1; // próxima camada
+function buildFallbackTitle(baseTitle: string): string {
+  const hasYear = /\b20\d{2}\b/.test(baseTitle);
+  const titleWithYear = hasYear ? baseTitle : `${baseTitle} ${CURRENT_YEAR}`;
+  return `${titleWithYear} | Muy App`;
+}
+const seoTitle = post.seo_title || buildFallbackTitle(post.title);
+
+// Fallback description: lead-in that promises what's in the post + call to action.
+function buildFallbackDesc(p: typeof post): string {
+  const base = p.excerpt || previewText(p.content?.replace(/[#*_`>\-]/g, ""), 120);
+  const clean = base.replace(/\s+/g, " ").trim();
+  if (!clean) return `${p.title}. Guía completa, actualizada, hecha por estudiantes de la UBA.`;
+  const suffix = clean.length < 110 ? " Guía actualizada con opiniones reales." : "";
+  const combined = (clean + suffix).slice(0, 155).trim();
+  return combined.endsWith("…") ? combined : combined + (combined.length === 155 ? "…" : "");
+}
+const seoDesc = post.seo_description || buildFallbackDesc(post);
 
 const shareUrl = `https://muyapp.com/blog/${post.slug}`;
 const shareText = encodeURIComponent(`${post.title} — Muy App`);

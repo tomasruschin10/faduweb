@@ -78,8 +78,8 @@ function preview(input: string | null | undefined, max = 160): string {
 ---
 
 <Layout
-  title={`Plan de estudios ${career.name}${facultySlug ? ` — ${facultySlug.shortName}` : ""} — Muy App`}
-  description={`Plan de estudios completo de ${career.name}${facultySlug ? ` (${facultySlug.shortName} UBA)` : ""}. Materias, opiniones de cátedras y recursos para estudiantes.`}
+  title={`${career.name} UBA 2027 — Plan de estudios, materias y cátedras | Muy App`}
+  description={`Todo sobre ${career.name}${facultySlug ? ` en ${facultySlug.shortName} UBA` : " en la UBA"}: plan de estudios, materias año por año, opiniones reales de cátedras y recursos para arrancar.`}
   url={canonicalUrl}
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
