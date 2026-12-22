@@ -1,0 +1,139 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/recursar-materia-uba";
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué significa recursar una materia en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es cursar de nuevo una materia que ya cursaste y no pudiste aprobar: porque desaprobaste la cursada, perdiste la regularidad o no aprobaste el final en las oportunidades permitidas. En la segunda cursada tenés las mismas obligaciones: parciales, trabajos prácticos y presentismo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuántas veces se puede recursar una materia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende de cada facultad y de la reglamentación vigente. En general podés recursar una materia hasta 2 veces (3 cursadas totales) antes de que te la 'borren' y tengas que volver a solicitar permiso. Chequeá el reglamento de tu facultad porque hay excepciones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Al recursar se guardan los parciales que aprobé antes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, en general no. Al recursar arrancás de cero: tenés que rendir todos los parciales y hacer todos los trabajos prácticos de nuevo. Algunas cátedras muy puntuales permiten revalidar un parcial aprobado si recursás con la misma cátedra, pero es excepción."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo cambiar de cátedra al recursar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, y es muy recomendable si la cátedra anterior no te resultó. Al recursar elegís cátedra como cualquier inscripción: fijate en las opiniones de estudiantes qué cátedra tiene mejor cursada y se adapta más a tu forma de estudiar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se puede recursar y rendir libre al mismo tiempo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende de la facultad. En la mayoría no: si estás cursando no te podés anotar libre en esa misma materia. Pero algunas facultades sí permiten inscribirse a una mesa libre en el mismo cuatrimestre que estás recursando. Chequeá con alumnado."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="Recursar materia UBA 2027: cómo funciona, cuántas veces y qué pasa"
+  description="Guía completa para recursar materias en la UBA: cuántas veces podés, si se guardan parciales, cómo cambiar de cátedra y qué hacer si ya recursaste varias veces."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía UBA 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Recursar una materia en la UBA
+        </h1>
+        <p class="mt-5 text-lg text-neutral-700">
+          Si estás por recursar una materia, no sos el único — pasa muchísimo. Te contamos cómo encarar la segunda
+          cursada, cuántas veces se puede recursar, qué hacer con la cátedra y cómo no repetir los mismos errores.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">¿Cuándo tenés que recursar?</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">Tres situaciones típicas te obligan a recursar una materia:</p>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>No aprobaste la cursada:</strong> por no alcanzar el promedio mínimo, no llegar al presentismo exigido o no cumplir con TPs obligatorios.</li>
+            <li><strong>Perdiste la regularidad:</strong> aprobaste la cursada pero pasaron más años (en general 2 o 3) sin rendir el final, y la regularidad caducó.</li>
+            <li><strong>Agotaste las chances de final:</strong> fuiste a rendir 3 o 4 veces y no aprobaste el final, así que te borraron la cursada.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Cuántas veces se puede recursar</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">
+            El reglamento general de la UBA permite cursar una misma materia <strong>hasta 3 veces</strong> (la cursada original + 2 recursadas).
+            Después, tenés que pedir autorización especial para una tercera recursada, que se evalúa caso por caso y generalmente
+            implica justificar por qué venís recursando. Cada facultad puede tener su propio límite.
+          </p>
+          <p class="mt-3 text-neutral-700">
+            Si estás recursando por tercera vez, lo mejor es ir al departamento de alumnos y consultar cómo tramitar la excepción
+            antes de inscribirte.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Consejos para que la recursada te salga</h2>
+          <ol class="mt-4 list-decimal pl-6 space-y-3 text-neutral-700">
+            <li><strong>Cambiá de cátedra si algo no te funcionó.</strong> La cátedra influye muchísimo en cómo se enseña, qué te toman y cómo evalúan. Revisá opiniones antes de reinscribirte.</li>
+            <li><strong>Hablá con el ayudante o adjunto desde el día 1</strong> y contale que estás recursando. Suelen tener más predisposición a ayudarte a entender dónde se te complicó la primera vez.</li>
+            <li><strong>Hacé el programa desde el principio</strong>, aunque creas que ya sabés algunos temas. Los enfoques entre cátedras y cuatrimestres cambian.</li>
+            <li><strong>Formá un grupo de estudio.</strong> Recursar solo/a es más duro. Compartí dudas, repasá en voz alta, armá resúmenes juntos.</li>
+            <li><strong>No dejes para el final los TP ni los parciales.</strong> Si recursás es porque algo pasó: no repitas el mismo patrón.</li>
+          </ol>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">Elegí bien la cátedra antes de recursar</h2>
+          <p class="mt-2 text-neutral-700">
+            En Muy App tenés opiniones reales de miles de estudiantes UBA sobre cada cátedra: cómo cursan, qué nivel de
+            exigencia tienen, cómo toman los parciales y qué piden para aprobar.
+          </p>
+          <a href="/download" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">
+            Descargar Muy App →
+          </a>
+        </div>
+
+        <!-- Interlinking -->
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más guías UBA</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/cbc" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">CBC UBA →</a>
+            <a href="/final-libre-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Final libre UBA →</a>
+            <a href="/como-anotarse-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo anotarse →</a>
+            <a href="/inscripcion-uba-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Inscripción 2027 →</a>
+            <a href="/materias-faciles-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Materias fáciles →</a>
+            <a href="/siu-fadu" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">SIU-Guaraní →</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</Layout>
