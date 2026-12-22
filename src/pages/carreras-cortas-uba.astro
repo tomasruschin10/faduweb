@@ -1,0 +1,149 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/carreras-cortas-uba";
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué carreras cortas ofrece la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La UBA ofrece varias carreras cortas (de 2 a 4 años): tecnicaturas universitarias, profesorados y carreras de pregrado. Las más buscadas son Tecnicatura en Química, Técnico en Óptica, Técnico en Instrumentación Quirúrgica, Traductorado Público, Profesorado en Educación Media y algunas tecnicaturas de FADU."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuál es la carrera más corta de la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Las carreras más cortas de la UBA son las tecnicaturas universitarias, que duran entre 2 y 3 años, dependiendo de la dedicación. Algunas certificaciones y diplomaturas pueden ser aún más cortas, pero no son títulos de grado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Las carreras cortas de la UBA sirven para seguir una licenciatura?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. La mayoría de las tecnicaturas permiten continuar con una licenciatura equivalente y aprovechar las materias cursadas. Ej: Técnico en Óptica → Licenciatura en Óptica. El tiempo que sumás para completar la licenciatura es menor que empezar de cero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Las carreras cortas tienen buena salida laboral?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende de la carrera, pero muchas tienen muy buena salida: Instrumentación Quirúrgica, Óptica y Traductorado tienen demanda alta. Las tecnicaturas te permiten insertarte laboralmente antes y después seguir estudiando una licenciatura."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="Carreras cortas UBA 2027: tecnicaturas, profesorados y pregrados"
+  description="Guía de carreras cortas de la UBA: tecnicaturas, profesorados y pregrados. Cuánto duran, qué se estudia, salida laboral y cuáles son las más demandadas."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía UBA 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Carreras cortas de la UBA
+        </h1>
+        <p class="mt-5 text-lg text-neutral-700">
+          No todas las carreras de la UBA duran 5 o 6 años. Hay tecnicaturas, profesorados y pregrados de 2 a 4 años con
+          buena salida laboral. Te mostramos cuáles son y qué conviene según lo que buscás.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Tecnicaturas universitarias</h2>
+          <p class="mt-3 text-neutral-700">Duran 2 a 3 años y te dan un título que habilita a trabajar en el área. Algunas destacadas:</p>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Técnico en Óptica (Facultad de Ciencias Exactas):</strong> alta demanda en salud visual, podés seguir después la Licenciatura en Óptica.</li>
+            <li><strong>Instrumentador Quirúrgico (Medicina):</strong> clásica, con salida directa en hospitales y clínicas.</li>
+            <li><strong>Técnico en Química (Exactas):</strong> industria farmacéutica, alimentos, control de calidad.</li>
+            <li><strong>Técnico Universitario en Diseño (FADU):</strong> salida en estudios de diseño, agencias.</li>
+            <li><strong>Técnico Universitario en Interpretación de Lengua de Señas (FFyL):</strong> salida en ámbito educativo y judicial.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Profesorados</h2>
+          <p class="mt-3 text-neutral-700">
+            Duran 4 años (menos que las licenciaturas, que suelen durar 5+). Habilitan a dar clases en nivel medio.
+          </p>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li>Profesorado en Letras</li>
+            <li>Profesorado en Historia</li>
+            <li>Profesorado en Filosofía</li>
+            <li>Profesorado en Geografía</li>
+            <li>Profesorado en Ciencias de la Educación</li>
+            <li>Profesorado en Matemática</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Traductorado</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">
+            <strong>Traductorado Público</strong> (Facultad de Derecho) tiene una modalidad corta: carrera de pregrado
+            de 4 años que te habilita como traductor público oficial. Muy buena salida freelance y en estudios jurídicos.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Diplomaturas y pregrados</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">
+            Las diplomaturas son cursos cortos (6-18 meses) especializados en temas puntuales. No son títulos de grado
+            pero muchas tienen muy buena recepción laboral (sobre todo en IT, marketing digital, finanzas).
+            Las ofrece la UBA y son arancelados.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Ventajas de las carreras cortas</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li>Te insertás laboralmente antes.</li>
+            <li>Si después querés hacer una licenciatura, muchas materias te las reconocen.</li>
+            <li>Menos deserción y más terminación de carrera.</li>
+            <li>Mejor para combinar con trabajo desde el inicio.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">¿Dudás qué estudiar?</h2>
+          <p class="mt-2 text-neutral-700">
+            Si todavía estás definiendo, te dejamos nuestro quiz vocacional de 2 minutos para orientarte entre todas las
+            carreras de la UBA, incluyendo las cortas.
+          </p>
+          <a href="/que-carrera-uba" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">
+            Hacer el quiz →
+          </a>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más guías UBA</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/facultades" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Las 13 facultades UBA →</a>
+            <a href="/plan-de-estudios" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Planes de estudio →</a>
+            <a href="/como-anotarse-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo anotarse UBA →</a>
+            <a href="/uba-es-gratis" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">¿La UBA es gratis? →</a>
+            <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz carrera UBA →</a>
+            <a href="/jerga-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Diccionario UBA →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
