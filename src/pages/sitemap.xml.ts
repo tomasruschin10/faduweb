@@ -6,6 +6,7 @@ import {
   fetchAllCareers,
   fetchAllSubjects,
   fetchBlogPosts,
+  fetchCareersWithCorrelatives,
   fetchChairsForSitemap,
 } from "@/lib/ssr-api";
 
@@ -43,6 +44,7 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/descuentos`, changefreq: "weekly", priority: 0.7 },
     { loc: `${SITE}/mis-opiniones`, changefreq: "weekly", priority: 0.6 },
     { loc: `${SITE}/blog`, changefreq: "weekly", priority: 0.6 },
+    { loc: `${SITE}/plan-de-estudios`, changefreq: "weekly", priority: 0.8 },
   ];
 
   for (const f of FACULTY_SLUGS) {
@@ -97,6 +99,21 @@ export const GET: APIRoute = async () => {
         priority: 0.7,
       });
     }
+
+    // Planes de estudio por carrera — solo carreras con correlativas cargadas
+    try {
+      const planCareers = await fetchCareersWithCorrelatives();
+      for (const c of planCareers) {
+        entries.push({
+          loc: `${SITE}/plan-de-estudios/${c.id}/${slugify(c.name)}`,
+          changefreq: "monthly",
+          priority: 0.8,
+        });
+      }
+    } catch (e) {
+      console.error("[sitemap] fetchCareersWithCorrelatives failed:", e);
+    }
+
     for (const s of subjects) {
       if (!s.opinionsCount) continue;
       entries.push({

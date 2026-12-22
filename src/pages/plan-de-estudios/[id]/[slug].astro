@@ -1,0 +1,242 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import {
+  fetchCareerPublicSubjects,
+  fetchCareersWithCorrelatives,
+} from "@/lib/ssr-api";
+import { slugify } from "@/lib/faculty-slug";
+
+const { id, slug } = Astro.params as { id: string; slug: string };
+const careerId = Number(id);
+if (!careerId || isNaN(careerId)) {
+  return new Response("Carrera inválida", { status: 400 });
+}
+
+const [subjects, careers] = await Promise.all([
+  fetchCareerPublicSubjects(careerId),
+  fetchCareersWithCorrelatives(),
+]);
+
+if (!subjects || subjects.length === 0) {
+  return new Response("Carrera sin plan de estudios cargado", { status: 404 });
+}
+
+const careerInfo = careers.find((c) => c.id === careerId);
+const careerName = careerInfo?.name ?? `Carrera ${careerId}`;
+const facultyName = careerInfo?.faculty_name ?? "";
+const canonicalSlug = slugify(careerName);
+
+// Redirect 301 si el slug es incorrecto (SEO: una sola URL canónica)
+if (slug !== canonicalSlug) {
+  return Astro.redirect(`/plan-de-estudios/${careerId}/${canonicalSlug}`, 301);
+}
+
+// Agrupar materias por año (de subjectCategory.year, 1-based; null → "Sin año asignado")
+type Subj = {
+  id: number;
+  name: string;
+  points?: number | null;
+  subjectCategory?: { year?: string | null } | null;
+  subjectParent?: Array<{ subject_parent_id: number; orCorrelative?: string[] | null }>;
+};
+const rows: Subj[] = subjects as Subj[];
+
+const byYear = new Map<number, Subj[]>();
+const noYear: Subj[] = [];
+for (const s of rows) {
+  const y = parseInt((s.subjectCategory?.year ?? "") as string, 10);
+  if (isNaN(y) || y < 1 || y > 10) {
+    noYear.push(s);
+  } else {
+    if (!byYear.has(y)) byYear.set(y, []);
+    byYear.get(y)!.push(s);
+  }
+}
+const years = Array.from(byYear.keys()).sort((a, b) => a - b);
+for (const [, list] of byYear) list.sort((a, b) => a.name.localeCompare(b.name, "es"));
+noYear.sort((a, b) => a.name.localeCompare(b.name, "es"));
+
+const totalSubjects = rows.length;
+const totalCredits = rows.reduce((acc, s) => acc + (Number(s.points) || 0), 0);
+const maxYear = years.length > 0 ? Math.max(...years) : 0;
+
+// Lookup rápido id → name para mostrar correlativas con nombre
+const nameById = new Map<number, string>();
+for (const s of rows) nameById.set(s.id, s.name);
+
+const canonicalUrl = `https://muyapp.com/plan-de-estudios/${careerId}/${canonicalSlug}`;
+const titleFaculty = facultyName ? `, ${facultyName}` : "";
+const pageTitle = `Plan de estudios de ${careerName} (UBA${titleFaculty}) — materias por año | Muy App`;
+const pageDescription = `${totalSubjects} materias${totalCredits > 0 ? `, ${totalCredits} créditos` : ""}${maxYear ? `, ${maxYear} años` : ""}. Plan de estudios completo de ${careerName} en la UBA con correlativas y opiniones de cátedra.`;
+
+// JSON-LD: Course + ItemList
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Course",
+      name: `${careerName} — UBA`,
+      description: pageDescription,
+      provider: {
+        "@type": "CollegeOrUniversity",
+        name: "Universidad de Buenos Aires",
+        url: "https://www.uba.ar",
+      },
+      url: canonicalUrl,
+    },
+    {
+      "@type": "ItemList",
+      itemListElement: rows.map((s, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: `https://muyapp.com/materia/${s.id}/${slugify(s.name)}`,
+        name: s.name,
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  url={canonicalUrl}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-[#FFF6F1] to-white py-12">
+      <div class="mx-auto max-w-5xl px-6">
+        <nav class="text-xs text-neutral-500 mb-6">
+          <a href="/" class="hover:text-[#EB5E29]">Inicio</a>
+          <span class="mx-2">›</span>
+          <a href="/plan-de-estudios" class="hover:text-[#EB5E29]">Planes de estudio</a>
+          <span class="mx-2">›</span>
+          <span class="text-neutral-900">{careerName}</span>
+        </nav>
+        <h1 class="text-3xl md:text-4xl font-bold text-neutral-900">
+          Plan de estudios de {careerName}
+        </h1>
+        {facultyName && (
+          <p class="mt-2 text-neutral-500 text-sm">{facultyName} · Universidad de Buenos Aires</p>
+        )}
+
+        <div class="mt-6 flex flex-wrap gap-6 text-sm">
+          <div>
+            <div class="text-neutral-500">Materias</div>
+            <div class="text-2xl font-bold text-neutral-900">{totalSubjects}</div>
+          </div>
+          {totalCredits > 0 && (
+            <div>
+              <div class="text-neutral-500">Créditos</div>
+              <div class="text-2xl font-bold text-neutral-900">{totalCredits}</div>
+            </div>
+          )}
+          {maxYear > 0 && (
+            <div>
+              <div class="text-neutral-500">Años</div>
+              <div class="text-2xl font-bold text-neutral-900">{maxYear}</div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-10">
+      <div class="mx-auto max-w-5xl px-6 space-y-8">
+        {years.map((y) => (
+          <div>
+            <h2 class="text-xl font-bold text-neutral-900 mb-4">Año {y}</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-sm">
+                <thead class="bg-neutral-50 text-neutral-500 text-xs uppercase">
+                  <tr>
+                    <th class="text-left p-3 font-medium">Materia</th>
+                    <th class="text-left p-3 font-medium hidden md:table-cell">Correlativas</th>
+                    <th class="text-right p-3 font-medium">Créditos</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {byYear.get(y)!.map((s) => {
+                    const prereqNames: string[] = (s.subjectParent ?? [])
+                      .map((p) => nameById.get(p.subject_parent_id))
+                      .filter(Boolean) as string[];
+                    return (
+                      <tr class="border-b border-neutral-100">
+                        <td class="p-3">
+                          <a
+                            href={`/materia/${s.id}/${slugify(s.name)}`}
+                            class="font-medium text-neutral-900 hover:text-[#EB5E29]"
+                          >
+                            {s.name}
+                          </a>
+                        </td>
+                        <td class="p-3 text-neutral-500 hidden md:table-cell">
+                          {prereqNames.length === 0 ? (
+                            <span class="text-neutral-400">—</span>
+                          ) : (
+                            prereqNames.slice(0, 3).join(" · ") +
+                            (prereqNames.length > 3 ? ` (+${prereqNames.length - 3})` : "")
+                          )}
+                        </td>
+                        <td class="p-3 text-right text-neutral-700">
+                          {s.points ? s.points : "—"}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+
+        {noYear.length > 0 && (
+          <div>
+            <h2 class="text-xl font-bold text-neutral-900 mb-4">Sin año asignado</h2>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {noYear.map((s) => (
+                <li>
+                  <a
+                    href={`/materia/${s.id}/${slugify(s.name)}`}
+                    class="block rounded-lg border border-neutral-200 p-3 hover:border-[#EB5E29] text-sm"
+                  >
+                    {s.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <section class="border-t border-neutral-100 bg-neutral-50 py-12">
+      <div class="mx-auto max-w-3xl px-6 text-center">
+        <h2 class="text-xl font-bold text-neutral-900">
+          Armá tu propio plan y seguilo desde la app
+        </h2>
+        <p class="mx-auto mt-2 max-w-md text-sm text-neutral-500">
+          El planificador te arma el recorrido cuatrimestre a cuatrimestre
+          según los años que querés tardar, respetando las correlativas.
+        </p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <a
+            href={`/planificador/${careerId}`}
+            class="inline-flex items-center rounded-2xl bg-[#EB5E29] px-6 py-3 font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:bg-[#D85A30]"
+          >
+            Planificar {careerName} →
+          </a>
+          <a
+            href="/download"
+            class="inline-flex items-center rounded-2xl border border-neutral-300 bg-white px-6 py-3 font-semibold text-neutral-900 hover:border-[#EB5E29]"
+          >
+            Descargar la app
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
