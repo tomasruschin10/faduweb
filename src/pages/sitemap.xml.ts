@@ -54,6 +54,10 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/siu-fadu`, changefreq: "monthly", priority: 0.8 },
     { loc: `${SITE}/final-libre-uba`, changefreq: "monthly", priority: 0.8 },
     { loc: `${SITE}/recursar-materia-uba`, changefreq: "monthly", priority: 0.7 },
+    { loc: `${SITE}/materias-mas-dificiles-uba`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/convalidaciones-uba`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/uba-es-gratis`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/como-estudiar-uba`, changefreq: "monthly", priority: 0.7 },
   ];
 
   for (const f of FACULTY_SLUGS) {

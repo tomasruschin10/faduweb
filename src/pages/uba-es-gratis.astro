@@ -1,0 +1,149 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/uba-es-gratis";
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿La UBA es gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Las carreras de grado (licenciaturas, ingenierías, profesorados, diplomaturas universitarias, el CBC) son gratuitas para argentinos y residentes. Las carreras de posgrado (maestrías, especializaciones, doctorados) y algunos cursos de extensión son arancelados."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Los extranjeros pagan la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Desde 2024, los estudiantes extranjeros no residentes pagan una matrícula en varias carreras de la UBA. Los extranjeros con residencia permanente o temporaria siguen estudiando gratis. El monto y las excepciones dependen de cada facultad y de la normativa vigente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Hay que pagar algo por materia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. La cursada no tiene costo. Lo que sí podés tener que comprar son fotocopias, libros, instrumentos, ropa de trabajo o viajes (por ejemplo, en Medicina o Veterinaria), pero no hay cuotas por materia ni por cuatrimestre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿El CBC es gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. El Ciclo Básico Común es gratis para argentinos y residentes, igual que el resto de la carrera. Solo pagás las fotocopias de material de cada materia."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Las carreras de posgrado de la UBA son gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Maestrías, especializaciones y doctorados son arancelados en la UBA. Los costos varían mucho según la facultad y el programa. Algunas facultades ofrecen becas parciales o totales."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="¿La UBA es gratis? Carreras, CBC, extranjeros y posgrado — guía 2027"
+  description="Qué se paga y qué no en la UBA: carreras de grado gratuitas, aranceles para extranjeros, costos reales de cursar, CBC y posgrados. Todo claro."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía UBA 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          ¿La UBA es gratis?
+        </h1>
+        <p class="mt-5 text-lg text-neutral-700">
+          Respuesta corta: sí, las carreras de grado son gratis. Pero hay matices importantes según de dónde seas, qué
+          quieras estudiar y qué incluimos en "gratis". Te contamos todo.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Qué es gratis</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li>Todas las <strong>carreras de grado</strong>: licenciaturas, ingenierías, profesorados, carreras cortas universitarias.</li>
+            <li>El <strong>CBC</strong> (Ciclo Básico Común).</li>
+            <li>La <strong>inscripción a materias, parciales y finales</strong>.</li>
+            <li>El uso de las <strong>bibliotecas</strong>, aulas y laboratorios de cada facultad.</li>
+            <li>El acceso a la <strong>plataforma virtual, mails institucionales y SIU-Guaraní</strong>.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Qué no es gratis</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Posgrados:</strong> maestrías, doctorados, especializaciones.</li>
+            <li><strong>Diplomaturas</strong> y cursos de extensión.</li>
+            <li><strong>Materiales de estudio:</strong> fotocopias, libros, materiales de laboratorio, instrumentos (en Medicina, Odontología, Veterinaria y Arquitectura esto puede sumar bastante).</li>
+            <li><strong>Trámites especiales:</strong> emisión del título, legalizaciones, pedido de analítico apostillado.</li>
+            <li><strong>Equivalencias con otras universidades</strong> en algunos casos tienen un arancel administrativo.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">¿Y si sos extranjero?</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">
+            Desde 2024, por ley se habilitó a las universidades nacionales a cobrar una matrícula a estudiantes
+            extranjeros no residentes. La UBA la implementó en varias carreras. Si tenés residencia permanente o
+            temporaria en Argentina, seguís cursando gratis.
+          </p>
+          <p class="mt-3 text-neutral-700">
+            Los montos y las carreras aranceladas van cambiando. Antes de inscribirte, consultá en la facultad concreta
+            o en la página oficial de la UBA para extranjeros.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Ayudas económicas y becas</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Beca Progresar</strong>: beca nacional para estudiantes de nivel superior.</li>
+            <li><strong>Becas Sarmiento UBA:</strong> ayuda económica mensual.</li>
+            <li><strong>Becas de apuntes</strong>: para solventar fotocopias y materiales.</li>
+            <li><strong>Becas de comedor</strong>: comida gratuita o subsidiada en las facultades con comedor.</li>
+            <li><strong>Residencias universitarias</strong> para estudiantes del interior o el exterior.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">¿Vas a arrancar la UBA?</h2>
+          <p class="mt-2 text-neutral-700">
+            En Muy App encontrás todo lo que necesitás para empezar: cómo anotarte, qué carrera elegir, opiniones de
+            cátedras, planes de estudio, descuentos para estudiantes y la comunidad.
+          </p>
+          <a href="/download" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">
+            Descargar Muy App →
+          </a>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más guías UBA</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/como-anotarse-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo anotarse en la UBA →</a>
+            <a href="/inscripcion-uba-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Inscripción UBA 2027 →</a>
+            <a href="/cbc" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">CBC UBA →</a>
+            <a href="/facultades" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Todas las facultades →</a>
+            <a href="/plan-de-estudios" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Planes de estudio →</a>
+            <a href="/descuentos" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Descuentos para estudiantes →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -5,3 +5,4 @@ Disallow: /api/
 Disallow: /well-known/
 
 Sitemap: https://muyapp.com/sitemap.xml
+Sitemap: https://muyapp.com/feed.xml

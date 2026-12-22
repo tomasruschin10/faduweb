@@ -1,0 +1,150 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/como-estudiar-uba";
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuántas horas al día hay que estudiar en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende de la carrera, el cuatrimestre y las materias que cursés, pero un promedio realista es 2-4 horas diarias si cursás 3 materias, y 5-8 horas si cursás 4 o 5 o estás en etapa de parciales. En la semana de finales, la mayoría estudia entre 8 y 12 horas por día."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuál es la mejor técnica para estudiar en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No hay una sola. Lo que mejor funciona para la mayoría: ir a clase (presencial o virtual), hacer resumen propio en el día, resolver todos los TPs, practicar parciales de años anteriores y formar grupos de estudio para la etapa final. Técnica Pomodoro (bloques de 25 min + 5 min de descanso) funciona para sostener largas jornadas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Conviene ir a cursar presencial o virtual?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Presencial te da acceso directo al profe, al ayudante y a compañeros — el intercambio en vivo acelera entender temas difíciles. Virtual da flexibilidad y permite revisar grabaciones. Si tenés tiempo y trabajás cerca de la facultad, presencial gana. Si estás full-time trabajando y la cátedra ofrece grabaciones de calidad, la virtualidad es una buena opción."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se puede trabajar y estudiar en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, y muchísimos estudiantes lo hacen. La clave es cursar menos materias por cuatrimestre (2 o 3 en lugar de 5), priorizar cátedras con cursada virtual o grabada, y aprovechar las comisiones nocturnas que ofrecen varias facultades."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="Cómo estudiar en la UBA 2027: técnicas, horarios y consejos de egresados"
+  description="Guía para rendir bien en la UBA: cuántas horas estudiar, cómo organizarte, técnicas que funcionan y cómo combinar trabajo con estudio. De estudiantes para estudiantes."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía UBA 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Cómo estudiar en la UBA sin colgarte
+        </h1>
+        <p class="mt-5 text-lg text-neutral-700">
+          La UBA es grande, gratuita y exigente. Tiene materias que requieren meses de preparación y otras que se zafan
+          con buena organización. Compartimos lo que funciona para rendir bien y no abandonar cuando se complica.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Antes de arrancar un cuatrimestre</h2>
+          <ol class="mt-4 list-decimal pl-6 space-y-3 text-neutral-700">
+            <li><strong>Armá un calendario con todas las fechas clave:</strong> parciales, entregas de TP, finales. Pegalo donde lo veas.</li>
+            <li><strong>Investigá las cátedras</strong> antes de inscribirte — ver qué dicen los que ya las cursaron evita sorpresas.</li>
+            <li><strong>Calculá cuántas materias podés sostener</strong>: sumá horas de cursada + horas de estudio por semana. Si pasa de 50hs y trabajás, bajá una.</li>
+            <li><strong>Conseguí los programas oficiales</strong> desde el día 1 — ahí dice qué te van a tomar.</li>
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Durante el cuatrimestre</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>No faltes a las primeras 4 clases.</strong> Sentar la base ahorra meses de confusión.</li>
+            <li><strong>Hacé resumen propio</strong> dentro de las 24-48 horas de cada clase. Si no, se olvida.</li>
+            <li><strong>Resolvé los TPs cuando se dictan</strong>, no una semana antes del parcial.</li>
+            <li><strong>Formá un grupo de estudio chico</strong> (3-4 personas). Los más grandes se desorganizan.</li>
+            <li><strong>Usá las clases de consulta</strong> aunque sientas que molestás. Los ayudantes están para eso.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Antes de un parcial o final</h2>
+          <ol class="mt-4 list-decimal pl-6 space-y-3 text-neutral-700">
+            <li><strong>Conseguí parciales o finales anteriores</strong> de la cátedra. Los patrones se repiten.</li>
+            <li><strong>Hacé un simulacro cronometrado</strong> una semana antes. Vas a detectar dónde se te complica.</li>
+            <li><strong>Priorizá temas por peso en el examen</strong>, no por orden del programa.</li>
+            <li><strong>No estudies toda la noche anterior:</strong> dormir 6-7 horas te deja mejor que estudiar hasta las 4 am.</li>
+            <li><strong>Al rendir oral:</strong> arrancá por el tema que mejor sabés y llevá la conversación hacia donde estás fuerte.</li>
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Si trabajás y estudiás</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Cursá 2 o 3 materias por cuatrimestre</strong>, no 5. Avanzás más despacio pero sostenido.</li>
+            <li><strong>Buscá cátedras con cursada grabada</strong> o comisiones de sábado o nocturnas.</li>
+            <li><strong>Reservá mínimo un fin de semana para estudiar</strong>. Si querés todo el finde libre, cursa menos.</li>
+            <li><strong>Pedí a tu trabajo flexibilidad en semana de parciales</strong>: la mayoría de empresas en Buenos Aires lo contempla.</li>
+            <li><strong>Priorizá descanso.</strong> Si no dormís, rindes mal en el trabajo Y en la facu.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Errores que se repiten</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li>Dejar la teoría para el último mes.</li>
+            <li>No ir a clases de consulta porque "no quería molestar".</li>
+            <li>Elegir la cátedra por horario cómodo sin chequear cómo enseña.</li>
+            <li>Cursar 5 materias porque la ilusión del primer cuatrimestre.</li>
+            <li>No tener un grupo de estudio.</li>
+            <li>Memorizar sin entender. En la UBA los orales te cazan ahí.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">Elegí bien la cátedra desde el primer día</h2>
+          <p class="mt-2 text-neutral-700">
+            En Muy App tenés 25.000+ opiniones de estudiantes UBA sobre cada cátedra, con detalle de cómo enseñan, cómo
+            toman y qué nivel de exigencia tienen.
+          </p>
+          <a href="/download" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">
+            Descargar Muy App →
+          </a>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más guías UBA</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/materias-mas-dificiles-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Materias más difíciles UBA →</a>
+            <a href="/materias-faciles-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Materias fáciles UBA →</a>
+            <a href="/cbc" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">CBC UBA →</a>
+            <a href="/final-libre-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Final libre UBA →</a>
+            <a href="/recursar-materia-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Recursar materia UBA →</a>
+            <a href="/rankings/catedras-mejor-y-peor-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking cátedras →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

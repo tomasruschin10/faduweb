@@ -1,0 +1,136 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/convalidaciones-uba";
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué son las convalidaciones de materias en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La convalidación (o equivalencia) permite que una materia cursada en otra facultad, universidad o incluso en otra carrera dentro de la UBA, sea reconocida como aprobada y no tengas que volver a cursarla. Se solicita formalmente en el departamento de alumnos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Dónde se piden las equivalencias en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En el departamento de alumnos de la facultad donde cursás actualmente. Cada facultad tiene su propio procedimiento y formulario — algunas lo hacen 100% online por el SIU, otras requieren presentarte con la documentación en papel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué documentación necesito para pedir una equivalencia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Típicamente: analítico oficial o certificado de materias aprobadas, programa de la materia que querés convalidar (el de la cátedra con la que la aprobaste), el DNI y el formulario de solicitud de equivalencia. Algunos trámites piden que el analítico esté legalizado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto tarda una equivalencia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende de la facultad y de la complejidad de la materia. En promedio: entre 2 y 6 meses. Te conviene presentarla al principio del cuatrimestre para no tener que cursar la materia en paralelo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se pueden convalidar materias de otra universidad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. La UBA acepta equivalencias con materias cursadas en otras universidades argentinas (siempre que sean reconocidas por el Ministerio de Educación) y con convenios específicos del extranjero. El criterio lo define la cátedra: evalúan el programa de la materia original para ver si cubre lo suficiente del contenido de la materia UBA."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="Convalidaciones y equivalencias UBA 2027: cómo pedirlas y qué documentos necesitás"
+  description="Guía para pedir equivalencias de materias en la UBA: dónde se tramitan, qué documentación entregar, cuánto tardan y cómo acelerar el trámite."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía UBA 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Convalidaciones y equivalencias en la UBA
+        </h1>
+        <p class="mt-5 text-lg text-neutral-700">
+          Si venís de otra facultad, otra universidad o te cambiaste de carrera, podés pedir que te reconozcan las
+          materias ya aprobadas. Te contamos cómo encarar el trámite, qué papeles vas a necesitar y cómo acelerarlo.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Qué se puede convalidar</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li>Materias entre carreras de la UBA (por ejemplo, Álgebra del CBC vale para muchas carreras).</li>
+            <li>Materias cursadas en otra universidad argentina reconocida por el Ministerio de Educación.</li>
+            <li>Materias de universidades extranjeras con convenio o legalizadas.</li>
+            <li>Materias de carreras terciarias en algunos casos (sujeto a evaluación de la cátedra).</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Cómo tramitar una equivalencia paso a paso</h2>
+          <ol class="mt-4 list-decimal pl-6 space-y-3 text-neutral-700">
+            <li><strong>Pedí el analítico</strong> o certificado de materias aprobadas en tu facultad/universidad original.</li>
+            <li><strong>Pedí los programas</strong> de las materias que querés convalidar (los de la cátedra con la que las aprobaste, no genéricos).</li>
+            <li><strong>Entrá a la web de alumnos</strong> de tu facultad UBA actual y descargá el formulario de equivalencias (o hacelo por SIU si la facultad lo digitalizó).</li>
+            <li><strong>Presentá la documentación</strong> en el departamento de alumnos — algunos piden turno previo.</li>
+            <li><strong>Esperá el dictamen de la cátedra:</strong> evalúan si el programa original cubre el contenido suficiente.</li>
+            <li><strong>Si te la aprueban</strong>, la materia queda cargada como aprobada en tu historia académica. Si te la rechazan, podés apelar presentando programas más detallados.</li>
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Consejos para que te aprueben más equivalencias</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Presentá el programa oficial de la cátedra</strong> con la que aprobaste, no cualquier programa de internet.</li>
+            <li><strong>Agregá bibliografía y carga horaria.</strong> Cuanto más completo, más chances de aprobación.</li>
+            <li><strong>Resaltá qué unidades coinciden</strong> entre ambos programas: ayuda al que evalúa.</li>
+            <li><strong>No te lances con materias de nombres parecidos pero contenidos distintos</strong>: si te la rechazan, pierden tiempo y a veces no podés volver a pedirla.</li>
+            <li><strong>Hacé el trámite cuanto antes</strong>: no lo dejes para el cuatrimestre en que cursás la materia.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">Planificá tu carrera en la UBA</h2>
+          <p class="mt-2 text-neutral-700">
+            En Muy App tenés los planes de estudio de las 13 facultades y opiniones reales sobre cada materia y cátedra,
+            para que decidas qué convalidar y qué conviene cursar desde cero.
+          </p>
+          <a href="/download" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">
+            Descargar Muy App →
+          </a>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más guías UBA</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/plan-de-estudios" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Planes de estudio →</a>
+            <a href="/cbc" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">CBC UBA →</a>
+            <a href="/como-anotarse-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo anotarse →</a>
+            <a href="/inscripcion-uba-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Inscripción 2027 →</a>
+            <a href="/siu-fadu" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">SIU FADU →</a>
+            <a href="/facultades" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Todas las facultades →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

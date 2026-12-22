@@ -1,0 +1,158 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/materias-mas-dificiles-uba";
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuáles son las materias más difíciles de la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Entre las materias con fama de más duras están Álgebra y Análisis Matemático del CBC, Anatomía en Medicina, Introducción al Derecho en Abogacía, Química General en Exactas, Introducción al Pensamiento Científico (IPC), Economía I en Ciencias Económicas y Diseño I en FADU. La dificultad real depende muchísimo de la cátedra que elijas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué materia tiene más aplazos en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Históricamente Álgebra, Análisis Matemático y Anatomía son las materias con más aplazos y recursadas. Pero la diferencia entre cátedras es enorme: la misma materia con dos cátedras distintas puede tener tasas de aprobación muy diferentes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo encarar una materia difícil en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1) Elegí bien la cátedra leyendo opiniones de quienes ya la cursaron. 2) No te saltes clases al principio del cuatrimestre: la base define todo. 3) Formá grupo de estudio. 4) Hacé todos los TPs y los simulacros de parcial. 5) Si viste que la cátedra no es para vos en las primeras semanas, cambiate antes de la primera semana de clases."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Hay materias fáciles en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Muchas materias cuatrimestrales de ciclos iniciales, materias optativas y seminarios tienen mucha menor exigencia. Depende de cada facultad y cátedra. Tenemos una guía específica de materias más fáciles por facultad."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="Materias más difíciles de la UBA 2027: ranking por facultad y cómo aprobarlas"
+  description="Las materias con fama de más duras en la UBA: CBC, Medicina, FADU, Ingeniería, Derecho y más. Qué cátedra elegir y cómo aprobarlas. Opiniones reales."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía UBA 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Las materias más difíciles de la UBA
+        </h1>
+        <p class="mt-5 text-lg text-neutral-700">
+          Hay materias de la UBA que son leyenda urbana por lo duras. Te contamos cuáles son las más temidas en cada
+          facultad, por qué tienen fama, y cómo encararlas para no quedarte colgado un cuatrimestre entero.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">El CBC: el primer filtro</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">
+            El Ciclo Básico Común es la primera piedra en el zapato. Las materias que más estudiantes recursan:
+          </p>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Álgebra</strong> y <strong>Análisis Matemático</strong>: para quienes vienen de secundarios sin fuerte base en matemática, son un golpe de realidad.</li>
+            <li><strong>Introducción al Pensamiento Científico (IPC)</strong>: mucha lectura, muchos conceptos filosóficos y una lógica de parcial distinta a lo que se estudia en la secundaria.</li>
+            <li><strong>Introducción al Conocimiento de la Sociedad y el Estado (ICSE)</strong>: parecida a IPC en cuanto a formato, con conceptos de ciencias sociales que suelen costar.</li>
+            <li><strong>Química</strong> (para carreras de salud y exactas): si no tenés base, es cuesta arriba.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Medicina, Odontología y carreras de salud</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Anatomía:</strong> la materia más temida. Cantidad masiva de contenido, exámenes orales con jurados exigentes.</li>
+            <li><strong>Histología y Embriología:</strong> mucha memorización y detalle microscópico.</li>
+            <li><strong>Bioquímica y Biofísica:</strong> complica a quienes no vienen de secundarios con buen nivel de ciencias.</li>
+            <li><strong>Farmacología:</strong> volumen de información muy grande, mecanismos de acción, dosis, interacciones.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Exactas e Ingeniería</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Análisis Matemático II</strong> (varias variables): el gran cuello de botella en Exactas e Ingeniería.</li>
+            <li><strong>Algoritmos y Estructuras de Datos</strong> (Ingeniería / Ciencias de la Computación): requiere pensar en código de otra forma.</li>
+            <li><strong>Física I y II:</strong> conceptos abstractos + resolución de problemas.</li>
+            <li><strong>Química Analítica / Química Orgánica</strong>: en Exactas y Bioquímica.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Derecho, Sociales y Humanidades</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Teoría del Estado</strong> y <strong>Derechos Reales</strong> en Abogacía.</li>
+            <li><strong>Teoría Sociológica</strong> en Sociales.</li>
+            <li><strong>Lógica</strong> y <strong>Filosofía Antigua</strong> en Filosofía.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">FADU y Ciencias Económicas</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Diseño I, II, III</strong> en Diseño Gráfico/Industrial/Imagen y Sonido: no son materias de aplazar masivamente pero consumen horas de trabajo enormes.</li>
+            <li><strong>Morfología</strong> en FADU: parciales exigentes, mucha práctica.</li>
+            <li><strong>Economía I, Microeconomía I, Macroeconomía I</strong> en Económicas: la primera barrera fuerte.</li>
+            <li><strong>Contabilidad Patrimonial</strong>: muchos conceptos nuevos de una.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Cómo bajar la dificultad real</h2>
+          <ol class="mt-4 list-decimal pl-6 space-y-3 text-neutral-700">
+            <li><strong>La cátedra importa más que la materia.</strong> La misma materia en dos cátedras distintas puede ser cielo o infierno.</li>
+            <li><strong>Leé opiniones antes de inscribirte</strong> — 25.000+ opiniones de estudiantes UBA en Muy App.</li>
+            <li><strong>Armá cronograma desde la primera semana.</strong> Las materias difíciles castigan a los que se cuelgan.</li>
+            <li><strong>Grupo de estudio presencial o virtual.</strong> Estudiar solo en estas materias es el camino más duro.</li>
+            <li><strong>Consultás clases de consulta y ayudantes</strong>, sobre todo en materias de base técnica.</li>
+          </ol>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">Chequeá qué dicen los estudiantes antes de anotarte</h2>
+          <p class="mt-2 text-neutral-700">
+            En Muy App tenés opiniones reales de cada cátedra: cuál es la más exigente, cuál es la que mejor explica,
+            cómo son los parciales y qué tanto piden en el final.
+          </p>
+          <a href="/download" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">
+            Descargar Muy App →
+          </a>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más guías UBA</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/materias-faciles-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Materias fáciles UBA →</a>
+            <a href="/cbc" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">CBC UBA →</a>
+            <a href="/final-libre-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Final libre UBA →</a>
+            <a href="/recursar-materia-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Recursar materia UBA →</a>
+            <a href="/como-anotarse-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo anotarse →</a>
+            <a href="/rankings/catedras-mejor-y-peor-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking cátedras →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
