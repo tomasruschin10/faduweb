@@ -1,0 +1,167 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/inscripcion-uba-2027";
+const seoTitle = "Inscripción UBA 2027 — Fechas, requisitos y paso a paso | Muy App";
+const seoDesc = "Inscripción al CBC de la UBA 2027: fechas, requisitos, documentación y el paso a paso para anotarte. Guía actualizada y clara, sin vueltas.";
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "¿Cuándo son las inscripciones a la UBA 2027?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "La inscripción al CBC de la UBA 2027 se abre entre octubre y diciembre de 2026 por el sitio oficial cbc.uba.ar. La fecha exacta la publica la UBA cada año en septiembre.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Qué documentación necesito?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "DNI (original y copia), título secundario o constancia emitida por el colegio, 2 fotos 4x4 fondo blanco, partida de nacimiento. Algunas sedes piden también certificado de salud.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Puedo inscribirme si todavía no terminé el secundario?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Sí. Podés anotarte presentando una constancia del colegio de que estás por terminar el secundario. El título definitivo lo tenés que presentar antes de rendir el último final de la carrera.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿La inscripción tiene costo?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. La UBA es gratuita y la inscripción al CBC también. Solo necesitás la documentación y seguir el trámite online.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Qué pasa si me inscribo tarde?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Si no te anotás en el período oficial (octubre-diciembre), tenés que esperar a las inscripciones del año siguiente. En algunos años la UBA abre una segunda ventana en febrero-marzo para el segundo cuatrimestre.",
+      },
+    },
+  ],
+};
+---
+
+<Layout title={seoTitle} description={seoDesc} url={canonicalUrl} hideCreateOpinionBtn={true}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} slot="head" />
+
+  <main class="mx-auto max-w-3xl px-4 py-8">
+    <header class="mb-8">
+      <h1 class="text-3xl font-semibold leading-tight text-neutral-900 md:text-4xl">
+        Inscripción UBA 2027 — guía completa y actualizada
+      </h1>
+      <p class="mt-3 text-lg text-neutral-700">
+        Las fechas, los papeles que necesitás, cómo se hace online y qué sigue después de anotarte. Todo
+        en un lugar.
+      </p>
+    </header>
+
+    <section class="mb-8 rounded-xl border border-amber-200 bg-amber-50 p-5">
+      <h2 class="mb-2 text-base font-semibold text-neutral-900">Lo esencial en 10 segundos</h2>
+      <ul class="space-y-1 text-neutral-800">
+        <li>✓ La UBA es <strong>gratis</strong> y sin examen de ingreso</li>
+        <li>✓ Primer año: <strong>CBC</strong> — 6 materias cuatrimestrales</li>
+        <li>✓ Inscripción: <strong>octubre a diciembre</strong> de 2026</li>
+        <li>✓ Dónde: <strong>cbc.uba.ar</strong></li>
+      </ul>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Fechas clave 2027</h2>
+      <p class="mb-3 text-neutral-700">
+        Las fechas exactas las publica el CBC a mediados de septiembre. Como referencia, los períodos
+        típicos de los últimos años:
+      </p>
+      <ul class="space-y-2 text-neutral-800">
+        <li><strong>Inscripción principal:</strong> octubre a diciembre de 2026</li>
+        <li><strong>Inicio de clases 1er cuatrimestre:</strong> marzo de 2027</li>
+        <li><strong>Posible segunda ventana:</strong> febrero-marzo de 2027 (para el 2do cuatrimestre)</li>
+      </ul>
+      <p class="mt-3 text-sm text-neutral-600">
+        Chequeá <a href="https://cbc.uba.ar" class="text-[#EB5E29] hover:underline" rel="nofollow noopener" target="_blank">cbc.uba.ar</a>
+        para la fecha oficial de este año.
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Qué documentación necesitás</h2>
+      <ul class="list-disc space-y-2 pl-5 text-neutral-800">
+        <li>DNI (original y copia)</li>
+        <li>Título secundario o <strong>constancia emitida por el colegio</strong> si todavía no lo tenés</li>
+        <li>2 fotos 4x4 fondo blanco</li>
+        <li>Partida de nacimiento</li>
+        <li>Certificado de salud (algunas sedes lo piden al momento de empezar las clases)</li>
+      </ul>
+      <p class="mt-3 text-sm text-neutral-600">
+        Si venís del exterior, sumá tu documentación migratoria y la traducción oficial del título secundario.
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Paso a paso de la inscripción online</h2>
+      <ol class="list-decimal space-y-3 pl-5 text-neutral-800">
+        <li><strong>Entrá a cbc.uba.ar</strong> dentro del período de inscripción.</li>
+        <li><strong>Creá tu usuario</strong> con mail y DNI.</li>
+        <li><strong>Elegí la carrera</strong> que vas a seguir. Si dudás, podés ver
+          <a href="/plan-de-estudios" class="text-[#EB5E29] hover:underline">los planes de estudio</a> y
+          <a href="/facultades" class="text-[#EB5E29] hover:underline">las facultades</a> con sus opiniones.</li>
+        <li><strong>Elegí la sede del CBC</strong>: Paternal, Drago, Montes de Oca, Ramos Mejía o Avellaneda.
+          Elegí la más cercana o la que tenga el horario que te sirva.</li>
+        <li><strong>Subí la documentación</strong> escaneada.</li>
+        <li><strong>Esperá el mail de confirmación</strong>. En pocos días te llega el usuario y la contraseña
+          para anotarte a las materias.</li>
+        <li><strong>Anotate en las materias</strong> en las fechas que te indican. Idealmente 3 por cuatrimestre
+          si querés terminar el CBC en un año.</li>
+      </ol>
+    </section>
+
+    <section class="mb-10 rounded-xl bg-neutral-100 p-5">
+      <h2 class="mb-2 text-lg font-semibold text-neutral-900">Antes de elegir cátedra, mirá opiniones</h2>
+      <p class="mb-4 text-neutral-700">
+        Las cátedras del CBC tienen fama muy distinta según el profesor. En Muy App tenés opiniones reales de
+        estudiantes que ya pasaron por cada una.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/cbc" class="inline-flex items-center rounded-full bg-neutral-900 px-5 py-2.5 font-medium text-white hover:bg-neutral-800">
+          Ver guía del CBC →
+        </a>
+        <a href="/rankings/catedras-mejor-y-peor-2027" class="inline-flex items-center rounded-full border border-neutral-300 bg-white px-5 py-2.5 font-medium text-neutral-900 hover:bg-neutral-50">
+          Ranking de cátedras
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-6">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Preguntas frecuentes</h2>
+      <div class="space-y-3">
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">¿Cuándo son las inscripciones a la UBA 2027?</summary>
+          <p class="mt-2 text-neutral-800">Entre octubre y diciembre de 2026 por cbc.uba.ar. La fecha exacta la publica la UBA cada año en septiembre.</p>
+        </details>
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">¿Puedo inscribirme si todavía no terminé el secundario?</summary>
+          <p class="mt-2 text-neutral-800">Sí. Con una constancia del colegio alcanza para la inscripción. El título definitivo lo tenés que presentar antes de rendir el último final de la carrera.</p>
+        </details>
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">¿La inscripción tiene costo?</summary>
+          <p class="mt-2 text-neutral-800">No. La UBA es gratuita y la inscripción también.</p>
+        </details>
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">¿Qué pasa si me inscribo tarde?</summary>
+          <p class="mt-2 text-neutral-800">Tenés que esperar al año siguiente. En algunos años abre una segunda ventana en febrero-marzo para el 2do cuatrimestre.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+</Layout>
