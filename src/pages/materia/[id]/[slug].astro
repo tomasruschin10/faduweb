@@ -97,22 +97,50 @@ const jsonLd: Record<string, unknown> = {
   }),
 };
 
-// FAQPage JSON-LD — solo cuando hay ai_summary y/o cátedras.
-// Preguntas derivadas de datos reales: ai_summary y lista de cátedras.
+// FAQPage JSON-LD — autogenerado desde datos reales de la materia.
+// Impacto SEO: cada página de materia tiene FAQ único indexable.
 const faqItems: { question: string; answer: string }[] = [];
+
 if (subject.ai_summary?.trim()) {
   faqItems.push({
     question: `¿Cómo es la materia ${subject.name}?`,
     answer: subject.ai_summary.trim(),
   });
 }
+
 if (chairs.length > 0) {
   const chairList = chairs.slice(0, 5).join(", ");
   faqItems.push({
     question: `¿Qué cátedras tiene ${subject.name} en la UBA?`,
-    answer: `${subject.name} tiene ${chairs.length} cátedra${chairs.length > 1 ? "s" : ""}: ${chairList}${chairs.length > 5 ? ", entre otras" : ""}.`,
+    answer: `${subject.name} tiene ${chairs.length} cátedra${chairs.length > 1 ? "s" : ""} registrada${chairs.length > 1 ? "s" : ""}: ${chairList}${chairs.length > 5 ? ", entre otras" : ""}. Las opiniones de estudiantes te ayudan a elegir cuál conviene según tu forma de estudiar.`,
+  });
+
+  if (chairs.length > 1) {
+    faqItems.push({
+      question: `¿Cuál es la mejor cátedra de ${subject.name}?`,
+      answer: `No hay una respuesta única: depende de cómo te organices, el horario y el tipo de examen con el que te sentís más cómodo. La cátedra con más opiniones de ${subject.name} es ${chairs[0]}. Antes de inscribirte conviene leer las opiniones de cada una.`,
+    });
+  }
+}
+
+if (opCount > 0) {
+  faqItems.push({
+    question: `¿Cuántas opiniones hay sobre ${subject.name}?`,
+    answer: `Hay ${opCount} opinión${opCount !== 1 ? "es" : ""} de estudiantes UBA sobre ${subject.name}${career ? ` (${career.name})` : ""} en Muy App, con detalles de las cátedras, los parciales y cómo se da la cursada.`,
   });
 }
+
+if (career) {
+  faqItems.push({
+    question: `¿${subject.name} es materia de ${career.name}?`,
+    answer: `Sí, ${subject.name} forma parte del plan de estudios de ${career.name}${facultySlug ? ` en ${facultySlug.shortName}` : ""} de la UBA. Podés ver dónde se ubica en el plan y qué correlativas tiene.`,
+  });
+}
+
+faqItems.push({
+  question: `¿Se puede rendir ${subject.name} libre?`,
+  answer: `Depende de la cátedra. Algunas cátedras de ${subject.name} permiten rendir libre y otras no (sobre todo las que tienen trabajos prácticos obligatorios o talleres). Para confirmarlo, consultá el programa de la cátedra o chequeá con el departamento de alumnos de tu facultad.`,
+});
 function preview(text: string | null | undefined, maxChars: number): string {
   if (!text) return '';
   return text.length > maxChars ? text.slice(0, maxChars).trimEnd() + '…' : text;
@@ -359,6 +387,26 @@ const breadcrumbJsonLd = {
         )}
       </div>
     </section>
+
+    <!-- FAQ VISIBLE (SEO + GEO) -->
+    {faqItems.length > 0 && (
+      <section class="bg-neutral-50 py-14">
+        <div class="mx-auto max-w-4xl px-6">
+          <h2 class="text-2xl font-bold text-neutral-900">Preguntas frecuentes sobre {subject.name}</h2>
+          <div class="mt-6 divide-y divide-neutral-200 rounded-2xl border border-neutral-200 bg-white">
+            {faqItems.map((f) => (
+              <details class="group">
+                <summary class="flex cursor-pointer items-center justify-between px-6 py-4 text-left font-medium text-neutral-900 hover:bg-neutral-50">
+                  <span>{f.question}</span>
+                  <span class="ml-4 text-neutral-400 group-open:rotate-180 transition">▾</span>
+                </summary>
+                <div class="px-6 pb-5 text-neutral-700 leading-relaxed">{f.answer}</div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
 
     <!-- GUÍAS UBA (interlinking) -->
     <section class="border-t border-neutral-100 bg-white py-10">

@@ -58,6 +58,7 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/convalidaciones-uba`, changefreq: "monthly", priority: 0.8 },
     { loc: `${SITE}/uba-es-gratis`, changefreq: "monthly", priority: 0.8 },
     { loc: `${SITE}/como-estudiar-uba`, changefreq: "monthly", priority: 0.7 },
+    { loc: `${SITE}/que-carrera-uba`, changefreq: "monthly", priority: 0.9 },
   ];
 
   for (const f of FACULTY_SLUGS) {

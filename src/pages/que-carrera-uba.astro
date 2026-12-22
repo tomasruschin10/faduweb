@@ -1,0 +1,376 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/que-carrera-uba";
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cómo elegir carrera en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tomá en cuenta cuatro cosas: qué temas te interesan sin obligación, qué hacés bien sin esfuerzo, qué salida laboral tiene cada carrera y cuánto tiempo estás dispuesto a invertir. Ninguna decisión es irreversible: muchísima gente cambia de carrera en la UBA. Hablar con estudiantes avanzados es la mejor forma de saber cómo es en la práctica."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo cambiar de carrera después de empezar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, y es muy común. Las materias del CBC y muchas materias de los primeros años se convalidan entre carreras. No perdés todo lo que cursaste, solo empezás a cursar las materias específicas de la nueva carrera."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué pasa si elijo mal la carrera?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nada grave. Podés cambiarte, hacer una segunda carrera en paralelo o terminar la actual y hacer un posgrado en otra área. La UBA permite recorridos flexibles y muchas carreras tienen un primer año compartido."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="Quiz: ¿Qué carrera UBA te conviene? Test 2027 — Muy App"
+  description="Respondé 8 preguntas y descubrí qué carrera de la UBA se adapta mejor a tus intereses, habilidades y estilo de vida. Test gratis para orientarte vocacionalmente."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-3xl px-6 text-center">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Test vocacional UBA · 2 min</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          ¿Qué carrera de la UBA te conviene?
+        </h1>
+        <p class="mt-5 text-lg text-neutral-700">
+          8 preguntas simples. Al final te mostramos las 3 carreras que mejor encajan con tu perfil, con opiniones de estudiantes para confirmar o descartar.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white pb-20">
+      <div id="quiz-root" class="mx-auto max-w-2xl px-6"></div>
+    </section>
+
+    <section class="bg-neutral-50 py-14">
+      <div class="mx-auto max-w-3xl px-6">
+        <h2 class="text-2xl font-bold text-neutral-900">Antes de decidir</h2>
+        <p class="mt-3 text-neutral-700">
+          Este quiz es un disparador, no una decisión final. Los mejores datos para elegir carrera salen de hablar con gente que ya la está cursando: en Muy App tenés 25.000+ opiniones de estudiantes UBA sobre materias y cátedras, filtrables por facultad.
+        </p>
+        <a href="/facultades" class="mt-5 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">
+          Ver las 13 facultades →
+        </a>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-3xl px-6">
+        <h2 class="text-2xl font-bold text-neutral-900">Más guías UBA</h2>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="/plan-de-estudios" class="rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Planes de estudio →</a>
+          <a href="/como-anotarse-uba" class="rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo anotarse →</a>
+          <a href="/cbc" class="rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">CBC UBA →</a>
+          <a href="/uba-es-gratis" class="rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">¿La UBA es gratis? →</a>
+          <a href="/materias-mas-dificiles-uba" class="rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Materias más difíciles →</a>
+          <a href="/como-estudiar-uba" class="rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo estudiar en la UBA →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    (function () {
+      // Preguntas con pesos por área temática.
+      // Áreas: salud, ciencias, ingenieria, diseño, humanidades, sociales, economicas, derecho, comunicacion
+      const QUESTIONS = [
+        {
+          q: "¿Qué te resulta más fácil o natural?",
+          opts: [
+            { t: "Resolver problemas con lógica y números", w: { ingenieria: 3, ciencias: 2, economicas: 2 } },
+            { t: "Entender personas, grupos y sociedades", w: { sociales: 3, humanidades: 2, comunicacion: 2 } },
+            { t: "Crear, diseñar, imaginar objetos o historias", w: { diseño: 3, comunicacion: 2, humanidades: 1 } },
+            { t: "Cuidar o ayudar a otros a estar mejor", w: { salud: 3, sociales: 2 } },
+          ],
+        },
+        {
+          q: "Si te imagino en 10 años, ¿dónde te ves?",
+          opts: [
+            { t: "En un hospital, consultorio o clínica", w: { salud: 3 } },
+            { t: "En un estudio, agencia o productora", w: { diseño: 3, comunicacion: 2 } },
+            { t: "En una empresa, banco o consultora", w: { economicas: 3, derecho: 1 } },
+            { t: "Dando clases, investigando o escribiendo", w: { humanidades: 3, sociales: 2, ciencias: 1 } },
+            { t: "En una fábrica, planta, obra o startup tech", w: { ingenieria: 3, ciencias: 1 } },
+            { t: "En un juzgado, estudio jurídico o ONG", w: { derecho: 3, sociales: 1 } },
+          ],
+        },
+        {
+          q: "¿Qué materia disfrutabas más en el secundario?",
+          opts: [
+            { t: "Matemática, Física, Química", w: { ingenieria: 2, ciencias: 3, economicas: 1 } },
+            { t: "Biología, Química, Educación para la salud", w: { salud: 3, ciencias: 2 } },
+            { t: "Literatura, Historia, Filosofía", w: { humanidades: 3, sociales: 2, comunicacion: 1 } },
+            { t: "Dibujo, Arte, Diseño, Multimedia", w: { diseño: 3, comunicacion: 2 } },
+            { t: "Economía, Contabilidad, Derecho", w: { economicas: 3, derecho: 2 } },
+            { t: "Ciencias Sociales, Formación Ética, Geografía", w: { sociales: 3, derecho: 1, humanidades: 1 } },
+          ],
+        },
+        {
+          q: "¿Cómo te llevás con las matemáticas?",
+          opts: [
+            { t: "Me encantan, las hago sin esfuerzo", w: { ingenieria: 3, ciencias: 2, economicas: 2 } },
+            { t: "Las entiendo bien con práctica", w: { economicas: 2, salud: 1, ciencias: 1, ingenieria: 1 } },
+            { t: "Las zafo pero no me movilizan", w: { sociales: 1, comunicacion: 1, derecho: 1, salud: 1, diseño: 1 } },
+            { t: "Las evito todo lo posible", w: { humanidades: 3, derecho: 2, diseño: 2, comunicacion: 2 } },
+          ],
+        },
+        {
+          q: "¿Qué actividad te atrapa más en tu tiempo libre?",
+          opts: [
+            { t: "Leer, escribir, analizar libros o películas", w: { humanidades: 3, comunicacion: 2 } },
+            { t: "Dibujar, diseñar, editar fotos o videos", w: { diseño: 3, comunicacion: 2 } },
+            { t: "Programar, armar cosas, jugar con tecnología", w: { ingenieria: 3, ciencias: 1 } },
+            { t: "Deporte, aire libre, naturaleza", w: { salud: 2, ciencias: 1, ingenieria: 1 } },
+            { t: "Charlar, debatir, organizar grupos", w: { sociales: 2, derecho: 2, comunicacion: 2, economicas: 1 } },
+          ],
+        },
+        {
+          q: "¿Cuán larga estás dispuesto a estudiar?",
+          opts: [
+            { t: "Lo que haga falta, aunque sean 7+ años", w: { salud: 3, derecho: 1, ingenieria: 1 } },
+            { t: "Alrededor de 5 años está bien", w: { ingenieria: 2, economicas: 2, sociales: 1, humanidades: 1, diseño: 1, ciencias: 2, derecho: 2, comunicacion: 1 } },
+            { t: "Lo más corto posible (3-4 años)", w: { diseño: 2, comunicacion: 2, economicas: 1, sociales: 1 } },
+          ],
+        },
+        {
+          q: "¿Qué tipo de laburo te atrae más?",
+          opts: [
+            { t: "Con contacto directo con personas (pacientes, clientes, alumnos)", w: { salud: 3, sociales: 2, humanidades: 1 } },
+            { t: "Más solo/a o en equipos chicos, con foco", w: { ingenieria: 2, ciencias: 2, diseño: 2 } },
+            { t: "Dinámico, con muchos proyectos y gente", w: { comunicacion: 3, economicas: 2, diseño: 1 } },
+            { t: "Con rutina predecible y buena remuneración", w: { economicas: 2, derecho: 2, ingenieria: 1 } },
+          ],
+        },
+        {
+          q: "¿Qué pesa más en tu decisión?",
+          opts: [
+            { t: "Hacer algo con significado, aunque sea menos rentable", w: { salud: 2, humanidades: 2, sociales: 2, diseño: 1 } },
+            { t: "Buen sueldo y salida laboral amplia", w: { ingenieria: 3, economicas: 3, derecho: 2, salud: 1 } },
+            { t: "Creatividad y libertad en el día a día", w: { diseño: 3, comunicacion: 2, humanidades: 1 } },
+            { t: "Prestigio y crecimiento profesional claro", w: { salud: 2, derecho: 2, economicas: 2, ingenieria: 1 } },
+          ],
+        },
+      ];
+
+      // Carreras recomendadas por área (top 3 de UBA en cada bloque, con links reales).
+      const RESULTS = {
+        salud: {
+          label: "Salud y ciencias de la vida",
+          careers: [
+            { name: "Medicina (UBA)", desc: "La carrera clásica de salud. 6 años + residencia. Hospitales públicos y privados.", href: "/facultades" },
+            { name: "Nutrición", desc: "Alimentación, salud pública y nutrición clínica. Carrera corta y con mucha salida.", href: "/facultades" },
+            { name: "Kinesiología y Fisiatría", desc: "Rehabilitación, deporte, estética. Muy demandada hoy.", href: "/facultades" },
+          ],
+        },
+        ciencias: {
+          label: "Ciencias exactas y naturales",
+          careers: [
+            { name: "Ciencias Biológicas", desc: "Investigación, biotecnología, docencia. En Exactas UBA.", href: "/facultades" },
+            { name: "Ciencias de Datos", desc: "La carrera más nueva y demandada: estadística + programación.", href: "/facultades" },
+            { name: "Química", desc: "Industria, investigación, docencia. Buena salida en farma.", href: "/facultades" },
+          ],
+        },
+        ingenieria: {
+          label: "Ingeniería y tecnología",
+          careers: [
+            { name: "Ingeniería Informática", desc: "Desarrollo de software y sistemas. Enorme salida laboral.", href: "/facultades" },
+            { name: "Ingeniería Industrial", desc: "Gestión de procesos productivos. Clásico y bien pago.", href: "/facultades" },
+            { name: "Ingeniería Civil", desc: "Obras, estructuras y planificación urbana.", href: "/facultades" },
+          ],
+        },
+        diseño: {
+          label: "Diseño y FADU",
+          careers: [
+            { name: "Diseño Gráfico", desc: "Identidad visual, marcas, editorial. Mucha salida freelance.", href: "/facultades" },
+            { name: "Diseño de Imagen y Sonido", desc: "Cine, publicidad, animación. La más audiovisual de FADU.", href: "/facultades" },
+            { name: "Diseño Industrial", desc: "Productos físicos: mobiliario, electrónica, transporte.", href: "/facultades" },
+          ],
+        },
+        humanidades: {
+          label: "Humanidades",
+          careers: [
+            { name: "Letras", desc: "Literatura, lingüística, docencia, edición.", href: "/facultades" },
+            { name: "Filosofía", desc: "Pensamiento crítico, docencia, investigación.", href: "/facultades" },
+            { name: "Historia", desc: "Investigación, docencia, periodismo cultural.", href: "/facultades" },
+          ],
+        },
+        sociales: {
+          label: "Ciencias Sociales",
+          careers: [
+            { name: "Sociología", desc: "Investigación social, políticas públicas, consultoras.", href: "/facultades" },
+            { name: "Ciencia Política", desc: "Política pública, ONG, diplomacia, consultoría.", href: "/facultades" },
+            { name: "Trabajo Social", desc: "Intervención en comunidades, ONGs, Estado.", href: "/facultades" },
+          ],
+        },
+        economicas: {
+          label: "Ciencias Económicas",
+          careers: [
+            { name: "Licenciatura en Administración", desc: "Gestión, finanzas, marketing. Carrera versátil y con salida amplia.", href: "/facultades" },
+            { name: "Contador Público", desc: "Auditoría, impuestos, empresas. Salida garantizada.", href: "/facultades" },
+            { name: "Licenciatura en Economía", desc: "Análisis económico, consultoría, bancos.", href: "/facultades" },
+          ],
+        },
+        derecho: {
+          label: "Derecho y Abogacía",
+          careers: [
+            { name: "Abogacía", desc: "La carrera clásica de Derecho. Litigio, empresas, Estado, academia.", href: "/facultades" },
+            { name: "Traductorado Público", desc: "Traducciones legales con validez oficial. Buena salida freelance.", href: "/facultades" },
+          ],
+        },
+        comunicacion: {
+          label: "Comunicación y medios",
+          careers: [
+            { name: "Comunicación Social", desc: "Periodismo, medios, publicidad, comunicación institucional.", href: "/facultades" },
+            { name: "Diseño de Imagen y Sonido", desc: "Para quienes quieren producir contenido audiovisual.", href: "/facultades" },
+            { name: "Letras", desc: "Base muy fuerte para periodismo cultural y editorial.", href: "/facultades" },
+          ],
+        },
+      };
+
+      const root = document.getElementById("quiz-root");
+      let step = 0;
+      const scores = {};
+
+      function render() {
+        if (step < QUESTIONS.length) {
+          renderQuestion();
+        } else {
+          renderResult();
+        }
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[step];
+        const progress = Math.round(((step) / QUESTIONS.length) * 100);
+        root.innerHTML = `
+          <div class="rounded-2xl border border-neutral-200 bg-white p-6 md:p-8 shadow-sm">
+            <div class="mb-5">
+              <div class="flex items-center justify-between text-xs text-neutral-500 mb-2">
+                <span>Pregunta ${step + 1} de ${QUESTIONS.length}</span>
+                <span>${progress}%</span>
+              </div>
+              <div class="h-2 w-full overflow-hidden rounded-full bg-neutral-100">
+                <div class="h-full bg-[#EB5E29] transition-all" style="width: ${progress}%"></div>
+              </div>
+            </div>
+            <h3 class="text-xl md:text-2xl font-semibold text-neutral-900 mb-5">${q.q}</h3>
+            <div class="space-y-3">
+              ${q.opts.map((o, i) => `
+                <button type="button" data-i="${i}" class="opt-btn w-full text-left rounded-xl border-2 border-neutral-200 bg-white px-4 py-3 text-neutral-800 transition hover:border-[#EB5E29] hover:bg-orange-50">
+                  ${o.t}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        root.querySelectorAll(".opt-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.getAttribute("data-i"));
+            const opt = q.opts[i];
+            for (const [area, val] of Object.entries(opt.w)) {
+              scores[area] = (scores[area] || 0) + val;
+            }
+            step++;
+            window.scrollTo({ top: root.offsetTop - 80, behavior: "smooth" });
+            render();
+          });
+        });
+      }
+
+      function renderResult() {
+        const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+        const top3 = sorted.slice(0, 3);
+        const first = top3[0] ? RESULTS[top3[0][0]] : null;
+
+        if (!first) {
+          root.innerHTML = `<p class="text-center text-neutral-600">No pudimos calcular un resultado. Probá de nuevo.</p>`;
+          return;
+        }
+
+        const shareText = encodeURIComponent(
+          `Según el test de Muy App, la carrera UBA que mejor me va es ${first.label}. ¿Y a vos? muyapp.com/que-carrera-uba`
+        );
+        const twitterUrl = `https://twitter.com/intent/tweet?text=${shareText}`;
+        const waUrl = `https://wa.me/?text=${shareText}`;
+
+        root.innerHTML = `
+          <div class="rounded-2xl border border-neutral-200 bg-white p-6 md:p-8 shadow-sm">
+            <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Tu resultado</p>
+            <h3 class="mt-2 text-3xl font-bold text-neutral-900">${first.label}</h3>
+            <p class="mt-2 text-neutral-700">Estas son las 3 carreras UBA que mejor encajan con tus respuestas:</p>
+
+            <div class="mt-6 space-y-4">
+              ${first.careers.slice(0, 3).map((c) => `
+                <a href="${c.href}" class="block rounded-xl border border-neutral-200 bg-neutral-50 p-4 hover:border-[#EB5E29] hover:bg-orange-50 transition">
+                  <div class="font-semibold text-neutral-900">${c.name}</div>
+                  <div class="mt-1 text-sm text-neutral-600">${c.desc}</div>
+                </a>
+              `).join("")}
+            </div>
+
+            ${top3.length > 1 ? `
+              <div class="mt-8 border-t border-neutral-200 pt-6">
+                <p class="text-sm font-medium text-neutral-500 uppercase tracking-wide">También podrían encajarte</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  ${top3.slice(1).map(([area]) => RESULTS[area] ? `
+                    <span class="rounded-full border border-neutral-200 px-3 py-1 text-sm text-neutral-700">${RESULTS[area].label}</span>
+                  ` : "").join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="${twitterUrl}" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-xl border-2 border-neutral-200 px-5 py-2.5 text-sm font-semibold text-neutral-800 hover:border-[#EB5E29] hover:text-[#EB5E29] transition">
+                Compartir en X
+              </a>
+              <a href="${waUrl}" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-xl border-2 border-neutral-200 px-5 py-2.5 text-sm font-semibold text-neutral-800 hover:border-[#EB5E29] hover:text-[#EB5E29] transition">
+                Compartir por WhatsApp
+              </a>
+              <button type="button" id="restart-btn" class="inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#D85A30] transition">
+                Repetir el test
+              </button>
+            </div>
+
+            <div class="mt-8 rounded-xl bg-neutral-50 p-5 text-sm text-neutral-700">
+              <strong class="text-neutral-900">Importante:</strong> este quiz es solo un punto de partida. Antes de anotarte, charlá con estudiantes y egresados de las carreras que te interesan. En Muy App tenés opiniones reales de las cátedras y materias de cada una.
+              <a href="/facultades" class="block mt-2 font-semibold text-[#EB5E29]">Ver las 13 facultades UBA →</a>
+            </div>
+          </div>
+        `;
+
+        const restart = root.querySelector("#restart-btn");
+        if (restart) {
+          restart.addEventListener("click", () => {
+            step = 0;
+            for (const k of Object.keys(scores)) delete scores[k];
+            render();
+          });
+        }
+
+        // Ping analytics si está disponible
+        if (window.gtag) {
+          window.gtag("event", "quiz_completed", { area: first.label });
+        }
+      }
+
+      render();
+    })();
+  </script>
+</Layout>
