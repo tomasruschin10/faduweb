@@ -229,6 +229,38 @@ const breadcrumbJsonLd = {
       </section>
     )}
 
+    {/* Fallback content when there's no ai_summary — keeps the page from
+        being thin content in Google's eyes, especially for popular CBC
+        subjects that may not have opinions yet. */}
+    {!subject.ai_summary && (
+      <section class="bg-white py-10">
+        <div class="mx-auto max-w-5xl px-6">
+          <h2 class="text-xl font-bold text-neutral-900">Sobre {subject.name}</h2>
+          <p class="mt-4 text-neutral-700 leading-relaxed">
+            {subject.name} es una materia{career ? ` de ${career.name}` : ""}{facultySlug ? ` en ${facultySlug.shortName} UBA` : " en la UBA"}.
+            {opinions.length === 0
+              ? " Todavía no tenemos opiniones de estudiantes para esta materia. Si la cursaste, podés dejar tu experiencia desde la app para que otros vean cómo es antes de anotarse."
+              : ` Tiene ${opinions.length} opiniones de estudiantes que ya la cursaron, con detalles sobre cátedras, parciales y modalidad de cursada.`}
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            {facultySlug && (
+              <a href={`/facultad/${facultySlug.slug}`} class="rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm text-neutral-800 hover:bg-neutral-50">
+                Ver más de {facultySlug.shortName}
+              </a>
+            )}
+            {career && (
+              <a href={`/carrera/${career.id}`} class="rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm text-neutral-800 hover:bg-neutral-50">
+                Plan de estudios: {career.name}
+              </a>
+            )}
+            <a href="/download" class="rounded-full bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800">
+              Descargar Muy App
+            </a>
+          </div>
+        </div>
+      </section>
+    )}
+
     <!-- AI CHAT WIDGET -->
     <section class="bg-white pb-10">
       <div class="mx-auto max-w-5xl px-6">
