@@ -27,15 +27,30 @@ function formatDate(iso?: string | null): string {
 }
 
 function buildHref(nextPage: number): string {
-  return `/blog?page=${nextPage}`;
+  return nextPage === 1 ? "/blog" : `/blog?page=${nextPage}`;
 }
+
+// Paginación indexable para Google
+const totalPages = Math.max(1, Math.ceil(total / perPage));
+const hasPrev = page > 1;
+const hasNext = page < totalPages;
+const prevUrl = hasPrev ? `https://muyapp.com${buildHref(page - 1)}` : null;
+const nextUrl = hasNext ? `https://muyapp.com${buildHref(page + 1)}` : null;
+
+// Title varía por página para que no haya duplicados
+const pageSuffix = page > 1 ? ` — Página ${page}` : "";
+const pageTitle = `Blog Muy App 2027: guías para estudiantes UBA${pageSuffix}`;
 ---
 
 <Layout
-  title="Blog Muy App — Guías para estudiantes UBA 2027"
+  title={pageTitle}
   description="Guías, consejos y novedades para estudiantes de la UBA: cómo anotarte, cómo elegir cátedras, plan de estudios por carrera y más. Todo actualizado."
-  url="https://muyapp.com/blog"
+  url={`https://muyapp.com${buildHref(page)}`}
 >
+  <Fragment slot="head">
+    {prevUrl && <link rel="prev" href={prevUrl} />}
+    {nextUrl && <link rel="next" href={nextUrl} />}
+  </Fragment>
   <main class="bg-white">
     <!-- HERO -->
     <section class="bg-gradient-to-br from-orange-50 via-white to-orange-50 py-14">
