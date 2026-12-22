@@ -1,0 +1,104 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/estudiar-ingenieria-informatica-argentina";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Dónde conviene estudiar Ingeniería Informática en Argentina?", "acceptedAnswer": { "@type": "Answer", "text": "Entre las públicas, UBA y UTN tienen el mejor prestigio y mayor tasa de empleo. ITBA (privada) es la más exigente y la más valorada por empresas tech. UP y Austral tienen propuestas más flexibles para quienes trabajan." } },
+    { "@type": "Question", "name": "¿Cuánto dura Ingeniería Informática?", "acceptedAnswer": { "@type": "Answer", "text": "5 años en el plan oficial, pero el promedio real de egreso es 7-8 años porque la mayoría de los estudiantes empieza a trabajar en el 2º o 3º año y eso ralentiza la cursada." } },
+    { "@type": "Question", "name": "¿Puedo trabajar y estudiar Ingeniería Informática?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, es super común. La demanda de perfiles tech hace que muchos estudiantes consigan trabajo en el 2º año. Las universidades con cursada nocturna o grabada (UBA, UTN, UP, Siglo 21) son las más amigables para esta realidad." } },
+    { "@type": "Question", "name": "¿Las Licenciaturas en Ciencias de la Computación o Ciencias de Datos son equivalentes?", "acceptedAnswer": { "@type": "Answer", "text": "No del todo. Ingeniería Informática apunta a desarrollo, infraestructura y sistemas. Ciencias de la Computación es más teórica (algoritmos, matemática, investigación). Ciencias de Datos combina estadística + programación. Las salidas laborales se cruzan pero el perfil del egresado cambia." } }
+  ],
+};
+
+const universidades = [
+  { sigla: "ITBA", nombre: "Instituto Tecnológico de Buenos Aires", tipo: "Privada", slug: "itba", pros: ["Formación muy exigente", "Enorme inserción en empresas tech", "Egresados con sueldos top"], contras: ["Arancel alto", "Carga horaria pesada, difícil combinar con trabajo"] },
+  { sigla: "UBA", nombre: "Universidad de Buenos Aires", tipo: "Pública", slug: "facultades", url: "/facultades", pros: ["Gratuita", "Prestigio y volumen", "Licenciatura en Ciencias de la Computación en Exactas también"], contras: ["Cursada lenta por burocracia", "Materias masivas"] },
+  { sigla: "UTN", nombre: "Universidad Tecnológica Nacional", tipo: "Pública", slug: "utn", pros: ["Gratuita", "Muy orientada al mundo laboral", "Cursada nocturna completa"], contras: ["Plan de estudios más tradicional", "Correlatividades estrictas"] },
+  { sigla: "UP", nombre: "Universidad de Palermo", tipo: "Privada", slug: "up", pros: ["Cursada flexible", "Buena para quien trabaja full-time"], contras: ["Nivel técnico medio-alto pero no al nivel de ITBA/UBA"] },
+  { sigla: "Austral", nombre: "Universidad Austral", tipo: "Privada", slug: "austral", pros: ["Cursos chicos", "Acompañamiento personalizado"], contras: ["Arancel alto", "Campus lejos del centro"] },
+];
+---
+
+<Layout
+  title="Estudiar Ingeniería Informática en Argentina 2027: dónde, cuánto cuesta y salida laboral"
+  description="Guía para estudiar Ingeniería Informática en Argentina: ITBA, UBA, UTN, UP, Austral. Comparamos costos, calidad académica, flexibilidad para trabajar y salida al mundo tech."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía 2027 · Carreras universitarias</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Estudiar Ingeniería Informática en Argentina</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">La carrera con mayor demanda del mercado. Comparamos ITBA, UBA, UTN, UP y Austral: dónde conviene según tu caso, cuánto cuesta y qué perfil forman.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-12">
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Datos básicos</h2>
+          <dl class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Duración plan</dt><dd class="mt-1 font-semibold text-neutral-900">5 años</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Egreso real</dt><dd class="mt-1 font-semibold text-neutral-900">7-8 años</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Demanda</dt><dd class="mt-1 font-semibold text-neutral-900">Muy alta</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Modalidad</dt><dd class="mt-1 font-semibold text-neutral-900">Presencial + virtual</dd></div>
+          </dl>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Las 5 mejores universidades</h2>
+          <div class="mt-6 space-y-5">
+            {universidades.map((u, i) => (
+              <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+                <div class="flex items-start gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EB5E29] text-white font-bold">#{i + 1}</div>
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-baseline gap-2">
+                      <h3 class="text-lg font-bold text-neutral-900">{u.sigla}</h3>
+                      <span class="text-sm text-neutral-600">— {u.nombre}</span>
+                      <span class="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-700">{u.tipo}</span>
+                    </div>
+                    <div class="mt-3 grid gap-3 md:grid-cols-2">
+                      <div>
+                        <p class="text-xs font-semibold uppercase text-emerald-600">A favor</p>
+                        <ul class="mt-1 list-disc pl-5 text-sm text-neutral-700 space-y-1">{u.pros.map((p) => <li>{p}</li>)}</ul>
+                      </div>
+                      <div>
+                        <p class="text-xs font-semibold uppercase text-red-500">En contra</p>
+                        <ul class="mt-1 list-disc pl-5 text-sm text-neutral-700 space-y-1">{u.contras.map((c) => <li>{c}</li>)}</ul>
+                      </div>
+                    </div>
+                    <a href={u.url ?? `/universidad/${u.slug}`} class="mt-4 inline-flex items-center text-sm font-semibold text-[#EB5E29] hover:underline">Ver detalle de {u.sigla} →</a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Salida laboral</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">Ingeniería Informática es la carrera con mayor demanda del país. Un desarrollador junior con 1-2 años de experiencia cobra entre USD 1.000 y 2.500/mes en relación de dependencia local. Trabajando para empresas del exterior el rango va de USD 2.500 a 6.000+/mes. Las empresas top (Mercado Libre, Globant, Globallogic, Accenture, startups YC) toman estudiantes avanzados sin problema.</p>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Explorá más</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking 2027 →</a>
+            <a href="/estudiar-medicina-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Medicina →</a>
+            <a href="/estudiar-abogacia-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Abogacía →</a>
+            <a href="/estudiar-psicologia-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Psicología →</a>
+            <a href="/estudiar-diseno-grafico-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Diseño →</a>
+            <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz carrera →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,123 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/uba-vs-utn";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿UBA o UTN para ingeniería?", "acceptedAnswer": { "@type": "Answer", "text": "Ambas son gratuitas y muy valoradas. UBA tiene plan más teórico y mayor prestigio en investigación. UTN es más aplicada, con fuerte vínculo al mundo laboral y la mejor opción si trabajás porque tiene cursada nocturna completa en todas sus sedes." } },
+    { "@type": "Question", "name": "¿Cuál es más difícil, UBA o UTN?", "acceptedAnswer": { "@type": "Answer", "text": "Depende de la carrera. Ingeniería en UBA (FIUBA) tiene fama de más teórica y matemática pesada. UTN es más práctica pero con correlatividades estrictas. La deserción de primer año es alta en ambas." } },
+    { "@type": "Question", "name": "¿UTN tiene cursada nocturna?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, es una de sus ventajas principales. UTN tiene plan nocturno completo en todas las sedes, pensado para quienes trabajan de día. Esto la hace más amigable con la vida laboral." } },
+    { "@type": "Question", "name": "¿Las dos tienen el mismo título?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, ambas emiten título oficial de Ingeniero (en la especialidad correspondiente) validado por CONEAU. Son equivalentes en términos legales y habilitantes." } }
+  ],
+};
+
+const tabla = [
+  { criterio: "Tipo", uba: "Pública nacional", utn: "Pública nacional" },
+  { criterio: "Costo", uba: "Gratis", utn: "Gratis" },
+  { criterio: "Sedes", uba: "Ciudad Universitaria + Paseo Colón", utn: "30+ regionales en todo el país" },
+  { criterio: "Alumnos", uba: "400.000+ en toda la UBA", utn: "100.000+ en toda la UTN" },
+  { criterio: "Enfoque", uba: "Más teórico, investigación", utn: "Más práctico, aplicado" },
+  { criterio: "Cursada nocturna", uba: "Parcial (depende cátedra)", utn: "Completa en todas las sedes" },
+  { criterio: "Prestigio académico", uba: "Top LatAm (QS)", utn: "Muy reconocida en ingeniería" },
+  { criterio: "Vínculo con empresas", uba: "Vía bolsa de trabajo", utn: "Convenios directos con industria" },
+  { criterio: "Duración real", uba: "7-8 años", utn: "7-8 años" },
+  { criterio: "Investigación", uba: "Fuerte (CONICET, grupos)", utn: "En crecimiento, menos tradición" },
+];
+---
+
+<Layout
+  title="UBA vs UTN 2027: cuál conviene para ingeniería, comparación completa"
+  description="Comparación directa entre UBA y UTN: ambas son públicas y gratuitas pero muy distintas. Costos, nocturna, enfoque, prestigio y cuál conviene según tu caso."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Comparación 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">UBA vs UTN</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">Ambas son públicas, gratuitas y reconocidas. Pero son muy distintas en enfoque, ritmo y vida de estudiante. Te las comparamos sin vendehumo.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-12">
+        <div class="grid gap-5 md:grid-cols-2">
+          <div class="rounded-2xl border-2 border-[#EB5E29] bg-white p-6">
+            <h2 class="text-2xl font-bold text-neutral-900">UBA</h2>
+            <p class="mt-1 text-sm text-neutral-600">Universidad de Buenos Aires</p>
+            <p class="mt-4 text-neutral-700">Universidad pública más grande y prestigiosa del país. 13 facultades, 400.000+ alumnos. Enfoque amplio: desde Medicina y Derecho hasta Exactas e Ingeniería (FIUBA).</p>
+            <ul class="mt-4 space-y-1 text-sm text-neutral-700">
+              <li>✅ Prestigio y red de egresados</li>
+              <li>✅ Mejor para investigación</li>
+              <li>⚠️ Cursos masivos</li>
+              <li>⚠️ Burocracia lenta</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border-2 border-neutral-200 bg-white p-6">
+            <h2 class="text-2xl font-bold text-neutral-900">UTN</h2>
+            <p class="mt-1 text-sm text-neutral-600">Universidad Tecnológica Nacional</p>
+            <p class="mt-4 text-neutral-700">Universidad pública especializada en ingeniería. 30+ sedes en todo el país. Enfoque aplicado, pensada para formar ingenieros con vocación laboral desde el día 1.</p>
+            <ul class="mt-4 space-y-1 text-sm text-neutral-700">
+              <li>✅ Cursada nocturna completa</li>
+              <li>✅ Convenios con industria</li>
+              <li>✅ Red federal (podés mudarte entre sedes)</li>
+              <li>⚠️ Correlatividades estrictas</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Comparación directa</h2>
+          <div class="mt-6 overflow-x-auto rounded-xl border border-neutral-200">
+            <table class="w-full text-sm">
+              <thead class="bg-neutral-50">
+                <tr>
+                  <th class="px-4 py-3 text-left font-semibold text-neutral-900">Criterio</th>
+                  <th class="px-4 py-3 text-left font-semibold text-neutral-900">UBA</th>
+                  <th class="px-4 py-3 text-left font-semibold text-neutral-900">UTN</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-100">
+                {tabla.map((r) => (
+                  <tr>
+                    <td class="px-4 py-3 font-medium text-neutral-900">{r.criterio}</td>
+                    <td class="px-4 py-3 text-neutral-700">{r.uba}</td>
+                    <td class="px-4 py-3 text-neutral-700">{r.utn}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Cuál elegir según tu caso</h2>
+          <div class="mt-4 space-y-3">
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Si trabajás full-time</strong>: UTN. La nocturna completa hace una diferencia enorme.</div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Si querés carrera académica o investigación</strong>: UBA. La tradición en investigación es superior.</div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Si no sos de Buenos Aires</strong>: UTN probablemente tiene una sede en tu ciudad.</div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Si querés carrera no-ingeniería (medicina, derecho, humanidades)</strong>: UBA, UTN es solo ingeniería.</div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Si querés entrar al mundo tech lo antes posible</strong>: cualquiera sirve. El título abre la puerta igual; el resto lo decide tu portfolio.</div>
+          </div>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más comparaciones</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/up-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UP vs UADE →</a>
+            <a href="/uca-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UCA vs UADE →</a>
+            <a href="/austral-vs-ditella" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Austral vs Di Tella →</a>
+            <a href="/itba-vs-ingenieria-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">ITBA vs FIUBA →</a>
+            <a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking 2027 →</a>
+            <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz carrera →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

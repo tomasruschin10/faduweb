@@ -1,0 +1,95 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/uca-vs-uade";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿UCA o UADE para abogacía?", "acceptedAnswer": { "@type": "Answer", "text": "UCA tiene tradición fuerte en abogacía y derecho, con egresados muy presentes en tribunales y estudios tradicionales. UADE tiene foco más corporativo (derecho empresarial, compliance). Para carrera judicial clásica, UCA. Para legales in-house de empresas, UADE." } },
+    { "@type": "Question", "name": "¿Cuál es más cara, UCA o UADE?", "acceptedAnswer": { "@type": "Answer", "text": "Las dos están en el rango medio-alto del mercado privado. UCA es levemente más cara en varias carreras. Ambas ofrecen becas por mérito académico." } },
+    { "@type": "Question", "name": "¿UCA es solo para católicos?", "acceptedAnswer": { "@type": "Answer", "text": "No. UCA acepta estudiantes de cualquier credo. El plan incluye materias con enfoque humanista cristiano (por ejemplo, una materia obligatoria de Doctrina Social de la Iglesia en varias carreras), pero no exige adhesión religiosa al alumno." } }
+  ],
+};
+
+const tabla = [
+  { criterio: "Tipo", a: "Privada católica", b: "Privada laica" },
+  { criterio: "Fundación", a: "1958", b: "1957" },
+  { criterio: "Alumnos", a: "25.000+", b: "40.000+" },
+  { criterio: "Fuerte en", a: "Derecho, humanidades, economía", b: "Negocios, ingeniería, tecnología" },
+  { criterio: "Costo mensual (aprox)", a: "$800.000 - $1.200.000 ARS", b: "$500.000 - $700.000 ARS" },
+  { criterio: "Sedes", a: "Buenos Aires + Rosario + Mendoza + Paraná", b: "Buenos Aires + online" },
+  { criterio: "Perfil del alumno", a: "Formación integral con base humanista", b: "Más corporativo y práctico" },
+  { criterio: "Investigación", a: "Fuerte en filosofía, teología, derecho", b: "Más orientada a negocios" },
+];
+---
+
+<Layout
+  title="UCA vs UADE 2027: cuál conviene — comparación completa"
+  description="Comparación directa entre UCA y UADE: dos privadas con perfiles muy distintos. Costos, enfoque, áreas fuertes y cuál conviene según tu caso."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Comparación 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">UCA vs UADE</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">Dos privadas con historia similar pero perfiles muy distintos. UCA viene de tradición católica y humanista; UADE del mundo corporativo. Te las comparamos.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-12">
+        <div class="grid gap-5 md:grid-cols-2">
+          <div class="rounded-2xl border-2 border-[#EB5E29] bg-white p-6">
+            <h2 class="text-2xl font-bold text-neutral-900">UCA</h2>
+            <p class="mt-1 text-sm text-neutral-600">Universidad Católica Argentina</p>
+            <p class="mt-4 text-neutral-700">Universidad privada de tradición católica. Fuerte en Derecho, Filosofía, Economía, Psicología y Comunicación. Cursada presencial, campus en Puerto Madero.</p>
+          </div>
+          <div class="rounded-2xl border-2 border-neutral-200 bg-white p-6">
+            <h2 class="text-2xl font-bold text-neutral-900">UADE</h2>
+            <p class="mt-1 text-sm text-neutral-600">Universidad Argentina de la Empresa</p>
+            <p class="mt-4 text-neutral-700">Fundada por la Cámara Argentina de Comercio. Foco en Negocios, Ingeniería, Economía y Administración. Presencial y online.</p>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Comparación directa</h2>
+          <div class="mt-6 overflow-x-auto rounded-xl border border-neutral-200">
+            <table class="w-full text-sm">
+              <thead class="bg-neutral-50"><tr><th class="px-4 py-3 text-left font-semibold">Criterio</th><th class="px-4 py-3 text-left font-semibold">UCA</th><th class="px-4 py-3 text-left font-semibold">UADE</th></tr></thead>
+              <tbody class="divide-y divide-neutral-100">
+                {tabla.map((r) => (<tr><td class="px-4 py-3 font-medium text-neutral-900">{r.criterio}</td><td class="px-4 py-3 text-neutral-700">{r.a}</td><td class="px-4 py-3 text-neutral-700">{r.b}</td></tr>))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Cuál elegir</h2>
+          <div class="mt-4 space-y-3">
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Si querés humanidades, filosofía o psicología</strong>: UCA gana sin discusión.</div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Si querés negocios o ingeniería</strong>: UADE tiene mejor vínculo con empresas.</div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Si buscás una experiencia más laica</strong>: UADE. UCA tiene materias de formación cristiana obligatorias.</div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Si vivís en Rosario, Mendoza o Paraná</strong>: UCA tiene sedes allá, UADE no.</div>
+          </div>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más comparaciones</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/uba-vs-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UTN →</a>
+            <a href="/up-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UP vs UADE →</a>
+            <a href="/austral-vs-ditella" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Austral vs Di Tella →</a>
+            <a href="/itba-vs-ingenieria-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">ITBA vs FIUBA →</a>
+            <a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking 2027 →</a>
+            <a href="/universidades" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Todas las universidades →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,96 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/austral-vs-ditella";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Austral o Di Tella para economía y negocios?", "acceptedAnswer": { "@type": "Answer", "text": "Di Tella es históricamente más reconocida en economía y ciencias sociales (es de las mejores de LatAm). Austral tiene fuerte en Medicina e IAE Business School (una de las mejores escuelas de MBA del continente). Para grado en economía: Di Tella. Para posgrado en negocios: Austral (IAE)." } },
+    { "@type": "Question", "name": "¿Cuál es más cara, Austral o Di Tella?", "acceptedAnswer": { "@type": "Answer", "text": "Son dos de las universidades más caras de Argentina. Precios similares (del orden de 1,5-2 millones ARS/mes). Ambas ofrecen becas muy generosas por mérito académico — en muchos casos cubren 50-100%." } },
+    { "@type": "Question", "name": "¿Son equivalentes en prestigio?", "acceptedAnswer": { "@type": "Answer", "text": "Las dos son top. Di Tella tiene más prestigio en economía, ciencias políticas y humanidades. Austral en medicina, derecho e ingeniería. Ambas tienen muy buena inserción internacional y redes de egresados fuertes." } }
+  ],
+};
+
+const tabla = [
+  { criterio: "Tipo", a: "Privada laica", b: "Privada laica" },
+  { criterio: "Fundación", a: "1991", b: "1991" },
+  { criterio: "Alumnos", a: "15.000+", b: "8.000+" },
+  { criterio: "Fuerte en", a: "Medicina, Negocios (IAE), Ingeniería", b: "Economía, Ciencia Política, Derecho" },
+  { criterio: "Campus", a: "Pilar (grande) + Puerto Madero", b: "Núñez (urbano)" },
+  { criterio: "Costo mensual (aprox)", a: "$1.300.000 - $1.800.000 ARS", b: "$1.400.000 - $1.900.000 ARS" },
+  { criterio: "Prestigio internacional", a: "IAE top en MBA", b: "Economía top en LatAm" },
+  { criterio: "Vida de campus", a: "Más americana (Pilar)", b: "Más urbana" },
+];
+---
+
+<Layout
+  title="Austral vs Di Tella 2027: cuál privada premium conviene — comparación"
+  description="Comparación entre Universidad Austral y Torcuato Di Tella: dos top privadas con perfiles muy distintos. Precios, carreras fuertes y vida estudiantil."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Comparación 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Austral vs Di Tella</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">Las dos privadas más premium de Argentina, fundadas el mismo año pero con perfiles opuestos. Comparamos sin vueltas.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-12">
+        <div class="grid gap-5 md:grid-cols-2">
+          <div class="rounded-2xl border-2 border-[#EB5E29] bg-white p-6">
+            <h2 class="text-2xl font-bold text-neutral-900">Austral</h2>
+            <p class="mt-1 text-sm text-neutral-600">Universidad Austral</p>
+            <p class="mt-4 text-neutral-700">Campus grande en Pilar, estilo americano. Fuerte en Medicina (Hospital Austral), IAE Business School (MBA top), Derecho e Ingeniería. Vinculada al Opus Dei, con ambiente formal.</p>
+          </div>
+          <div class="rounded-2xl border-2 border-neutral-200 bg-white p-6">
+            <h2 class="text-2xl font-bold text-neutral-900">Di Tella</h2>
+            <p class="mt-1 text-sm text-neutral-600">Universidad Torcuato Di Tella</p>
+            <p class="mt-4 text-neutral-700">Campus urbano en Núñez. Fuerte en Economía, Ciencia Política, Derecho, Historia y Negocios. Perfil académico, con prestigio internacional en economía (Nobel a J. Levy).</p>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Comparación directa</h2>
+          <div class="mt-6 overflow-x-auto rounded-xl border border-neutral-200">
+            <table class="w-full text-sm">
+              <thead class="bg-neutral-50"><tr><th class="px-4 py-3 text-left font-semibold">Criterio</th><th class="px-4 py-3 text-left font-semibold">Austral</th><th class="px-4 py-3 text-left font-semibold">Di Tella</th></tr></thead>
+              <tbody class="divide-y divide-neutral-100">
+                {tabla.map((r) => (<tr><td class="px-4 py-3 font-medium text-neutral-900">{r.criterio}</td><td class="px-4 py-3 text-neutral-700">{r.a}</td><td class="px-4 py-3 text-neutral-700">{r.b}</td></tr>))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Cuál elegir</h2>
+          <div class="mt-4 space-y-3">
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Si vas a Economía, Ciencia Política o Historia</strong>: Di Tella. Es la mejor opción del país en esas áreas.</div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Si vas a Medicina</strong>: Austral. El Hospital Austral da ventaja clínica única.</div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Si querés MBA o posgrado en negocios</strong>: Austral (IAE) es top mundial.</div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Si vivís lejos de Pilar</strong>: Di Tella es más accesible por el centro.</div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Si querés ambiente más laico/plural</strong>: Di Tella. Austral tiene vínculo con el Opus Dei.</div>
+          </div>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más comparaciones</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/uba-vs-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UTN →</a>
+            <a href="/up-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UP vs UADE →</a>
+            <a href="/uca-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UCA vs UADE →</a>
+            <a href="/itba-vs-ingenieria-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">ITBA vs FIUBA →</a>
+            <a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking 2027 →</a>
+            <a href="/universidades" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Todas las universidades →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

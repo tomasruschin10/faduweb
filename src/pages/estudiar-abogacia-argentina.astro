@@ -1,0 +1,98 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/estudiar-abogacia-argentina";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Dónde conviene estudiar Abogacía en Argentina?", "acceptedAnswer": { "@type": "Answer", "text": "En Argentina, la UBA concentra el mayor volumen y la mayor tradición. Entre las privadas, UCA, UTDT y UdeSA son muy valoradas. Para quien trabaja, la UBA permite cursar casi todo de noche y Siglo 21 tiene opción 100% virtual." } },
+    { "@type": "Question", "name": "¿Cuánto dura Abogacía en Argentina?", "acceptedAnswer": { "@type": "Answer", "text": "5 años en el plan oficial de UBA. Promedio real de egreso: 6-7 años. En UCA, UTDT y privadas suele ser más rápido (5-6 años) por el ritmo de cursada más intenso." } },
+    { "@type": "Question", "name": "¿Hace falta rendir alguna materia específica para entrar?", "acceptedAnswer": { "@type": "Answer", "text": "En UBA se entra por el CBC (Ciclo Básico Común) con 6 materias. Otras universidades tienen curso de ingreso. UCA pide una entrevista + examen de nivelación. Las privadas top tienen procesos más selectivos." } },
+    { "@type": "Question", "name": "¿Cuál es la salida laboral de Abogacía?", "acceptedAnswer": { "@type": "Answer", "text": "Litigio en tribunales, estudios jurídicos privados, administración pública, empresas (compliance, legales in-house), docencia e investigación. La competencia es alta en los primeros años, pero los perfiles especializados (tech, propiedad intelectual, tributario) tienen mejor sueldo." } }
+  ],
+};
+
+const universidades = [
+  { sigla: "UBA", nombre: "Universidad de Buenos Aires", tipo: "Pública", slug: "facultades", url: "/facultades", pros: ["La facultad más grande y tradicional", "Red de egresados enorme", "Gratuita"], contras: ["Cursada masiva", "Trámites burocráticos lentos"] },
+  { sigla: "UCA", nombre: "Universidad Católica Argentina", tipo: "Privada", slug: "uca", pros: ["Buena formación en derecho civil y penal", "Vinculación con estudios jurídicos tradicionales"], contras: ["Arancel medio-alto", "Perfil católico marcado"] },
+  { sigla: "UTDT", nombre: "Universidad Torcuato Di Tella", tipo: "Privada", slug: "ditella", pros: ["Enfoque internacional y moderno", "Alta tasa de empleabilidad"], contras: ["Arancel muy alto", "Menos presencia en tribunales clásicos"] },
+  { sigla: "UdeSA", nombre: "Universidad de San Andrés", tipo: "Privada", slug: "san-andres", pros: ["Egresados muy valorados", "Vínculos internacionales"], contras: ["Muy selectiva", "Arancel premium"] },
+  { sigla: "Austral", nombre: "Universidad Austral", tipo: "Privada", slug: "austral", pros: ["Facultad bien evaluada", "Buenas oportunidades de intercambio"], contras: ["Campus lejos del centro", "Arancel alto"] },
+];
+---
+
+<Layout
+  title="Estudiar Abogacía en Argentina 2027: dónde, cuánto dura y salida laboral"
+  description="Guía para estudiar Abogacía en Argentina: UBA, UCA, UTDT, San Andrés, Austral. Comparamos costos, duración real, prestigio y salida laboral en estudios y empresas."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía 2027 · Carreras universitarias</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Estudiar Abogacía en Argentina</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">Dónde conviene estudiar Abogacía según tu caso. Comparamos UBA, UCA, Di Tella, San Andrés y Austral: costos, prestigio, tiempo real de cursada y perfil de egresado.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-12">
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Datos básicos</h2>
+          <dl class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Duración plan</dt><dd class="mt-1 font-semibold text-neutral-900">5 años</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Egreso real</dt><dd class="mt-1 font-semibold text-neutral-900">6-7 años</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Título</dt><dd class="mt-1 font-semibold text-neutral-900">Abogado/a</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Nocturna</dt><dd class="mt-1 font-semibold text-neutral-900">Sí (UBA)</dd></div>
+          </dl>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Las 5 mejores universidades</h2>
+          <div class="mt-6 space-y-5">
+            {universidades.map((u, i) => (
+              <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+                <div class="flex items-start gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EB5E29] text-white font-bold">#{i + 1}</div>
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-baseline gap-2">
+                      <h3 class="text-lg font-bold text-neutral-900">{u.sigla}</h3>
+                      <span class="text-sm text-neutral-600">— {u.nombre}</span>
+                      <span class="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-700">{u.tipo}</span>
+                    </div>
+                    <div class="mt-3 grid gap-3 md:grid-cols-2">
+                      <div><p class="text-xs font-semibold uppercase text-emerald-600">A favor</p><ul class="mt-1 list-disc pl-5 text-sm text-neutral-700 space-y-1">{u.pros.map((p) => <li>{p}</li>)}</ul></div>
+                      <div><p class="text-xs font-semibold uppercase text-red-500">En contra</p><ul class="mt-1 list-disc pl-5 text-sm text-neutral-700 space-y-1">{u.contras.map((c) => <li>{c}</li>)}</ul></div>
+                    </div>
+                    <a href={u.url ?? `/universidad/${u.slug}`} class="mt-4 inline-flex items-center text-sm font-semibold text-[#EB5E29] hover:underline">Ver detalle de {u.sigla} →</a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Salida laboral</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">La abogacía en Argentina tiene mercado estable. Los primeros años en estudios grandes pagan poco pero forman. Áreas con mejor remuneración: compliance corporativo, legales de empresas tech (derecho digital, propiedad intelectual), derecho tributario, M&A y arbitraje internacional. Para litigio tradicional hay sobre-oferta.</p>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Explorá más</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking 2027 →</a>
+            <a href="/estudiar-medicina-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Medicina →</a>
+            <a href="/estudiar-ingenieria-informatica-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Ing. Informática →</a>
+            <a href="/estudiar-psicologia-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Psicología →</a>
+            <a href="/estudiar-diseno-grafico-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Diseño →</a>
+            <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz carrera →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,98 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/estudiar-diseno-grafico-argentina";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Dónde conviene estudiar Diseño Gráfico en Argentina?", "acceptedAnswer": { "@type": "Answer", "text": "FADU UBA tiene la tradición y volumen más grande, con enfoque conceptual y proyectual fuerte. UP y UADE son privadas con cursada más intensa y vínculos corporativos. UBA tiene plan más teórico, UP más aplicado." } },
+    { "@type": "Question", "name": "¿Cuánto dura Diseño Gráfico?", "acceptedAnswer": { "@type": "Answer", "text": "4-5 años según universidad. UBA tiene 5 años pero el egreso real supera los 6 por la carga de talleres. UP y UADE suelen ser más rápidas." } },
+    { "@type": "Question", "name": "¿Hace falta saber dibujar para entrar?", "acceptedAnswer": { "@type": "Answer", "text": "No es obligatorio. Las primeras materias enseñan técnicas básicas. Lo que sí ayuda muchísimo es tener curiosidad visual, conocer referentes y haber hecho algo creativo antes (aunque sea por hobby)." } },
+    { "@type": "Question", "name": "¿Diseño Gráfico tiene buena salida laboral?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, aunque muy fragmentada. Las salidas típicas: agencias de diseño/publicidad, estudios in-house de marcas, freelance (muy común), productoras, editoriales. Los diseñadores que combinan con UX/UI y motion tienen mejores sueldos." } }
+  ],
+};
+
+const universidades = [
+  { sigla: "UBA (FADU)", nombre: "Universidad de Buenos Aires", tipo: "Pública", slug: "facultades", url: "/facultades", pros: ["La facultad de diseño más grande de LatAm", "Red de egresados enorme", "Gratuita"], contras: ["Talleres masivos", "Ritmo lento por burocracia"] },
+  { sigla: "UP", nombre: "Universidad de Palermo", tipo: "Privada", slug: "up", pros: ["Vínculos con agencias y estudios", "Ritmo rápido de egreso", "Infraestructura buena"], contras: ["Arancel medio", "Más aplicado que teórico"] },
+  { sigla: "UADE", nombre: "Universidad Argentina de la Empresa", tipo: "Privada", slug: "uade", pros: ["Buena para quien busca empleo rápido", "Carrera corta (4 años)"], contras: ["Arancel medio-alto", "Menor prestigio artístico que UBA"] },
+  { sigla: "UTDT", nombre: "Universidad Torcuato Di Tella", tipo: "Privada", slug: "ditella", pros: ["Comisiones chicas", "Enfoque teórico-conceptual fuerte"], contras: ["Arancel premium", "Poca oferta de especializaciones"] },
+  { sigla: "UB", nombre: "Universidad de Belgrano", tipo: "Privada", slug: "ub", pros: ["Opción intermedia en precio y prestigio"], contras: ["Menor red de egresados que UBA/UP"] },
+];
+---
+
+<Layout
+  title="Estudiar Diseño Gráfico en Argentina 2027: dónde, cuánto cuesta y salida"
+  description="Guía para estudiar Diseño Gráfico en Argentina: FADU UBA, UP, UADE, Di Tella, UB. Comparamos enfoques, duración, costos y salida laboral en agencias y freelance."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía 2027 · Carreras universitarias</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Estudiar Diseño Gráfico en Argentina</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">Dónde conviene estudiar diseño gráfico según el perfil que querés. Comparamos FADU UBA, UP, UADE, Di Tella y UB: planes de estudio, duración real y salida laboral.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-12">
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Datos básicos</h2>
+          <dl class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Duración plan</dt><dd class="mt-1 font-semibold text-neutral-900">4-5 años</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Egreso real UBA</dt><dd class="mt-1 font-semibold text-neutral-900">6-7 años</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Título</dt><dd class="mt-1 font-semibold text-neutral-900">Diseñador Gráfico</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Modalidad</dt><dd class="mt-1 font-semibold text-neutral-900">Taller presencial</dd></div>
+          </dl>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Las 5 mejores universidades</h2>
+          <div class="mt-6 space-y-5">
+            {universidades.map((u, i) => (
+              <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+                <div class="flex items-start gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EB5E29] text-white font-bold">#{i + 1}</div>
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-baseline gap-2">
+                      <h3 class="text-lg font-bold text-neutral-900">{u.sigla}</h3>
+                      <span class="text-sm text-neutral-600">— {u.nombre}</span>
+                      <span class="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-700">{u.tipo}</span>
+                    </div>
+                    <div class="mt-3 grid gap-3 md:grid-cols-2">
+                      <div><p class="text-xs font-semibold uppercase text-emerald-600">A favor</p><ul class="mt-1 list-disc pl-5 text-sm text-neutral-700 space-y-1">{u.pros.map((p) => <li>{p}</li>)}</ul></div>
+                      <div><p class="text-xs font-semibold uppercase text-red-500">En contra</p><ul class="mt-1 list-disc pl-5 text-sm text-neutral-700 space-y-1">{u.contras.map((c) => <li>{c}</li>)}</ul></div>
+                    </div>
+                    <a href={u.url ?? `/universidad/${u.slug}`} class="mt-4 inline-flex items-center text-sm font-semibold text-[#EB5E29] hover:underline">Ver detalle de {u.sigla} →</a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Salida laboral</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">Diseño gráfico tiene un mercado amplio pero fragmentado: agencias publicitarias, estudios de branding, in-house de marcas, editorial, packaging, UX/UI, motion graphics, freelance y clientes internacionales. Los diseñadores que combinan diseño con herramientas digitales (UX, UI, No-Code, Figma avanzado) tienen sueldos sensiblemente más altos y mejor acceso al mercado global.</p>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Explorá más</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking 2027 →</a>
+            <a href="/estudiar-medicina-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Medicina →</a>
+            <a href="/estudiar-ingenieria-informatica-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Ing. Informática →</a>
+            <a href="/estudiar-abogacia-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Abogacía →</a>
+            <a href="/estudiar-psicologia-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Psicología →</a>
+            <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz carrera →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

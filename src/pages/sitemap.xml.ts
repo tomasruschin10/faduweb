@@ -68,6 +68,17 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/beca-sarmiento-uba`, changefreq: "monthly", priority: 0.7 },
     { loc: `${SITE}/pasantias-uba`, changefreq: "monthly", priority: 0.8 },
     { loc: `${SITE}/universidades`, changefreq: "weekly", priority: 0.9 },
+    { loc: `${SITE}/ranking-universidades-argentina-2027`, changefreq: "weekly", priority: 0.95 },
+    { loc: `${SITE}/estudiar-medicina-argentina`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/estudiar-ingenieria-informatica-argentina`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/estudiar-abogacia-argentina`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/estudiar-psicologia-argentina`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/estudiar-diseno-grafico-argentina`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/uba-vs-utn`, changefreq: "monthly", priority: 0.85 },
+    { loc: `${SITE}/up-vs-uade`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/uca-vs-uade`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/austral-vs-ditella`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/itba-vs-ingenieria-uba`, changefreq: "monthly", priority: 0.85 },
   ];
 
   // Landings por universidad (Argentina + LatAm)

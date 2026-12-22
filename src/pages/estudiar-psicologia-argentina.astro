@@ -1,0 +1,98 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/estudiar-psicologia-argentina";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Dónde conviene estudiar Psicología en Argentina?", "acceptedAnswer": { "@type": "Answer", "text": "UBA es la que concentra el mayor volumen y la mayor tradición. Su enfoque es fuertemente psicoanalítico. UNLP y UNC tienen propuestas más amplias (cognitivo, sistémico, humanista). UCA es más humanista. UP tiene enfoque integrador y es una opción para quien trabaja." } },
+    { "@type": "Question", "name": "¿Cuánto dura Psicología en Argentina?", "acceptedAnswer": { "@type": "Answer", "text": "5 años en el plan oficial. Egreso real promedio: 7 años por la cantidad de materias prácticas y pasantías obligatorias. En privadas suele ser más rápido (5-6)." } },
+    { "@type": "Question", "name": "¿Psicología UBA es solo psicoanálisis?", "acceptedAnswer": { "@type": "Answer", "text": "No exclusivamente, pero el plan de estudios y la mayoría de las cátedras tienen enfoque psicoanalítico. Para formarte en terapia cognitivo-conductual o sistémica, los enfoques alternativos los vas a tener que buscar en posgrado o cursar en cátedras específicas minoritarias." } },
+    { "@type": "Question", "name": "¿Puedo ejercer apenas me recibo?", "acceptedAnswer": { "@type": "Answer", "text": "En Argentina sí, con el título de grado habilitás para ejercer como psicólogo clínico. Pero la práctica profesional real requiere formación continua (supervisión, posgrado, análisis personal). La mayoría de los recién recibidos empieza como pasante en centros de salud mientras hace su propio proceso de formación." } }
+  ],
+};
+
+const universidades = [
+  { sigla: "UBA", nombre: "Universidad de Buenos Aires", tipo: "Pública", slug: "facultades", url: "/facultades", pros: ["La facultad de psicología más grande de LatAm", "Red enorme de contactos y supervisión", "Gratuita"], contras: ["Enfoque psicoanalítico predominante", "Pocas horas de clínica práctica"] },
+  { sigla: "UNLP", nombre: "Universidad Nacional de La Plata", tipo: "Pública", slug: "unlp", pros: ["Plan más amplio en enfoques", "Prestigio académico"], contras: ["Requiere mudanza si no sos de La Plata"] },
+  { sigla: "UCA", nombre: "Universidad Católica Argentina", tipo: "Privada", slug: "uca", pros: ["Mirada más humanista", "Cursos más chicos"], contras: ["Arancel medio", "Marco teológico marcado"] },
+  { sigla: "UP", nombre: "Universidad de Palermo", tipo: "Privada", slug: "up", pros: ["Enfoque integrador", "Flexibilidad horaria"], contras: ["Arancel medio", "Menos tradición que públicas"] },
+  { sigla: "Siglo 21", nombre: "Universidad Siglo 21", tipo: "Privada", slug: "siglo21", pros: ["Modalidad a distancia disponible", "Para quien vive lejos de los centros urbanos"], contras: ["Menos redes de supervisión presencial"] },
+];
+---
+
+<Layout
+  title="Estudiar Psicología en Argentina 2027: dónde, enfoques y salida laboral"
+  description="Guía para estudiar Psicología en Argentina: UBA, UNLP, UCA, UP, Siglo 21. Comparamos enfoques teóricos, costos, duración real y ejercicio profesional."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía 2027 · Carreras universitarias</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Estudiar Psicología en Argentina</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">Dónde conviene estudiar Psicología según el enfoque que te interese. Comparamos UBA, UNLP, UCA, UP y Siglo 21: planes de estudio, tiempo real y ejercicio profesional.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-12">
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Datos básicos</h2>
+          <dl class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Duración plan</dt><dd class="mt-1 font-semibold text-neutral-900">5 años</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Egreso real</dt><dd class="mt-1 font-semibold text-neutral-900">7 años</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Título</dt><dd class="mt-1 font-semibold text-neutral-900">Lic. en Psicología</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Nocturna</dt><dd class="mt-1 font-semibold text-neutral-900">Sí</dd></div>
+          </dl>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Las 5 mejores universidades</h2>
+          <div class="mt-6 space-y-5">
+            {universidades.map((u, i) => (
+              <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+                <div class="flex items-start gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EB5E29] text-white font-bold">#{i + 1}</div>
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-baseline gap-2">
+                      <h3 class="text-lg font-bold text-neutral-900">{u.sigla}</h3>
+                      <span class="text-sm text-neutral-600">— {u.nombre}</span>
+                      <span class="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-700">{u.tipo}</span>
+                    </div>
+                    <div class="mt-3 grid gap-3 md:grid-cols-2">
+                      <div><p class="text-xs font-semibold uppercase text-emerald-600">A favor</p><ul class="mt-1 list-disc pl-5 text-sm text-neutral-700 space-y-1">{u.pros.map((p) => <li>{p}</li>)}</ul></div>
+                      <div><p class="text-xs font-semibold uppercase text-red-500">En contra</p><ul class="mt-1 list-disc pl-5 text-sm text-neutral-700 space-y-1">{u.contras.map((c) => <li>{c}</li>)}</ul></div>
+                    </div>
+                    <a href={u.url ?? `/universidad/${u.slug}`} class="mt-4 inline-flex items-center text-sm font-semibold text-[#EB5E29] hover:underline">Ver detalle de {u.sigla} →</a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Salida laboral</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">Las salidas tradicionales (clínica individual) tienen mercado pero son competitivas y los primeros años pagan poco. Áreas con mejor demanda hoy: psicología laboral y organizacional (RRHH de empresas medianas y grandes), neuropsicología, psicología educacional. También crecen las modalidades online y los perfiles especializados en EMDR, terapia cognitiva y perinatalidad.</p>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Explorá más</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking 2027 →</a>
+            <a href="/estudiar-medicina-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Medicina →</a>
+            <a href="/estudiar-ingenieria-informatica-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Ing. Informática →</a>
+            <a href="/estudiar-abogacia-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Abogacía →</a>
+            <a href="/estudiar-diseno-grafico-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Diseño →</a>
+            <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz carrera →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

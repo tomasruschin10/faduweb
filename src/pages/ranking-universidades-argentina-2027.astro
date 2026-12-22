@@ -1,0 +1,202 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/ranking-universidades-argentina-2027";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuál es la mejor universidad de Argentina en 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende del área. En rankings internacionales (QS, THE) la UBA aparece consistentemente como la mejor universidad de Argentina y una de las mejores de Latinoamérica. Universidad Austral e ITBA destacan entre las privadas. Para ingeniería, UBA, UTN e ITBA lideran; para derecho, UBA, UCA y Di Tella; para negocios, San Andrés, Torcuato Di Tella y UP.",
+      },
+    },
+    {
+      "@type": "Question",
+      "name": "¿Las universidades públicas son mejores que las privadas en Argentina?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No hay una respuesta única. Las públicas (UBA, UTN, UNLP, UNC) tienen prestigio académico alto, carreras gratuitas y volumen enorme, pero menos personalización. Las privadas top (Austral, San Andrés, Di Tella, ITBA) ofrecen menos alumnos por curso, más apoyo individual y conexiones con el mundo corporativo, pero son arancelados.",
+      },
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué universidad tiene mejor salida laboral en Argentina?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Según encuestas de empleadores, la UBA sigue teniendo la marca más reconocida en Argentina. Para ingeniería, UTN e ITBA tienen tasas de empleo altísimas. En negocios, San Andrés y Di Tella tienen las redes de egresados más valoradas. Para medicina, UBA, Austral y UCA están entre las más demandadas.",
+      },
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto cuesta estudiar en las universidades privadas argentinas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Los valores varían mucho: Universidad de Palermo y UADE rondan los $500.000-$700.000 ARS mensuales (2027), UCA y UCEMA entre $800.000-$1.200.000, y las más premium (Di Tella, San Andrés, Austral, ITBA) desde $1.300.000 en adelante. Todas ofrecen becas y planes de financiación.",
+      },
+    },
+  ],
+};
+
+const topPublicas = [
+  { sigla: "UBA", nombre: "Universidad de Buenos Aires", slug: "facultades", url: "/facultades", hl: "Mejor pública · QS Top 100 LatAm", nota: "La más grande y prestigiosa de Argentina. 400.000+ alumnos." },
+  { sigla: "UNLP", nombre: "Universidad Nacional de La Plata", slug: "unlp", hl: "Top 3 públicas · ciencias exactas y humanidades", nota: "Prestigio académico muy alto. 17 facultades. 120.000+ alumnos." },
+  { sigla: "UNC", nombre: "Universidad Nacional de Córdoba", slug: "unc", hl: "La más antigua de Argentina", nota: "Fundada en 1613. 140.000+ alumnos. Fuerte tradición en medicina y derecho." },
+  { sigla: "UTN", nombre: "Universidad Tecnológica Nacional", slug: "utn", hl: "Mejor pública en ingeniería", nota: "Especializada en ingeniería. 30+ sedes en todo el país. 100.000+ alumnos." },
+  { sigla: "UNR", nombre: "Universidad Nacional de Rosario", slug: "unr", hl: "Fuerte en salud y económicas", nota: "La universidad más grande del litoral. 80.000+ alumnos." },
+];
+
+const topPrivadas = [
+  { sigla: "UdeSA", nombre: "Universidad de San Andrés", slug: "san-andres", hl: "Mejor privada en ciencias sociales y economía", nota: "Muy selectiva. Egresados muy valorados en consultoras y bancos." },
+  { sigla: "UTDT", nombre: "Universidad Torcuato Di Tella", slug: "ditella", hl: "Top en economía y derecho", nota: "Prestigio internacional en economía. Investigación de alto nivel." },
+  { sigla: "Austral", nombre: "Universidad Austral", slug: "austral", hl: "Top en medicina y negocios", nota: "Campus en Pilar. Facultad de Medicina muy valorada." },
+  { sigla: "ITBA", nombre: "Instituto Tecnológico de Buenos Aires", slug: "itba", hl: "Top en ingenierías", nota: "Formación muy exigente. Alta inserción laboral en tech." },
+  { sigla: "UCA", nombre: "Universidad Católica Argentina", slug: "uca", hl: "Fuerte en derecho y humanidades", nota: "Tradición humanística. Buena en abogacía, economía y psicología." },
+  { sigla: "UP", nombre: "Universidad de Palermo", slug: "up", hl: "La más grande entre las privadas", nota: "50.000+ alumnos. Fuerte en diseño, comunicación y negocios." },
+  { sigla: "UADE", nombre: "Universidad Argentina de la Empresa", slug: "uade", hl: "Eje negocios y tecnología", nota: "40.000+ alumnos. Vínculo fuerte con el mundo corporativo." },
+];
+
+const porArea = [
+  { area: "Medicina", top: ["UBA", "UNC", "UNLP", "Austral", "UCA"] },
+  { area: "Ingeniería Informática / Ciencias de Datos", top: ["UBA", "ITBA", "UTN", "UP", "Austral"] },
+  { area: "Abogacía", top: ["UBA", "UCA", "UTDT", "UdeSA", "Austral"] },
+  { area: "Economía y Finanzas", top: ["UdeSA", "UTDT", "UBA", "UCEMA", "UCA"] },
+  { area: "Diseño (Gráfico, Industrial, Imagen y Sonido)", top: ["UBA (FADU)", "UP", "UADE", "UTDT", "UB"] },
+  { area: "Psicología", top: ["UBA", "UNLP", "UCA", "UP", "Siglo 21"] },
+  { area: "Arquitectura", top: ["UBA (FADU)", "UNLP", "UNC", "UCA", "UP"] },
+  { area: "Administración y Negocios", top: ["UdeSA", "UTDT", "UCEMA", "UBA", "UADE"] },
+];
+---
+
+<Layout
+  title="Ranking de universidades argentinas 2027: las mejores por carrera y tipo"
+  description="Ranking de las mejores universidades de Argentina en 2027: públicas (UBA, UTN, UNLP, UNC), privadas (Austral, Di Tella, ITBA, San Andrés) y las top por carrera (medicina, ingeniería, derecho, negocios)."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Ranking Argentina · 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Las mejores universidades de Argentina en 2027
+        </h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">
+          Ranking armado con rankings internacionales (QS, THE), tasas de empleabilidad, prestigio académico y tamaño.
+          Separamos públicas y privadas, y listamos las mejores por área. Sin ranking inventado y sin publicidad.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-12">
+
+        <!-- Top públicas -->
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Top públicas nacionales</h2>
+          <p class="mt-2 text-neutral-700">Gratuitas, con más volumen y la mayor marca académica del país.</p>
+          <div class="mt-6 space-y-4">
+            {topPublicas.map((u, i) => (
+              <a href={u.url ?? `/universidad/${u.slug}`} class="block rounded-2xl border border-neutral-200 bg-white p-5 hover:border-[#EB5E29] hover:shadow-md transition">
+                <div class="flex items-start gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EB5E29] text-white font-bold">#{i + 1}</div>
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-baseline gap-2">
+                      <h3 class="text-lg font-bold text-neutral-900">{u.sigla}</h3>
+                      <span class="text-sm text-neutral-600">— {u.nombre}</span>
+                    </div>
+                    <p class="mt-1 text-sm font-medium text-[#EB5E29]">{u.hl}</p>
+                    <p class="mt-2 text-sm text-neutral-700">{u.nota}</p>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Top privadas -->
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Top privadas</h2>
+          <p class="mt-2 text-neutral-700">Arancelados. Menos alumnos por curso, más apoyo personalizado, redes corporativas.</p>
+          <div class="mt-6 space-y-4">
+            {topPrivadas.map((u, i) => (
+              <a href={`/universidad/${u.slug}`} class="block rounded-2xl border border-neutral-200 bg-white p-5 hover:border-[#EB5E29] hover:shadow-md transition">
+                <div class="flex items-start gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-neutral-900 font-bold">#{i + 1}</div>
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-baseline gap-2">
+                      <h3 class="text-lg font-bold text-neutral-900">{u.sigla}</h3>
+                      <span class="text-sm text-neutral-600">— {u.nombre}</span>
+                    </div>
+                    <p class="mt-1 text-sm font-medium text-[#EB5E29]">{u.hl}</p>
+                    <p class="mt-2 text-sm text-neutral-700">{u.nota}</p>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Por área -->
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Mejores universidades por carrera</h2>
+          <p class="mt-2 text-neutral-700">Para que elijas según lo que vas a estudiar, no solo por el prestigio general.</p>
+          <div class="mt-6 grid gap-4 md:grid-cols-2">
+            {porArea.map((a) => (
+              <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-5">
+                <h3 class="font-semibold text-neutral-900">{a.area}</h3>
+                <ol class="mt-3 space-y-1 text-sm text-neutral-700">
+                  {a.top.map((t, i) => (
+                    <li><span class="font-semibold text-neutral-900">{i + 1}.</span> {t}</li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Cómo elegir -->
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Cómo usar este ranking</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">
+            Un ranking es un disparador, no una decisión. Al elegir universidad en Argentina conviene mirar:
+          </p>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Área en la que te querés formar:</strong> el ranking general no vale tanto si la facultad de tu carrera específica no está entre las mejores.</li>
+            <li><strong>Pública vs privada:</strong> plata, perfil social, personalización de cursada, carga horaria.</li>
+            <li><strong>Ciudad y traslado:</strong> estudiar en UNC si vivís en Buenos Aires implica mudanza completa.</li>
+            <li><strong>Modalidad:</strong> si trabajás full-time, mirá qué universidad tiene nocturna completa o virtual.</li>
+            <li><strong>Egresados que conocés:</strong> hablá con 2-3 personas que ya terminaron la carrera que querés en esa universidad.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">¿Dudás entre dos?</h2>
+          <p class="mt-2 text-neutral-700">
+            Si todavía no sabés qué carrera te va, hicimos un quiz vocacional de 2 minutos para orientarte.
+          </p>
+          <a href="/que-carrera-uba" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">
+            Hacer el quiz →
+          </a>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Explorá cada universidad en detalle</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/universidades" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Todas las universidades →</a>
+            <a href="/facultades" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Facultades UBA →</a>
+            <a href="/universidad/utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UTN →</a>
+            <a href="/universidad/unlp" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UNLP →</a>
+            <a href="/universidad/unc" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UNC →</a>
+            <a href="/universidad/up" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UP →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

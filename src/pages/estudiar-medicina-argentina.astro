@@ -1,0 +1,118 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/estudiar-medicina-argentina";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Dónde estudiar medicina en Argentina?", "acceptedAnswer": { "@type": "Answer", "text": "En Argentina hay varias opciones: UBA, UNLP, UNC, UNR, UNT entre las públicas; Austral, UCA, Favaloro entre las privadas. UBA concentra el mayor volumen. Austral y UCA tienen cursada más personalizada pero son arancelados." } },
+    { "@type": "Question", "name": "¿Cuánto dura Medicina en Argentina?", "acceptedAnswer": { "@type": "Answer", "text": "La carrera de grado dura 6 años en todas las universidades. Después hay que hacer la residencia (3-5 años más según especialidad). En total, para ser especialista: 9-11 años." } },
+    { "@type": "Question", "name": "¿Hay examen de ingreso en Medicina UBA?", "acceptedAnswer": { "@type": "Answer", "text": "No en UBA. Se accede por el CBC (Ciclo Básico Común) que son 6 materias de un año. Otras universidades sí tienen examen: UNLP, UNC, UNR tienen cursos de nivelación o exámenes de ingreso. Las privadas (Austral, UCA) tienen procesos de admisión con entrevistas." } },
+    { "@type": "Question", "name": "¿Cuánto cuesta estudiar medicina en Argentina?", "acceptedAnswer": { "@type": "Answer", "text": "En UBA, UNLP, UNC y públicas es gratuita para argentinos y residentes. En privadas: Austral $1.3M-$1.8M ARS/mes aprox., UCA $900K-$1.2M, Favaloro similar a Austral. Suma + materiales, libros, uniformes, instrumentos. Son valores aproximados de 2027." } }
+  ],
+};
+
+const universidades = [
+  { sigla: "UBA", nombre: "Universidad de Buenos Aires", tipo: "Pública", slug: "facultades", url: "/facultades", pros: ["Mayor volumen y tradición", "Hospitales de alta complejidad para prácticas", "Gratuita"], contras: ["Cursos masivos", "Tiempo de espera para prácticas"] },
+  { sigla: "UNLP", nombre: "Universidad Nacional de La Plata", tipo: "Pública", slug: "unlp", pros: ["Prestigio académico alto", "Buenos hospitales universitarios", "Gratuita"], contras: ["Requiere mudanza si no sos de La Plata"] },
+  { sigla: "UNC", nombre: "Universidad Nacional de Córdoba", tipo: "Pública", slug: "unc", pros: ["La más antigua del país", "Red de hospitales en Córdoba", "Gratuita"], contras: ["Cursada intensa, deserción alta en primer año"] },
+  { sigla: "Austral", nombre: "Universidad Austral", tipo: "Privada", slug: "austral", pros: ["Cursos chicos", "Hospital Austral propio", "Tasa de empleabilidad alta"], contras: ["Arancel alto", "Carga horaria muy exigente"] },
+  { sigla: "UCA", nombre: "Universidad Católica Argentina", tipo: "Privada", slug: "uca", pros: ["Menor cantidad de alumnos", "Buena red de convenios con hospitales"], contras: ["Arancel medio-alto"] },
+];
+---
+
+<Layout
+  title="Estudiar Medicina en Argentina 2027: dónde, cuánto dura y cuánto cuesta"
+  description="Guía completa para estudiar medicina en Argentina: UBA, UNLP, UNC, Austral, UCA. Dónde conviene según tu caso, requisitos, duración, costos y residencias."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía 2027 · Carreras universitarias</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Estudiar Medicina en Argentina</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">Dónde conviene estudiar medicina según tu caso. Comparamos las principales universidades (UBA, UNLP, UNC, Austral, UCA), con costos reales, requisitos de ingreso y pros/contras de cada una.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-12">
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Datos básicos de la carrera</h2>
+          <dl class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Duración grado</dt><dd class="mt-1 font-semibold text-neutral-900">6 años</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Residencia</dt><dd class="mt-1 font-semibold text-neutral-900">3-5 años</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Título oficial</dt><dd class="mt-1 font-semibold text-neutral-900">Médico/a</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Modalidad</dt><dd class="mt-1 font-semibold text-neutral-900">Presencial</dd></div>
+          </dl>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Las 5 mejores universidades para Medicina</h2>
+          <div class="mt-6 space-y-5">
+            {universidades.map((u, i) => (
+              <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+                <div class="flex items-start gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EB5E29] text-white font-bold">#{i + 1}</div>
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-baseline gap-2">
+                      <h3 class="text-lg font-bold text-neutral-900">{u.sigla}</h3>
+                      <span class="text-sm text-neutral-600">— {u.nombre}</span>
+                      <span class="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-700">{u.tipo}</span>
+                    </div>
+                    <div class="mt-3 grid gap-3 md:grid-cols-2">
+                      <div>
+                        <p class="text-xs font-semibold uppercase text-emerald-600">A favor</p>
+                        <ul class="mt-1 list-disc pl-5 text-sm text-neutral-700 space-y-1">
+                          {u.pros.map((p) => <li>{p}</li>)}
+                        </ul>
+                      </div>
+                      <div>
+                        <p class="text-xs font-semibold uppercase text-red-500">En contra</p>
+                        <ul class="mt-1 list-disc pl-5 text-sm text-neutral-700 space-y-1">
+                          {u.contras.map((c) => <li>{c}</li>)}
+                        </ul>
+                      </div>
+                    </div>
+                    <a href={u.url ?? `/universidad/${u.slug}`} class="mt-4 inline-flex items-center text-sm font-semibold text-[#EB5E29] hover:underline">Ver detalle de {u.sigla} →</a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Salida laboral</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">La medicina en Argentina tiene demanda estable en el sistema público, pero el sueldo real depende de cuántos trabajos acumulás (hospital + guardias + consultorio privado). El 90% de los médicos recién recibidos entra a residencia pública. Al terminar la especialidad, hay cuellos de botella en algunas (cirugía general, medicina interna) y escasez en otras (medicina familiar, diagnóstico por imágenes, patología).</p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Antes de decidir</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li>Hablá con estudiantes de 4º y 5º año. No con recién ingresados — todavía no saben.</li>
+            <li>Visitá el hospital universitario de cada opción. Las prácticas se hacen ahí los últimos años.</li>
+            <li>Si trabajás, sumá horas: medicina es incompatible con trabajo full-time en la mayoría de los casos.</li>
+            <li>Chequeá tasa de deserción del primer año. En varias públicas supera el 50%.</li>
+          </ul>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Explorá más</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking universidades 2027 →</a>
+            <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz carrera →</a>
+            <a href="/estudiar-ingenieria-informatica-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Ing. Informática →</a>
+            <a href="/estudiar-abogacia-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Abogacía →</a>
+            <a href="/estudiar-psicologia-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Psicología →</a>
+            <a href="/estudiar-diseno-grafico-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Diseño Gráfico →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
