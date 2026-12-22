@@ -1,0 +1,177 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { fetchChairRanking } from "@/lib/ssr-api";
+
+const facultyRankings = await fetchChairRanking();
+
+const totalChairsRated = facultyRankings.reduce(
+  (acc, f) => acc + (f.total_rated_chairs || 0),
+  0,
+);
+const totalFaculties = facultyRankings.length;
+
+const canonicalUrl = "https://muyapp.com/rankings/catedras-mejor-y-peor-2027";
+const pageTitle = "Las cátedras mejor y peor rankeadas de la UBA en 2027 — Muy App";
+const pageDescription = `Ranking de ${totalChairsRated} cátedras evaluadas por estudiantes de ${totalFaculties} facultades de la UBA, ordenadas por calidad docente. Datos de usuarios reales de Muy App.`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: pageTitle,
+  description: pageDescription,
+  numberOfItems: totalChairsRated,
+  itemListElement: facultyRankings.flatMap((f) =>
+    f.top.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: c.url,
+      name: `${c.subject_name} — ${c.chair} (${f.faculty_name})`,
+    })),
+  ),
+};
+
+function stars(n: number): string {
+  const full = Math.round(n);
+  return "★".repeat(full) + "☆".repeat(Math.max(0, 5 - full));
+}
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  url={canonicalUrl}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-[#FFF6F1] to-white py-14">
+      <div class="mx-auto max-w-5xl px-6">
+        <nav class="text-xs text-neutral-500 mb-6">
+          <a href="/" class="hover:text-[#EB5E29]">Inicio</a>
+          <span class="mx-2">›</span>
+          <span class="text-neutral-900">Rankings</span>
+        </nav>
+        <h1 class="text-3xl md:text-4xl font-bold text-neutral-900">
+          Las cátedras mejor y peor rankeadas de la UBA en 2027
+        </h1>
+        <p class="mt-4 max-w-2xl text-neutral-600 text-lg">
+          Ranking construido a partir de las calificaciones de calidad docente
+          que cargaron los estudiantes en <a href="/" class="text-[#EB5E29] hover:underline">Muy App</a>.
+          Solo se incluyen cátedras con al menos 10 calificaciones reales.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-6 text-sm">
+          <div>
+            <div class="text-neutral-500">Cátedras rankeadas</div>
+            <div class="text-2xl font-bold text-neutral-900">{totalChairsRated.toLocaleString("es-AR")}</div>
+          </div>
+          <div>
+            <div class="text-neutral-500">Facultades</div>
+            <div class="text-2xl font-bold text-neutral-900">{totalFaculties}</div>
+          </div>
+          <div>
+            <div class="text-neutral-500">Escala</div>
+            <div class="text-2xl font-bold text-neutral-900">0 a 5</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-10">
+      <div class="mx-auto max-w-5xl px-6 space-y-12">
+        {facultyRankings.map((f) => (
+          <div>
+            <h2 class="text-2xl font-bold text-neutral-900 mb-1">{f.faculty_name}</h2>
+            <p class="text-sm text-neutral-500 mb-6">
+              {f.total_rated_chairs} cátedras con al menos 10 evaluaciones.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* TOP */}
+              <div>
+                <h3 class="text-sm font-bold uppercase text-emerald-700 mb-3 tracking-wide">
+                  Mejor rankeadas
+                </h3>
+                {f.top.length === 0 ? (
+                  <p class="text-neutral-400 text-sm">Sin datos suficientes.</p>
+                ) : (
+                  <ol class="space-y-2">
+                    {f.top.map((c, i) => (
+                      <li class="flex items-start gap-3 rounded-lg border border-emerald-100 bg-emerald-50/30 p-3">
+                        <span class="flex-shrink-0 font-bold text-emerald-700 w-6 text-right">{i + 1}.</span>
+                        <div class="flex-1 min-w-0">
+                          <a href={c.url} class="font-semibold text-neutral-900 hover:text-[#EB5E29] block">
+                            {c.chair}
+                          </a>
+                          <div class="text-xs text-neutral-500 truncate">{c.subject_name}</div>
+                          <div class="mt-1 text-sm">
+                            <span class="text-emerald-700">{stars(c.avg_quality)}</span>
+                            <span class="text-neutral-500 ml-2">{c.avg_quality.toFixed(1)} · {c.ratings_count} evaluaciones</span>
+                          </div>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </div>
+
+              {/* BOTTOM */}
+              <div>
+                <h3 class="text-sm font-bold uppercase text-rose-700 mb-3 tracking-wide">
+                  Peor rankeadas
+                </h3>
+                {f.bottom.length === 0 ? (
+                  <p class="text-neutral-400 text-sm">Sin datos suficientes.</p>
+                ) : (
+                  <ol class="space-y-2">
+                    {f.bottom.map((c, i) => (
+                      <li class="flex items-start gap-3 rounded-lg border border-rose-100 bg-rose-50/30 p-3">
+                        <span class="flex-shrink-0 font-bold text-rose-700 w-6 text-right">{i + 1}.</span>
+                        <div class="flex-1 min-w-0">
+                          <a href={c.url} class="font-semibold text-neutral-900 hover:text-[#EB5E29] block">
+                            {c.chair}
+                          </a>
+                          <div class="text-xs text-neutral-500 truncate">{c.subject_name}</div>
+                          <div class="mt-1 text-sm">
+                            <span class="text-rose-700">{stars(c.avg_quality)}</span>
+                            <span class="text-neutral-500 ml-2">{c.avg_quality.toFixed(1)} · {c.ratings_count} evaluaciones</span>
+                          </div>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="border-t border-neutral-100 bg-neutral-50 py-14">
+      <div class="mx-auto max-w-3xl px-6 text-center">
+        <h2 class="text-2xl font-bold text-neutral-900">
+          Cargá tu calificación y mejorá el ranking
+        </h2>
+        <p class="mx-auto mt-3 max-w-md text-neutral-600">
+          El ranking se actualiza en tiempo real con cada calificación que suben los estudiantes desde la app.
+        </p>
+        <a
+          href="/download"
+          class="mt-6 inline-flex items-center rounded-2xl bg-[#EB5E29] px-7 py-4 font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:bg-[#D85A30]"
+        >
+          Descargar Muy App →
+        </a>
+      </div>
+    </section>
+
+    <section class="border-t border-neutral-100 py-10">
+      <div class="mx-auto max-w-3xl px-6 text-sm text-neutral-500 space-y-2">
+        <p><strong>Metodología:</strong> datos recopilados de los ratings de calidad docente (0 a 5) que los estudiantes cargan voluntariamente en Muy App al completar una materia. Solo se incluyen cátedras con ≥10 calificaciones. Las calificaciones son subjetivas y reflejan la experiencia de cada estudiante.</p>
+        <p><strong>Ubicación de los datos:</strong> extraídos de la base de datos de Muy App ({totalChairsRated.toLocaleString("es-AR")} cátedras rankeadas sobre un total de más de 20 mil estudiantes registrados).</p>
+      </div>
+    </section>
+  </main>
+</Layout>

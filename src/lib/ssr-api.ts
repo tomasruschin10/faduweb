@@ -525,3 +525,31 @@ export async function fetchBlogPost(
   if (!data?.post) return null;
   return data;
 }
+
+// ── Chair ranking (linkable asset) ───────────────────────────────────────────
+
+export type ChairRankingItem = {
+  subject_id: number;
+  subject_name: string;
+  chair: string;
+  ratings_count: number;
+  avg_quality: number;
+  avg_cost: number;
+  url: string;
+};
+
+export type FacultyRanking = {
+  faculty_id: number;
+  faculty_name: string;
+  top: ChairRankingItem[];
+  bottom: ChairRankingItem[];
+  total_rated_chairs: number;
+};
+
+/** GET /subject/meta/ranking — TOP y BOTTOM 10 cátedras por facultad. */
+export async function fetchChairRanking(): Promise<FacultyRanking[]> {
+  return cachedFetch('chair-ranking', async () => {
+    const data = await fetchJson<FacultyRanking[]>('/subject/meta/ranking');
+    return data ?? [];
+  });
+}
