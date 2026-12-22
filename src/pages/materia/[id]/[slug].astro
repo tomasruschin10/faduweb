@@ -163,7 +163,10 @@ const breadcrumbJsonLd = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} slot="head" />
-  {opCount === 0 && <meta name="robots" content="noindex" slot="head" />}
+  {/* Nota SEO: antes había noindex cuando opCount===0, pero eso sacaba del
+      índice a materias como ICSE (nombre real, carrera, correlativas),
+      ahí Google igual puede rankear. Dejamos que indexe todas las materias
+      con nombre válido: el contenido estructural ya alcanza. */}
   {faqJsonLd && (
     <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} slot="head" />
   )}
