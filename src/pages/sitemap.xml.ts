@@ -52,6 +52,7 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/inscripcion-uba-2027`, changefreq: "weekly", priority: 0.95 },
     { loc: `${SITE}/materias-faciles-uba`, changefreq: "monthly", priority: 0.7 },
     { loc: `${SITE}/siu-fadu`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/final-libre-uba`, changefreq: "monthly", priority: 0.8 },
   ];
 
   for (const f of FACULTY_SLUGS) {

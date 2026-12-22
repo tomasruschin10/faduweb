@@ -1,0 +1,168 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/final-libre-uba";
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es un final libre en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es rendir una materia sin haberla cursado. El alumno se inscribe a la mesa de final y rinde directamente el examen final completo, con todo el contenido del programa, en una fecha oficial."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cualquier materia se puede rendir libre?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Cada carrera y cada materia tiene su propia política: hay materias que no permiten libre (sobre todo las que tienen trabajos prácticos obligatorios, talleres o cátedras con evaluación continua). Hay que chequear el programa vigente de la materia y la cátedra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo es el examen de un final libre?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Típicamente son dos partes: un examen escrito (que puede incluir ejercicios prácticos o desarrollo teórico) y después un examen oral con el jurado de la cátedra. La exigencia es mayor que la de un final regular porque no se tiene en cuenta la cursada."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Dónde me inscribo para rendir un final libre?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En el SIU-Guaraní de tu facultad, dentro de la pestaña de inscripción a exámenes, eligiendo la opción libre (donde está disponible). Las fechas son las mismas que las mesas regulares de cada turno."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuántas veces puedo rendir libre antes de perder la materia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Según el reglamento general, podés rendir una materia en hasta 4 oportunidades (cursada + 3 libres, o similar según la facultad). Después, se recursa. Chequeá siempre la normativa de tu facultad porque cambia."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="Final libre UBA 2027: cómo se rinde, qué materias y cómo inscribirse"
+  description="Guía completa del final libre en la UBA: qué materias permiten rendir libre, cómo es el examen, inscripción en SIU-Guaraní y consejos para aprobar."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía UBA 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Final libre UBA 2027: cómo rendir sin cursar
+        </h1>
+        <p class="mt-5 text-lg text-neutral-700">
+          Rendir libre en la UBA es una herramienta útil para destrabarte una materia que se te complicó con la cursada
+          — o para avanzar más rápido en la carrera si ya dominás el contenido. Te explicamos cómo funciona, qué materias
+          permiten rendir libre y cómo encararlo para aprobar.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">¿Qué es rendir una materia libre?</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">
+            El final libre es una modalidad de evaluación que permite aprobar una materia <strong>sin haberla cursado</strong>.
+            En vez de hacer las clases, los trabajos prácticos y los parciales, te presentás directamente al examen final
+            y rendís todo el programa de la cátedra, con las mismas mesas y fechas que los alumnos regulares. Es más
+            exigente porque te evalúan sobre el 100% del contenido sin haber tenido el acompañamiento de la cursada.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">¿En qué facultades se puede rendir libre?</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">
+            La mayoría de las facultades de la UBA permiten algún tipo de examen libre, pero las políticas específicas
+            cambian por facultad y por cátedra. Algunas referencias:
+          </p>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Derecho, Filosofía y Letras, Sociales, Ciencias Económicas</strong> suelen tener muchas materias habilitadas para libre.</li>
+            <li><strong>FADU, Ingeniería, Exactas</strong> suelen tener más restricciones: materias con TPs obligatorios o taller no se pueden rendir libre.</li>
+            <li><strong>Medicina, Odontología, Farmacia, Veterinaria</strong> son las más restrictivas; muchas materias requieren cursada presencial obligatoria.</li>
+          </ul>
+          <p class="mt-4 text-neutral-700">
+            Lo mejor es consultar el programa oficial vigente y hablar con el departamento de alumnos de tu facultad
+            antes de inscribirte.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Cómo es el examen de final libre</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">Depende de la cátedra, pero el esquema más común es:</p>
+          <ol class="mt-4 list-decimal pl-6 space-y-2 text-neutral-700">
+            <li><strong>Examen escrito:</strong> ejercicios prácticos o preguntas de desarrollo teórico sobre todo el programa.</li>
+            <li><strong>Examen oral:</strong> si aprobás el escrito, pasás al oral con el jurado de la cátedra — hacen preguntas sobre cualquier tema del programa.</li>
+          </ol>
+          <p class="mt-4 text-neutral-700">
+            Algunas cátedras incluyen también un trabajo monográfico previo. La nota se promedia entre escrito y oral.
+            Para aprobar necesitás 4 (o lo que indique la cátedra).
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Inscripción al final libre paso a paso</h2>
+          <ol class="mt-4 list-decimal pl-6 space-y-3 text-neutral-700">
+            <li>Entrá al <strong>SIU-Guaraní</strong> de tu facultad con tu usuario y clave.</li>
+            <li>Andá a la pestaña <em>Inscripción a exámenes</em>.</li>
+            <li>Seleccioná la materia y, si está disponible, marcá la opción <em>libre</em> al elegir la mesa.</li>
+            <li>Confirmá la inscripción y guardá el comprobante.</li>
+            <li>Chequeá día, hora y lugar del examen una semana antes — a veces cambian el aula.</li>
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Consejos para aprobar un final libre</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Conseguí el programa vigente</strong> de la cátedra: lo que te preguntan sale de ahí.</li>
+            <li><strong>Buscá finales libres anteriores</strong> — en Muy App tenés opiniones de estudiantes que ya rindieron la materia con cada cátedra.</li>
+            <li><strong>Preparate con material de la cursada:</strong> apuntes, resúmenes, guías de TP. No alcanza solo con el libro.</li>
+            <li><strong>No subestimes el oral:</strong> es donde la mayoría se cae. Practicá exponer el programa en voz alta.</li>
+            <li><strong>Elegí bien la cátedra:</strong> algunas cátedras son más estrictas que otras en libre. Las opiniones te ayudan a decidir.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">Leé opiniones antes de inscribirte libre</h2>
+          <p class="mt-2 text-neutral-700">
+            En Muy App tenés más de 25.000 opiniones de estudiantes de la UBA sobre cada cátedra: cómo toman el final,
+            qué temas priorizan, qué nivel de exigencia tienen y qué tanto piden en el oral.
+          </p>
+          <a href="/download" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">
+            Descargar Muy App →
+          </a>
+        </div>
+
+        <!-- Interlinking -->
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más guías útiles para estudiantes UBA</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/cbc" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">CBC UBA →</a>
+            <a href="/como-anotarse-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo anotarse UBA →</a>
+            <a href="/inscripcion-uba-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Inscripción 2027 →</a>
+            <a href="/siu-fadu" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">SIU-Guaraní →</a>
+            <a href="/materias-faciles-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Materias fáciles UBA →</a>
+            <a href="/rankings/catedras-mejor-y-peor-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Mejores cátedras 2027 →</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</Layout>
