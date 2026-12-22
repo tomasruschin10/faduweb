@@ -124,6 +124,35 @@ const faqJsonLd = faqItems.length > 0
       })),
     }
   : null;
+
+// Breadcrumb schema — ayuda a Google a mostrar la ruta en SERPs.
+const breadcrumbItems: { name: string; item: string }[] = [
+  { name: "Inicio", item: "https://muyapp.com/" },
+];
+if (facultySlug) {
+  breadcrumbItems.push({
+    name: facultySlug.shortName,
+    item: `https://muyapp.com/facultad/${facultySlug.slug}`,
+  });
+}
+if (career) {
+  breadcrumbItems.push({
+    name: career.name,
+    item: `https://muyapp.com/carrera/${career.id}`,
+  });
+}
+breadcrumbItems.push({ name: subject.name, item: canonicalUrl });
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: breadcrumbItems.map((b, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: b.name,
+    item: b.item,
+  })),
+};
 ---
 
 <Layout
@@ -133,6 +162,7 @@ const faqJsonLd = faqItems.length > 0
   hideCreateOpinionBtn={true}
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} slot="head" />
   {opCount === 0 && <meta name="robots" content="noindex" slot="head" />}
   {faqJsonLd && (
     <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} slot="head" />

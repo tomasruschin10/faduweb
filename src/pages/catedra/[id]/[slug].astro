@@ -123,10 +123,44 @@ const jsonLd: Record<string, unknown> = {
     },
   }),
 };
+
+// Breadcrumb schema
+const breadcrumbItems: { name: string; item: string }[] = [
+  { name: "Inicio", item: "https://muyapp.com/" },
+];
+if (facultySlug) {
+  breadcrumbItems.push({
+    name: facultySlug.shortName,
+    item: `https://muyapp.com/facultad/${facultySlug.slug}`,
+  });
+}
+if (career) {
+  breadcrumbItems.push({
+    name: career.name,
+    item: `https://muyapp.com/carrera/${career.id}`,
+  });
+}
+breadcrumbItems.push({
+  name: subject.name,
+  item: `https://muyapp.com${materiaUrl}`,
+});
+breadcrumbItems.push({ name: `Cátedra ${chairName}`, item: canonicalUrl });
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: breadcrumbItems.map((b, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: b.name,
+    item: b.item,
+  })),
+};
 ---
 
 <Layout title={seoTitle} description={seoDesc} url={canonicalUrl} hideCreateOpinionBtn={true}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} slot="head" />
   {noindex && <meta name="robots" content="noindex" slot="head" />}
 
   <main class="bg-white">
