@@ -51,24 +51,98 @@ function previewText(input: string | null | undefined, max = 180): string {
   return input.length > max ? `${input.slice(0, max)}…` : input;
 }
 
-// Fallback title: add year if the post title doesn't already have one.
-// CTR win — "Veterinaria UBA" vs "Veterinaria UBA 2027: guía completa"
+// Fallback title: pattern-aware rewriter for CTR optimization.
+// Detecta patrones comunes y los reescribe con año + beneficios concretos.
 const CURRENT_YEAR = new Date().getFullYear() + 1; // próxima camada
 function buildFallbackTitle(baseTitle: string): string {
   const hasYear = /\b20\d{2}\b/.test(baseTitle);
-  const titleWithYear = hasYear ? baseTitle : `${baseTitle} ${CURRENT_YEAR}`;
-  return `${titleWithYear} | Muy App`;
+  if (hasYear) return `${baseTitle} | Muy App`;
+
+  const t = baseTitle.trim();
+
+  // Patrón: "CBC para X UBA: ..." → "CBC X UBA 2027: materias, cátedras y cómo cursarlo"
+  const cbcMatch = t.match(/^CBC\s+para\s+([^:]+?)(?:\s+UBA)?[:：]/i);
+  if (cbcMatch) {
+    const carrera = cbcMatch[1].trim();
+    return `CBC ${carrera} UBA ${CURRENT_YEAR}: materias, cátedras y cómo cursarlo | Muy App`;
+  }
+
+  // Patrón: "X vs Y UBA: ..." → "X vs Y UBA 2027: diferencias y cuál elegir"
+  const vsMatch = t.match(/^([^:]+?\s+vs\s+[^:]+?)(?:\s+UBA)?[:：]/i);
+  if (vsMatch) {
+    const carreras = vsMatch[1].trim();
+    return `${carreras} UBA ${CURRENT_YEAR}: diferencias y cuál elegir | Muy App`;
+  }
+
+  // Patrón: "Cómo X ..." (guía práctica) → "Cómo X UBA 2027: guía práctica"
+  const comoMatch = t.match(/^(Cómo\s+[^:]+?)[:：]/i);
+  if (comoMatch) {
+    return `${comoMatch[1].trim()} (UBA ${CURRENT_YEAR}) | Muy App`;
+  }
+
+  // Patrón: "X UBA: ..." (post de carrera clásico) → "X UBA 2027: guía, materias y salida laboral"
+  const carreraMatch = t.match(/^([^:]+?\s+UBA)[:：]/i);
+  if (carreraMatch) {
+    const carrera = carreraMatch[1].trim();
+    return `${carrera} ${CURRENT_YEAR}: guía, materias y salida laboral | Muy App`;
+  }
+
+  // Patrón: "X FADU UBA: ..." → "X FADU UBA 2027: cátedras, materias y salida laboral"
+  const faduMatch = t.match(/^([^:]+?\s+FADU(?:\s+UBA)?)[:：]/i);
+  if (faduMatch) {
+    const carrera = faduMatch[1].trim();
+    return `${carrera} ${CURRENT_YEAR}: cátedras y salida laboral | Muy App`;
+  }
+
+  // Patrón genérico: "<Tema>: <subtítulo>" → "<Tema> UBA 2027 | Muy App"
+  const colonMatch = t.match(/^([^:]+?)[:：]/);
+  if (colonMatch) {
+    const topic = colonMatch[1].trim();
+    const hasUBA = /\bUBA\b/i.test(topic);
+    return `${topic}${hasUBA ? '' : ' UBA'} ${CURRENT_YEAR} | Muy App`;
+  }
+
+  // Fallback final: agregar año y Muy App
+  return `${t} ${CURRENT_YEAR} | Muy App`;
 }
 const seoTitle = post.seo_title || buildFallbackTitle(post.title);
 
 // Fallback description: lead-in that promises what's in the post + call to action.
 function buildFallbackDesc(p: typeof post): string {
-  const base = p.excerpt || previewText(p.content?.replace(/[#*_`>\-]/g, ""), 120);
-  const clean = base.replace(/\s+/g, " ").trim();
-  if (!clean) return `${p.title}. Guía completa, actualizada, hecha por estudiantes de la UBA.`;
-  const suffix = clean.length < 110 ? " Guía actualizada con opiniones reales." : "";
-  const combined = (clean + suffix).slice(0, 155).trim();
-  return combined.endsWith("…") ? combined : combined + (combined.length === 155 ? "…" : "");
+  const t = p.title.trim();
+  const excerpt = (p.excerpt || "").replace(/\s+/g, " ").trim();
+
+  // Patrones: bajada específica según tipo de post
+  const cbcMatch = t.match(/^CBC\s+para\s+([^:]+?)(?:\s+UBA)?[:：]?/i);
+  if (cbcMatch) {
+    const c = cbcMatch[1].trim();
+    return `Guía del CBC de ${c} en la UBA: materias, cátedras, correlatividades y qué esperar antes de arrancar la carrera. Con opiniones de estudiantes.`.slice(0, 160);
+  }
+
+  const vsMatch = t.match(/^([^:]+?)\s+vs\s+([^:]+?)(?:\s+UBA)?[:：]?/i);
+  if (vsMatch) {
+    return `${vsMatch[1].trim()} o ${vsMatch[2].trim()}: diferencias, perfil de cada carrera, salida laboral y cuál te conviene según lo que buscás.`.slice(0, 160);
+  }
+
+  const comoMatch = t.match(/^Cómo\s+(.+?)(?:[:：]|$)/i);
+  if (comoMatch) {
+    return `Guía práctica para ${comoMatch[1].trim().toLowerCase()} en la UBA. Pasos concretos, consejos de estudiantes que ya pasaron por eso y errores a evitar.`.slice(0, 160);
+  }
+
+  const carreraMatch = t.match(/^([^:]+?)\s+UBA(?:[:：]|$)/i);
+  if (carreraMatch) {
+    const c = carreraMatch[1].trim();
+    return `${c} en la UBA: plan de estudios, materias, cátedras recomendadas, dificultad real y salida laboral. Con opiniones de estudiantes y egresados.`.slice(0, 160);
+  }
+
+  // Fallback: usar excerpt si hay
+  if (excerpt) {
+    const base = excerpt;
+    const suffix = base.length < 110 ? " Guía actualizada con opiniones reales." : "";
+    return (base + suffix).slice(0, 160).trim();
+  }
+
+  return `${t}. Guía actualizada, hecha por estudiantes de la UBA.`.slice(0, 160);
 }
 const seoDesc = post.seo_description || buildFallbackDesc(post);
 
