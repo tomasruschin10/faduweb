@@ -1,0 +1,18 @@
+---
+import { fetchOpinionById } from "@/lib/ssr-api";
+import { slugify } from "@/lib/faculty-slug";
+
+const { id } = Astro.params as { id: string };
+const opinionId = Number(id);
+if (!opinionId || isNaN(opinionId)) {
+  return new Response("Opinión inválida", { status: 400 });
+}
+
+const opinion = await fetchOpinionById(opinionId);
+if (!opinion || !opinion.subject) {
+  return new Response("Opinión no encontrada", { status: 404 });
+}
+
+const slug = slugify(opinion.subject.name);
+return Astro.redirect(`/opinion/${opinion.id}/${slug}`, 301);
+---

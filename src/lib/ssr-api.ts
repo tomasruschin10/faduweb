@@ -252,6 +252,36 @@ export async function fetchOpinionsMeta(
 }
 
 /**
+ * GET /opinion/:id/web — single opinion with its subject nested. No auth.
+ */
+export async function fetchOpinionById(id: number): Promise<WebOpinion | null> {
+  const data = await fetchJson<WebOpinion>(`/opinion/${id}/web`);
+  return data ?? null;
+}
+
+export type OpinionSitemapRow = {
+  id: number;
+  subject_id: number;
+  subject_name: string;
+  length: number;
+};
+
+/**
+ * GET /opinion/sitemap/public?min_length=200 — every opinion long enough
+ * to deserve its own indexable page. Used by sitemap.xml.ts.
+ */
+export async function fetchOpinionSitemap(
+  minLength = 200,
+): Promise<OpinionSitemapRow[]> {
+  return cachedFetch(`opinions:sitemap:${minLength}`, async () => {
+    const data = await fetchJson<OpinionSitemapRow[]>(
+      `/opinion/sitemap/public?min_length=${minLength}`,
+    );
+    return data ?? [];
+  });
+}
+
+/**
  * GET /job-offers/web + GET /offer/all/work/web — merges scraped job
  * offers with legacy work offers so the page always has content.
  */

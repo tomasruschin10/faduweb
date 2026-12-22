@@ -8,6 +8,7 @@ import {
   fetchBlogPosts,
   fetchCareersWithCorrelatives,
   fetchChairsForSitemap,
+  fetchOpinionSitemap,
 } from "@/lib/ssr-api";
 
 export const prerender = false;
@@ -130,6 +131,21 @@ export const GET: APIRoute = async () => {
         priority: 0.5,
       });
     }
+    // UGC: opiniones largas (≥ 200 chars) como páginas indexables.
+    try {
+      const opinionRows = await fetchOpinionSitemap(200);
+      for (const r of opinionRows) {
+        if (!r.subject_name) continue;
+        entries.push({
+          loc: `${SITE}/opinion/${r.id}/${slugify(r.subject_name)}`,
+          changefreq: "monthly",
+          priority: 0.4,
+        });
+      }
+    } catch (e) {
+      console.error("[sitemap] fetchOpinionSitemap failed:", e);
+    }
+
     for (const o of manualOffers) {
       const parts = [o.title, o.company]
         .filter((s): s is string => !!s)
