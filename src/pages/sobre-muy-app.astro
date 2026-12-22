@@ -1,0 +1,167 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/sobre-muy-app";
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es Muy App?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Muy App es la app oficial no-oficial para estudiantes de la UBA. Ofrece opiniones de cátedras y materias escritas por estudiantes, planes de estudio de las 13 facultades, rankings de cátedras, calendarios académicos, descuentos y una comunidad de 20 mil estudiantes activos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Muy App es gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, es 100% gratis. Descargala en Play Store o App Store. No hay pagos ni suscripciones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Muy App es oficial de la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Muy App no está asociada oficialmente con la Universidad de Buenos Aires. Es un proyecto hecho por estudiantes, para estudiantes. Pero no reemplaza al SIU-Guaraní ni a las webs oficiales de las facultades: es un complemento con la info que esas no tienen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Quién hizo Muy App?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Muy App empezó en 2021 como un proyecto estudiantil. Hoy la mantiene un equipo chico de estudiantes y ex estudiantes de la UBA, con la colaboración de miles de usuarios que suben opiniones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué puedo hacer con Muy App?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Leer opiniones de cátedras antes de inscribirte, ver el plan de estudios de tu carrera, armar tu horario, ver materias y correlatividades, aplicar a ofertas laborales para estudiantes, acceder a descuentos y conectarte con otros estudiantes UBA."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿En qué dispositivos funciona Muy App?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Muy App está disponible como app en iPhone y Android, y también como sitio web en muyapp.com. La mayoría del contenido se puede leer sin necesidad de registrarse."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="Qué es Muy App: la app para estudiantes UBA | 20 mil usuarios"
+  description="Muy App es la app no-oficial para estudiantes de la UBA: opiniones de cátedras, planes de estudio de las 13 facultades, rankings y comunidad. Gratis para iOS y Android."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Sobre nosotros</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Qué es Muy App
+        </h1>
+        <p class="mt-5 text-lg text-neutral-700">
+          Muy App es la app para estudiantes de la UBA. 20 mil estudiantes de las 13 facultades la usan para elegir
+          cátedras, planificar su carrera y compartir qué les pasa en el cursar.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Qué hace Muy App</h2>
+          <div class="mt-6 grid gap-4 md:grid-cols-2">
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-5">
+              <h3 class="font-semibold text-neutral-900">Opiniones de cátedras</h3>
+              <p class="mt-1 text-sm text-neutral-700">25.000+ opiniones escritas por estudiantes sobre cada materia y cátedra de la UBA. Leé qué dicen los que ya cursaron antes de anotarte.</p>
+            </div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-5">
+              <h3 class="font-semibold text-neutral-900">Planes de estudio</h3>
+              <p class="mt-1 text-sm text-neutral-700">Materias y correlatividades de todas las carreras de la UBA, actualizados y fáciles de navegar.</p>
+            </div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-5">
+              <h3 class="font-semibold text-neutral-900">Rankings de cátedras</h3>
+              <p class="mt-1 text-sm text-neutral-700">Ranking por facultad y por materia. Mejores cátedras, las que recomiendan y las que no.</p>
+            </div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-5">
+              <h3 class="font-semibold text-neutral-900">Ofertas laborales</h3>
+              <p class="mt-1 text-sm text-neutral-700">Trabajos part-time y pasantías para estudiantes de la UBA, filtrables por carrera y nivel de avance.</p>
+            </div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-5">
+              <h3 class="font-semibold text-neutral-900">Descuentos</h3>
+              <p class="mt-1 text-sm text-neutral-700">Beneficios reales para estudiantes UBA en comidas, útiles, salud y entretenimiento.</p>
+            </div>
+            <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-5">
+              <h3 class="font-semibold text-neutral-900">Comunidad</h3>
+              <p class="mt-1 text-sm text-neutral-700">20 mil estudiantes de las 13 facultades, compartiendo apuntes, dudas y recomendaciones.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Cómo arrancó</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">
+            Muy App nació en 2021 como un proyecto estudiantil, con el nombre MasFADU, enfocado en la Facultad de Arquitectura, Diseño y Urbanismo.
+            Al poco tiempo, los propios usuarios empezaron a pedir que incluya el resto de la UBA, y el proyecto creció para cubrir las 13 facultades.
+            Hoy es un proyecto independiente, sin fines de lucro específicos, sostenido por el equipo que lo desarrolla y por descuentos negociados con comercios.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Muy App no reemplaza a la UBA oficial</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">
+            Importante: Muy App es un proyecto independiente, no oficial. Para trámites formales (inscripción, finales, equivalencias) siempre tenés que usar el SIU-Guaraní y la web de tu facultad.
+            Lo que ofrece Muy es lo que la UBA oficial no: la mirada de los estudiantes que están cursando.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Descargá la app</h2>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href="https://apps.apple.com/ar/app/id1642521024" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-xl bg-neutral-900 px-5 py-3 text-sm font-semibold text-white hover:bg-neutral-800 transition">
+              Descargar en App Store
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=dev.millionsolutions.faduapp" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-xl bg-neutral-900 px-5 py-3 text-sm font-semibold text-white hover:bg-neutral-800 transition">
+              Descargar en Google Play
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Contacto</h2>
+          <p class="mt-3 text-neutral-700">
+            Para sugerencias, errores o consultas, escribinos a <a href="mailto:hola@muyapp.com" class="font-semibold text-[#EB5E29] hover:underline">hola@muyapp.com</a> o
+            seguinos en <a href="https://www.instagram.com/muyapp" target="_blank" rel="noopener" class="font-semibold text-[#EB5E29] hover:underline">Instagram @muyapp</a>.
+          </p>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Explorá Muy App</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/facultades" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Las 13 facultades UBA →</a>
+            <a href="/plan-de-estudios" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Planes de estudio →</a>
+            <a href="/rankings/catedras-mejor-y-peor-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking de cátedras →</a>
+            <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz carrera UBA →</a>
+            <a href="/blog" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Blog →</a>
+            <a href="/jerga-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Diccionario UBA →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

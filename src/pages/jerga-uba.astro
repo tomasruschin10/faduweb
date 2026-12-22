@@ -1,0 +1,170 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/jerga-uba";
+
+// Glosario completo organizado alfabéticamente (impacta mucho long tail de búsqueda)
+const glosario = [
+  { term: "Analítico", def: "Certificado oficial que lista todas las materias que aprobaste con su nota y la fecha de examen. Es lo que te piden para inscribirte en posgrados, trabajar o pedir equivalencias." },
+  { term: "Aprobar", def: "Sacar 4 o más en el parcial o final. Con 7 o más, en muchas cátedras promocionás sin rendir final." },
+  { term: "Ausente", def: "Si no te presentás a un parcial o final, queda registrado como ausente. No cuenta como aplazo pero sí usa un intento en algunas facultades." },
+  { term: "Baja de materia", def: "Trámite para desinscribirse de una materia después de haber confirmado. Tiene fecha límite (generalmente 2-3 semanas de iniciada la cursada)." },
+  { term: "Bibliorato / apuntes", def: "Carpeta con los resúmenes, apuntes y material impreso de una cátedra. Se compra en el CEFyL, el CECE o copisterías de la facultad." },
+  { term: "CBC", def: "Ciclo Básico Común. Primer año que se cursa en sedes específicas antes de entrar a la facultad. 6 materias en general." },
+  { term: "Cátedra", def: "Equipo docente a cargo de una materia. Cada materia puede tener varias cátedras simultáneas; vos elegís." },
+  { term: "Centro de estudiantes", def: "Agrupación que representa a los estudiantes en cada facultad. Venden apuntes, organizan eventos y hacen política estudiantil." },
+  { term: "Chingolo", def: "Alumno que va al toque a clase y se sienta adelante. Peyorativo suave." },
+  { term: "Comisión", def: "Grupo específico dentro de una cátedra, generalmente a cargo de un ayudante, para trabajos prácticos." },
+  { term: "Condicional", def: "Alumno inscripto sin cumplir todas las correlativas, bajo compromiso de aprobarlas. Si no las aprueba, pierde la cursada." },
+  { term: "Correlatividad", def: "Materia que necesitás tener aprobada (cursada o final) antes de cursar o rendir otra." },
+  { term: "Cuatrimestre", def: "Período lectivo de aproximadamente 16 semanas. La UBA tiene 2 cuatrimestres al año + un verano opcional." },
+  { term: "Cursada", def: "Las clases que tomás durante el cuatrimestre. Si las aprobás, quedás 'regular' y podés rendir final." },
+  { term: "Delfi", def: "Alumno modelo, el que siempre participa y saca todo 10. Peyorativo cariñoso." },
+  { term: "Departamento de alumnos", def: "Oficina administrativa donde se tramitan inscripciones a materias fuera del SIU, equivalencias, bajas, etc." },
+  { term: "Diplomatura", def: "Curso corto universitario, generalmente arancelado. No es título de grado." },
+  { term: "Equivalencia", def: "Reconocimiento de una materia cursada en otra carrera o universidad, para no tener que recursarla. Ver /convalidaciones-uba." },
+  { term: "Examen final", def: "Examen integrador de toda la materia, posterior a la cursada regular. Puede ser oral, escrito o ambos." },
+  { term: "Facu", def: "Facultad. Cada carrera depende de una: Medicina, Derecho, FADU, Exactas, etc." },
+  { term: "FADU", def: "Facultad de Arquitectura, Diseño y Urbanismo. Famosa por su edificio en Ciudad Universitaria y sus talleres hasta tarde." },
+  { term: "Faltar", def: "No ir a clase. Según la cátedra, tenés un porcentaje máximo de faltas (ej. 25%) para no perder la cursada." },
+  { term: "Final libre", def: "Rendir una materia sin haberla cursado. Más exigente que el final regular. Ver /final-libre-uba." },
+  { term: "Firmar la libreta", def: "Confirmar en el SIU que aprobaste. Antes era una firma en papel; hoy es digital." },
+  { term: "Freezer / freezar", def: "Pausar la carrera temporariamente. En general sin trámite formal: dejás de cursar y volvés cuando podés." },
+  { term: "Garrón", def: "Materia difícil, aburrida o con una cátedra mala. 'Me tocó un garrón'." },
+  { term: "Historia académica", def: "Lista oficial de tu recorrido: materias aprobadas, cursadas pendientes, finales, promedio." },
+  { term: "Hora de consulta", def: "Horario (generalmente 1 por semana) en que los docentes están disponibles para dudas." },
+  { term: "Ingreso", def: "El proceso completo para entrar a la UBA: CBC, examen de ingreso (en algunas facultades) o curso introductorio." },
+  { term: "Libreta universitaria", def: "Documento oficial de la UBA que te acredita como estudiante. Te la dan al aprobar el CBC." },
+  { term: "Libreta sanitaria", def: "Obligatoria en algunas carreras (gastronomía, salud) para poder cursar prácticas." },
+  { term: "Mesa", def: "Fecha específica de examen final. Hay 2 mesas por turno (feb/mar, jul/ago, dic)." },
+  { term: "Nota conceptual", def: "Nota de cursada (entre aprobado y promocionado) sin rendir final en algunas materias." },
+  { term: "Opinión", def: "Reseña de un estudiante sobre una cátedra: cómo cursa, cómo toma, qué nivel de exigencia. Ver muyapp.com/opiniones." },
+  { term: "Oral", def: "Examen final en forma oral, frente al jurado de la cátedra. Más intimidante pero en general más justo que el escrito." },
+  { term: "Pabellón", def: "Edificio dentro de un predio grande (típico de Ciudad Universitaria). Pabellón I, II y III son los más usados." },
+  { term: "Parcial", def: "Examen durante la cursada. Suelen ser 2 por materia. Hay que aprobar los 2 (y los recuperatorios) para 'tener la cursada'." },
+  { term: "Pasantía", def: "Trabajo temporal relacionado a la carrera, en general paga menos pero suma experiencia." },
+  { term: "Plan de estudios", def: "Lista oficial de materias de una carrera, con año sugerido y correlatividades." },
+  { term: "Posgrado", def: "Estudios después del título de grado: maestría, doctorado, especialización. Arancelados en la UBA." },
+  { term: "Programa", def: "Documento oficial de una cátedra que detalla contenidos, bibliografía y forma de evaluación. Clave para los libres." },
+  { term: "Promoción / promocionar", def: "Aprobar la materia con 7 o más en los parciales, sin tener que rendir final. No todas las materias tienen promoción." },
+  { term: "Puente", def: "Materia o cátedra de transición entre niveles. Ej: 'puente' entre análisis I y análisis II." },
+  { term: "Rebordear / reborde", def: "Faltar a clase sin motivo. 'Hoy reborde análisis'." },
+  { term: "Recuperatorio", def: "Segunda oportunidad para rendir un parcial que desaprobaste. Generalmente al final del cuatrimestre." },
+  { term: "Recursar", def: "Cursar de nuevo una materia que no aprobaste. Ver /recursar-materia-uba." },
+  { term: "Regular", def: "Alumno que aprobó la cursada y tiene plazo para rendir el final (en general 2-3 años). Si se vence, hay que recursar." },
+  { term: "Rendir", def: "Presentarse a un parcial o final a rendir el examen. 'Rindo álgebra el martes'." },
+  { term: "Sede", def: "Edificio donde se cursa. El CBC tiene varias sedes (Drago, Montes de Oca, Ramos Mejía, etc.)." },
+  { term: "Seminario", def: "Materia optativa de especialización, generalmente cuatrimestral y con cursada más flexible." },
+  { term: "SIU-Guaraní", def: "El sistema oficial de la UBA para inscribirse a materias, exámenes, ver notas y descargar certificados." },
+  { term: "Taller", def: "Materia de cursada presencial obligatoria, con mucho trabajo práctico. Típico en FADU y en artes." },
+  { term: "TP (Trabajo Práctico)", def: "Trabajos que hay que entregar durante la cursada. Suelen ser obligatorios para aprobar." },
+  { term: "Turno de examen", def: "Período de 2-3 semanas donde hay mesas de final. Hay 3 turnos al año: febrero/marzo, julio/agosto, diciembre." },
+  { term: "UBA XXI", def: "Programa de educación a distancia de la UBA. Permite cursar materias del CBC y algunas optativas a distancia." },
+  { term: "Yegua / Yeguear", def: "Materia o cátedra muy difícil. 'Esa materia es una yegua'. También: 'yeguear' un parcial = salir rajando mal." },
+];
+
+const alfabeto = [...new Set(glosario.map((g) => g.term[0].toUpperCase()))].sort();
+const porLetra = new Map<string, typeof glosario>();
+for (const letra of alfabeto) {
+  porLetra.set(letra, glosario.filter((g) => g.term[0].toUpperCase() === letra));
+}
+
+// FAQ schema con los términos más buscados
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué significa recursar en la UBA?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Recursar es cursar de nuevo una materia que no aprobaste." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es el SIU-Guaraní de la UBA?",
+      "acceptedAnswer": { "@type": "Answer", "text": "El sistema oficial de la UBA para inscribirse a materias, exámenes, ver notas y descargar certificados." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es promocionar una materia en la UBA?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Aprobar la materia con 7 o más en los parciales, sin tener que rendir final. No todas las materias tienen promoción." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es una cátedra en la UBA?",
+      "acceptedAnswer": { "@type": "Answer", "text": "El equipo docente a cargo de una materia. Cada materia puede tener varias cátedras simultáneas; el alumno elige." }
+    }
+  ]
+};
+---
+
+<Layout
+  title="Jerga UBA 2027: todas las palabras y siglas que usan los estudiantes"
+  description="Diccionario de la jerga UBA: cátedra, SIU, CBC, final libre, promocionar, recursar y todas las palabras que vas a escuchar en la facultad. Guía completa."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Diccionario UBA · 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Jerga UBA: traducción para los que arrancan
+        </h1>
+        <p class="mt-5 text-lg text-neutral-700">
+          Si estás por entrar al CBC o acabás de arrancar la facu, hay un montón de palabras que vas a escuchar y nadie
+          te explica. Esta es la guía: todas las siglas, modismos y términos técnicos que usamos los estudiantes UBA.
+        </p>
+      </div>
+    </section>
+
+    <!-- Navegación alfabética -->
+    <section class="sticky top-0 z-10 border-b border-neutral-200 bg-white/90 backdrop-blur py-3">
+      <div class="mx-auto max-w-4xl px-6">
+        <div class="flex flex-wrap gap-2 text-sm">
+          {alfabeto.map((l) => (
+            <a href={`#letra-${l}`} class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-neutral-100 font-semibold text-neutral-700 transition hover:bg-[#EB5E29] hover:text-white">{l}</a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+        {alfabeto.map((letra) => (
+          <div id={`letra-${letra}`}>
+            <h2 class="text-3xl font-bold text-[#EB5E29]">{letra}</h2>
+            <dl class="mt-4 space-y-4">
+              {porLetra.get(letra)!.map((g) => (
+                <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4">
+                  <dt class="font-semibold text-neutral-900">{g.term}</dt>
+                  <dd class="mt-1 text-neutral-700 leading-relaxed">{g.def}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">¿Te faltó algún término?</h2>
+          <p class="mt-2 text-neutral-700">
+            La jerga UBA evoluciona. Si hay palabras que escuchás seguido y no están, escribinos a hola@muyapp.com y las sumamos.
+          </p>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más guías UBA</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/cbc" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">CBC UBA →</a>
+            <a href="/siu-fadu" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">SIU-Guaraní →</a>
+            <a href="/final-libre-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Final libre UBA →</a>
+            <a href="/recursar-materia-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Recursar materia UBA →</a>
+            <a href="/convalidaciones-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Convalidaciones UBA →</a>
+            <a href="/como-estudiar-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo estudiar UBA →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
