@@ -1,0 +1,152 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/como-anotarse-uba";
+const seoTitle = "Cómo anotarse a la UBA 2027 — Guía paso a paso | Muy App";
+const seoDesc = "Guía actualizada para inscribirte a la UBA: requisitos, documentación, fechas, cómo elegir carrera y el paso a paso del CBC. Sin vueltas.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Cómo anotarse a la UBA",
+  "description": "Guía paso a paso para inscribirse a la Universidad de Buenos Aires en 2027.",
+  "totalTime": "PT30M",
+  "step": [
+    { "@type": "HowToStep", "name": "Elegí la carrera", "text": "Mirá las carreras disponibles en las 13 facultades de la UBA. Usá opiniones de estudiantes para decidir." },
+    { "@type": "HowToStep", "name": "Juntá la documentación", "text": "DNI, título secundario (o constancia de que estás por terminar), 2 fotos 4x4, partida de nacimiento." },
+    { "@type": "HowToStep", "name": "Inscribite al CBC online", "text": "Entrá a cbc.uba.ar entre octubre y diciembre, completá el formulario con tus datos y elegí carrera y sede." },
+    { "@type": "HowToStep", "name": "Elegí la sede del CBC", "text": "Hay sedes en CABA (Paternal, Drago, Montes de Oca) y conurbano (Ramos Mejía, Avellaneda). Elegí la más cercana." },
+    { "@type": "HowToStep", "name": "Cursá y aprobá las 6 materias", "text": "Aprobar las 6 materias del CBC es requisito para entrar a la facultad y empezar la carrera." },
+  ],
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    { "@type": "Question", name: "¿Cuándo son las inscripciones a la UBA?", acceptedAnswer: { "@type": "Answer", text: "La inscripción al CBC (primer año de la UBA) se hace una vez por año, entre octubre y diciembre, por el sitio oficial cbc.uba.ar." }},
+    { "@type": "Question", name: "¿Qué papeles necesito para anotarme a la UBA?", acceptedAnswer: { "@type": "Answer", text: "DNI, título secundario (o constancia emitida por el colegio si todavía no lo tenés), 2 fotos 4x4, partida de nacimiento. Algunas sedes piden también certificado de salud." }},
+    { "@type": "Question", name: "¿La UBA es gratis?", acceptedAnswer: { "@type": "Answer", text: "Sí, la Universidad de Buenos Aires es gratuita y sin examen de ingreso. Solo tenés que aprobar las 6 materias del CBC para empezar la carrera." }},
+    { "@type": "Question", name: "¿Hay examen de ingreso en la UBA?", acceptedAnswer: { "@type": "Answer", text: "No, la UBA no tiene examen de ingreso. El acceso es por el CBC, que son 6 materias cuatrimestrales que todos los que se inscriben pueden cursar." }},
+    { "@type": "Question", name: "¿Puedo anotarme a la UBA si soy del interior o del exterior?", acceptedAnswer: { "@type": "Answer", text: "Sí. Los estudiantes argentinos del interior se inscriben igual que los de CABA. Los extranjeros necesitan además su documentación migratoria y traducción oficial del título secundario." }},
+  ],
+};
+---
+
+<Layout title={seoTitle} description={seoDesc} url={canonicalUrl} hideCreateOpinionBtn={true}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} slot="head" />
+
+  <main class="mx-auto max-w-3xl px-4 py-8">
+    <header class="mb-8">
+      <h1 class="text-3xl font-semibold leading-tight text-neutral-900 md:text-4xl">
+        Cómo anotarse a la UBA en 2027 — guía paso a paso
+      </h1>
+      <p class="mt-3 text-lg text-neutral-700">
+        Todo lo que necesitás saber para inscribirte a la Universidad de Buenos Aires: fechas, papeles, elegir carrera
+        y cómo funciona el CBC. Sin tecnicismos.
+      </p>
+    </header>
+
+    <section class="mb-10">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Lo importante primero</h2>
+      <ul class="space-y-2 text-neutral-800">
+        <li>✓ La UBA es <strong>gratis</strong> y <strong>sin examen de ingreso</strong>.</li>
+        <li>✓ El primer año se cursa en el <strong>CBC</strong>, no en la facultad.</li>
+        <li>✓ Son <strong>6 materias cuatrimestrales</strong> que podés hacer en un año.</li>
+        <li>✓ La inscripción se abre una vez al año, entre <strong>octubre y diciembre</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-4 text-xl font-semibold text-neutral-900">Paso a paso</h2>
+
+      <div class="space-y-5">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h3 class="mb-2 text-base font-semibold text-neutral-900">1. Elegí la carrera</h3>
+          <p class="text-neutral-700">
+            La UBA tiene 13 facultades y más de 100 carreras. Antes de anotarte, mirá
+            <a href="/facultades" class="text-[#EB5E29] hover:underline">las carreras disponibles</a> y
+            el <a href="/plan-de-estudios" class="text-[#EB5E29] hover:underline">plan de estudios</a>
+            de la que te interesa. Leé opiniones de estudiantes que ya la están cursando.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h3 class="mb-2 text-base font-semibold text-neutral-900">2. Juntá la documentación</h3>
+          <ul class="list-disc space-y-1 pl-5 text-neutral-700">
+            <li>DNI (original y copia)</li>
+            <li>Título secundario — o constancia emitida por el colegio si estás por terminar</li>
+            <li>2 fotos 4x4 fondo blanco</li>
+            <li>Partida de nacimiento</li>
+            <li>Certificado de salud (algunas sedes)</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h3 class="mb-2 text-base font-semibold text-neutral-900">3. Inscribite al CBC online</h3>
+          <p class="text-neutral-700">
+            Entre <strong>octubre y diciembre</strong>, entrá a <strong>cbc.uba.ar</strong>, completá el
+            formulario con tus datos, elegí carrera y sede, y subí la documentación. Te llega un mail con
+            la confirmación.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h3 class="mb-2 text-base font-semibold text-neutral-900">4. Elegí la sede del CBC</h3>
+          <p class="text-neutral-700">
+            El CBC se cursa en sedes propias, no en la facultad. Las principales son:
+          </p>
+          <ul class="mt-2 list-disc space-y-1 pl-5 text-neutral-700">
+            <li><strong>Paternal</strong> (CABA) — la más grande, horarios amplios</li>
+            <li><strong>Drago</strong> (Belgrano, CABA)</li>
+            <li><strong>Montes de Oca</strong> (Barracas, CABA)</li>
+            <li><strong>Ramos Mejía</strong> (La Matanza, GBA)</li>
+            <li><strong>Avellaneda</strong> (GBA)</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h3 class="mb-2 text-base font-semibold text-neutral-900">5. Cursá y aprobá el CBC</h3>
+          <p class="text-neutral-700">
+            Son 6 materias: 2 iguales para todos (ICSE e IPC) y 4 que dependen de la carrera.
+            Mirá la <a href="/cbc" class="text-[#EB5E29] hover:underline">guía completa del CBC</a> con
+            qué materias te tocan según la carrera que elegiste.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-10 rounded-xl bg-neutral-100 p-5">
+      <h2 class="mb-2 text-lg font-semibold text-neutral-900">Antes de anotarte, averiguá la posta</h2>
+      <p class="mb-4 text-neutral-700">
+        Opiniones reales de estudiantes sobre cátedras, cómo son los parciales y qué cursada conviene elegir.
+      </p>
+      <a href="/download" class="inline-flex items-center rounded-full bg-neutral-900 px-5 py-2.5 font-medium text-white hover:bg-neutral-800">
+        Descargar Muy App →
+      </a>
+    </section>
+
+    <section class="mb-6">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Preguntas frecuentes</h2>
+      <div class="space-y-3">
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">¿Cuándo son las inscripciones a la UBA?</summary>
+          <p class="mt-2 text-neutral-800">La inscripción al CBC se hace una vez por año, entre octubre y diciembre, por cbc.uba.ar.</p>
+        </details>
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">¿La UBA es gratis?</summary>
+          <p class="mt-2 text-neutral-800">Sí, la UBA es gratuita y pública. Sin examen de ingreso. Solo tenés que aprobar las 6 materias del CBC para empezar la carrera.</p>
+        </details>
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">¿Hay examen de ingreso?</summary>
+          <p class="mt-2 text-neutral-800">No. La UBA no tiene examen de ingreso. Todos los que se inscriben al CBC pueden cursar.</p>
+        </details>
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">¿Puedo anotarme si soy del interior o del exterior?</summary>
+          <p class="mt-2 text-neutral-800">Sí. Los del interior se anotan igual que los de CABA. Los extranjeros necesitan la documentación migratoria y la traducción oficial del título secundario.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+</Layout>

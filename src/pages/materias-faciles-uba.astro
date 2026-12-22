@@ -1,0 +1,90 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/materias-faciles-uba";
+const seoTitle = "Materias fáciles de la UBA 2027 — Qué cursar según opiniones reales | Muy App";
+const seoDesc = "Las materias con mejores opiniones y cátedras más amigables de la UBA, según estudiantes que ya las cursaron. Sin leyendas urbanas, con datos reales.";
+---
+
+<Layout title={seoTitle} description={seoDesc} url={canonicalUrl} hideCreateOpinionBtn={true}>
+  <main class="mx-auto max-w-3xl px-4 py-8">
+    <header class="mb-8">
+      <h1 class="text-3xl font-semibold leading-tight text-neutral-900 md:text-4xl">
+        Materias fáciles de la UBA — qué cursar según estudiantes reales
+      </h1>
+      <p class="mt-3 text-lg text-neutral-700">
+        No hay materia fácil en abstracto: hay cátedras con mejores devoluciones y profesores más
+        amigables. Acá te armamos la lista honesta.
+      </p>
+    </header>
+
+    <section class="mb-10 rounded-xl border border-amber-200 bg-amber-50 p-5">
+      <h2 class="mb-2 text-base font-semibold text-neutral-900">Primero una verdad</h2>
+      <p class="text-neutral-800">
+        En la UBA "materia fácil" casi siempre significa "cátedra con profesores que explican bien y evalúan
+        con criterio". La misma materia con dos cátedras distintas puede ser cielo o infierno.
+      </p>
+      <p class="mt-2 text-neutral-800">
+        Por eso en vez de prometerte una lista mágica, te mostramos
+        <a href="/rankings/catedras-mejor-y-peor-2027" class="text-[#EB5E29] hover:underline">
+          el ranking de cátedras mejor evaluadas
+        </a>
+        por los estudiantes que ya las cursaron.
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Cómo saber qué cátedra te conviene</h2>
+      <ol class="list-decimal space-y-3 pl-5 text-neutral-800">
+        <li>
+          <strong>Mirá las opiniones</strong> de la materia que te toca cursar.
+          En <a href="/facultades" class="text-[#EB5E29] hover:underline">cada facultad</a> tenés las materias
+          con cátedras y lo que dicen los que las hicieron.
+        </li>
+        <li>
+          <strong>Fijate en 3 cosas</strong>: cómo explican, cómo toman parciales, y si piden mucho afuera del aula.
+          Ahí se juega todo.
+        </li>
+        <li>
+          <strong>Preguntá en el centro de estudiantes</strong> si podés anotarte libremente o si hay
+          cátedras cupo. A veces la cátedra buena se llena en 2 minutos.
+        </li>
+        <li>
+          <strong>Preparate para cambiar</strong>: si la primera semana la cátedra no te cierra, podés
+          cambiar de comisión en la mayoría de las materias.
+        </li>
+      </ol>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Materias con mejor fama en el CBC</h2>
+      <p class="mb-4 text-neutral-700">
+        En el CBC estas suelen aparecer como "más llevaderas", según promedio de opiniones:
+      </p>
+      <ul class="space-y-2 text-neutral-800">
+        <li>✓ <strong>ICSE</strong> — Introducción al Conocimiento de la Sociedad y el Estado. Teórica, se lleva con lectura.</li>
+        <li>✓ <strong>Semiología</strong> — Si te gusta leer y pensar, suele resultar amigable.</li>
+        <li>✓ <strong>Sociología</strong> — Similar: lectura y análisis. No hay fórmulas que memorizar.</li>
+      </ul>
+      <p class="mt-3 text-neutral-700">
+        Las "difíciles" del CBC típicamente son <strong>Matemática</strong>, <strong>Física</strong> y
+        <strong>Química</strong>, pero depende mucho de la cátedra y del colegio secundario del que vengas.
+      </p>
+    </section>
+
+    <section class="mb-10 rounded-xl bg-neutral-100 p-5">
+      <h2 class="mb-2 text-lg font-semibold text-neutral-900">Antes de anotarte, revisá la cátedra</h2>
+      <p class="mb-4 text-neutral-700">
+        En Muy App tenés más de 4.000 opiniones de materias y cátedras. Buscá la tuya antes de inscribirte.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/rankings/catedras-mejor-y-peor-2027" class="inline-flex items-center rounded-full bg-neutral-900 px-5 py-2.5 font-medium text-white hover:bg-neutral-800">
+          Ver ranking de cátedras →
+        </a>
+        <a href="/download" class="inline-flex items-center rounded-full border border-neutral-300 bg-white px-5 py-2.5 font-medium text-neutral-900 hover:bg-neutral-50">
+          Descargar la app
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>

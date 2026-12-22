@@ -24,11 +24,12 @@ const { title, description, url, image, hideCreateOpinionBtn = false } = Astro.p
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es-AR">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
-        <link rel="icon" type="image/svg+xml" href="/logo.png" />
+        <link rel="icon" type="image/png" href="/logo.png" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <!-- <meta name="generator" content={Astro.generator} /> -->
         
         <GoogleAnalytics />
@@ -42,6 +43,37 @@ const { title, description, url, image, hideCreateOpinionBtn = false } = Astro.p
         </script>
         <title>{title}</title>
         <AppMetaTags title={title} description={description} url={url} image={image} hideBanner={true} />
+        <script type="application/ld+json" is:inline set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "Muy App",
+          "alternateName": ["Muy", "MuyApp", "MasFADU"],
+          "url": "https://muyapp.com",
+          "logo": "https://muyapp.com/logo.png",
+          "sameAs": [
+            "https://www.instagram.com/muyapp",
+            "https://play.google.com/store/apps/details?id=dev.millionsolutions.faduapp",
+            "https://apps.apple.com/ar/app/id1642521024"
+          ],
+          "description": "Opiniones de cátedras y materias de la UBA por estudiantes. Plan de estudios, rankings y recursos.",
+          "foundingDate": "2021",
+          "areaServed": { "@type": "Country", "name": "Argentina" }
+        })} />
+        <script type="application/ld+json" is:inline set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "Muy App",
+          "url": "https://muyapp.com",
+          "inLanguage": "es-AR",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://muyapp.com/facultades?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        })} />
         <slot name="head" />
         <script
           is:inline

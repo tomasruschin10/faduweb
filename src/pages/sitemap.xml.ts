@@ -48,6 +48,8 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/plan-de-estudios`, changefreq: "weekly", priority: 0.8 },
     { loc: `${SITE}/rankings/catedras-mejor-y-peor-2027`, changefreq: "weekly", priority: 0.8 },
     { loc: `${SITE}/cbc`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/como-anotarse-uba`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/materias-faciles-uba`, changefreq: "monthly", priority: 0.7 },
   ];
 
   for (const f of FACULTY_SLUGS) {

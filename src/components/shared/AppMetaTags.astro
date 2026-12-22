@@ -8,25 +8,51 @@ interface Props {
 }
 
 const { title, description, url, image, hideBanner = false } = Astro.props as Props || {};
-const siteName = 'MuyFadu';
+const siteName = 'Muy App';
 const safeTitle = title || siteName;
-const safeDesc = description ? description.replace(/\n+/g, ' ').trim() : 'Plataforma de opiniones estudiantiles sobre materias, profesores y carreras universitarias.';
-const safeUrl = url || (typeof location !== 'undefined' ? location.href : undefined) || '/';
-const safeImage = image || '/logo.png';
+const safeDesc = description
+  ? description.replace(/\s+/g, ' ').trim()
+  : 'Opiniones reales de cátedras y materias de la UBA, hechas por estudiantes. Plan de estudios, rankings de cátedras y recursos para arrancar la facu.';
+
+// Canonical: build from the current request URL (SSR-safe). Falls back to
+// origin / for pages hit with no Astro.request (prerendered home-ish).
+const ORIGIN = 'https://muyapp.com';
+let canonicalPath = '/';
+try {
+  if (url) {
+    canonicalPath = url.startsWith('http') ? url : url;
+  } else if (Astro.request?.url) {
+    const u = new URL(Astro.request.url);
+    canonicalPath = u.pathname + (u.search || '');
+  }
+} catch {}
+const canonicalUrl = canonicalPath.startsWith('http')
+  ? canonicalPath
+  : `${ORIGIN}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+
+const safeImage = image
+  ? (image.startsWith('http') ? image : `${ORIGIN}${image.startsWith('/') ? image : `/${image}`}`)
+  : `${ORIGIN}/logo.png`;
+
+// og:type heuristic: article for /blog/*, website for everything else.
+const ogType = canonicalPath.startsWith('/blog/') ? 'article' : 'website';
 ---
 
 <!-- App & SEO meta tags -->
 <meta name="apple-itunes-app" content="app-id=1642521024">
 <meta name="description" content={safeDesc} />
-<link rel="canonical" href={safeUrl} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#EB5E29" />
+<link rel="canonical" href={canonicalUrl} />
 
 <!-- Open Graph -->
 <meta property="og:site_name" content={siteName} />
 <meta property="og:title" content={safeTitle} />
 <meta property="og:description" content={safeDesc} />
-<meta property="og:url" content={safeUrl} />
-<meta property="og:type" content="article" />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:type" content={ogType} />
 <meta property="og:image" content={safeImage} />
+<meta property="og:locale" content="es_AR" />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
@@ -44,9 +70,9 @@ const safeImage = image || '/logo.png';
         <div id="app-banner" class="fixed bottom-0 left-0 right-0 bg-background border-t border-border p-4 shadow-lg transition-all duration-300 ease-in-out transform translate-y-full">
           <div class="container mx-auto flex items-center justify-between">
             <div class="flex items-center space-x-4">
-              <img src="/new-logo.png" alt="MuyFadu Logo" class="h-10 w-10">
+              <img src="/new-logo.png" alt="Muy App Logo" class="h-10 w-10">
               <div>
-                <p class="text-foreground font-semibold">MuyApp - UBA</p>
+                <p class="text-foreground font-semibold">Muy App - UBA</p>
                 <p class="text-muted-foreground text-sm">Mejora tu experiencia</p>
               </div>
             </div>
