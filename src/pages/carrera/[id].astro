@@ -70,6 +70,59 @@ const jsonLd: Record<string, unknown> = {
   }),
 };
 
+// Breadcrumb schema
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: "https://muyapp.com/" },
+    ...(facultySlug
+      ? [{ "@type": "ListItem", position: 2, name: facultySlug.shortName, item: `https://muyapp.com/facultad/${facultySlug.slug}` }]
+      : []),
+    { "@type": "ListItem", position: facultySlug ? 3 : 2, name: career.name, item: canonicalUrl },
+  ],
+};
+
+// FAQ schema universal
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: `¿Qué se estudia en ${career.name} en la UBA?`,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: `${career.name} es una carrera${facultySlug ? ` de ${facultySlug.seoName}` : " de la Universidad de Buenos Aires"}. Tiene ${subjects.length > 0 ? `${subjects.length} materias` : "un plan de estudios detallado"} que podés consultar completo acá.`,
+      },
+    },
+    {
+      "@type": "Question",
+      name: `¿Cuánto dura ${career.name}?`,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: `La duración depende del ritmo de cursada. En promedio, las carreras de la UBA se completan en 4-6 años, más el CBC. Con ${subjects.length > 0 ? `${subjects.length} materias en el plan de estudios` : "un plan de estudios regular"}, el camino típico es terminar en 5 años cursando 4-5 materias por cuatrimestre.`,
+      },
+    },
+    {
+      "@type": "Question",
+      name: `¿Dónde se cursa ${career.name}?`,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: `${career.name} se cursa en ${facultySlug ? facultySlug.seoName : "la UBA"}. Primero vas por el CBC (en sedes propias), y después seguís la carrera en la facultad.`,
+      },
+    },
+    {
+      "@type": "Question",
+      name: `¿${career.name} es gratis?`,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Sí. Como todas las carreras de la UBA, es gratuita y sin examen de ingreso. Solo tenés que aprobar las 6 materias del CBC para empezar la carrera.",
+      },
+    },
+  ],
+};
+
 function preview(input: string | null | undefined, max = 160): string {
   if (!input) return "";
   const clean = input.replace(/\s+/g, " ").trim();
@@ -83,6 +136,8 @@ function preview(input: string | null | undefined, max = 160): string {
   url={canonicalUrl}
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} slot="head" />
   <main class="bg-white">
     <!-- HERO -->
     <section class="bg-gradient-to-br from-orange-50 via-white to-orange-50 py-14 md:py-20">
@@ -122,6 +177,63 @@ function preview(input: string | null | undefined, max = 160): string {
             class="inline-flex items-center rounded-2xl bg-[#EB5E29] px-6 py-3 font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:bg-[#D85A30]"
           >
             Descargá la app para seguir tu progreso →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE LA CARRERA -->
+    <section class="bg-white py-12">
+      <div class="mx-auto max-w-4xl px-6">
+        <h2 class="text-2xl font-bold text-neutral-900">
+          {career.name} UBA — guía completa
+        </h2>
+        <div class="mt-6 space-y-4 text-neutral-800 leading-relaxed">
+          <p>
+            <strong>{career.name}</strong> es una carrera {facultySlug ? `de ${facultySlug.seoName}` : "de la Universidad de Buenos Aires"}.
+            Para arrancar la carrera tenés que aprobar primero el <a href="/cbc" class="text-[#EB5E29] hover:underline">CBC (Ciclo Básico Común)</a>:
+            6 materias cuatrimestrales que podés hacer en un año.
+          </p>
+          <p>
+            Después del CBC seguís la carrera en {facultySlug ? facultySlug.seoName : "la facultad"}.
+            {subjects.length > 0 && (
+              <> El plan de estudios tiene <strong>{subjects.length} materias</strong>{groupedByCategory.size > 1 ? ` agrupadas en ${groupedByCategory.size} áreas` : ""}.</>
+            )}
+          </p>
+          <p>
+            En promedio los estudiantes terminan {career.name} en 5-6 años cursando 4-5 materias por cuatrimestre.
+            Como la UBA es pública y gratuita, no hay cupo ni examen de ingreso: podés anotarte a cualquier cátedra que tenga lugar.
+          </p>
+        </div>
+
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-neutral-500">Modalidad</div>
+            <div class="mt-1 text-sm font-semibold text-neutral-900">Presencial · Pública</div>
+          </div>
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-neutral-500">Duración</div>
+            <div class="mt-1 text-sm font-semibold text-neutral-900">~5 años + CBC</div>
+          </div>
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-neutral-500">Costo</div>
+            <div class="mt-1 text-sm font-semibold text-neutral-900">Gratis</div>
+          </div>
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-neutral-500">Ingreso</div>
+            <div class="mt-1 text-sm font-semibold text-neutral-900">Sin examen</div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3 text-sm">
+          <a href="/como-anotarse-uba" class="rounded-full border border-neutral-300 bg-white px-4 py-2 text-neutral-800 hover:bg-neutral-50">
+            Cómo anotarse
+          </a>
+          <a href="/cbc" class="rounded-full border border-neutral-300 bg-white px-4 py-2 text-neutral-800 hover:bg-neutral-50">
+            Guía del CBC
+          </a>
+          <a href="/rankings/catedras-mejor-y-peor-2027" class="rounded-full border border-neutral-300 bg-white px-4 py-2 text-neutral-800 hover:bg-neutral-50">
+            Ranking de cátedras
           </a>
         </div>
       </div>
