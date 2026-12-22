@@ -1,0 +1,91 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/como-anotarse-utn";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Cómo me anoto en la UTN?", "acceptedAnswer": { "@type": "Answer", "text": "La inscripción se hace en la web oficial de la facultad regional (FRBA, FRA, FRLP, FRC, FRR, etc.) de la UTN que elijas. Se completa un formulario con datos personales, se suben los documentos (DNI, título secundario o constancia) y se asignan materias del seminario universitario de ingreso (SUI) o equivalente según la sede." } },
+    { "@type": "Question", "name": "¿Cuándo se inscribe para la UTN 2027?", "acceptedAnswer": { "@type": "Answer", "text": "La inscripción general suele abrirse entre octubre y noviembre del año anterior y cierra en febrero. Cada regional publica fechas propias. Chequeá la web de tu regional (ejemplo: frba.utn.edu.ar) a partir de octubre 2026." } },
+    { "@type": "Question", "name": "¿La UTN tiene examen de ingreso?", "acceptedAnswer": { "@type": "Answer", "text": "Tiene un Seminario Universitario de Ingreso (SUI) o similar en cada regional, que incluye materias como Matemática, Física y Química. En algunas regionales hay que aprobar las materias para quedar efectivamente inscripto en primer año." } },
+    { "@type": "Question", "name": "¿Puedo anotarme si no terminé la secundaria?", "acceptedAnswer": { "@type": "Answer", "text": "Podés arrancar el ingreso con constancia de materias previas, pero tenés que terminar la secundaria antes de empezar el cursado de primer año regular. Consultá el reglamento específico de la regional." } }
+  ],
+};
+---
+
+<Layout
+  title="Cómo anotarse en la UTN 2027: inscripción paso a paso, fechas y requisitos"
+  description="Guía completa para inscribirse en la UTN 2027: fechas por regional (FRBA, FRA, FRLP, FRC, FRR), documentación, Seminario Universitario de Ingreso (SUI) y qué llevar."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía UTN 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Cómo anotarse en la UTN</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">La Universidad Tecnológica Nacional tiene 30+ regionales en todo el país y cada una tiene fechas e instructivos propios. Te contamos los pasos comunes y qué cambia según dónde quieras estudiar.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Paso a paso</h2>
+          <ol class="mt-4 list-decimal pl-6 space-y-3 text-neutral-700">
+            <li><strong>Elegí tu regional</strong>: Buenos Aires (FRBA), Avellaneda (FRA), La Plata (FRLP), Córdoba (FRC), Rosario (FRR), Mendoza, Haedo, etc. Cada una tiene su propio sitio web y proceso.</li>
+            <li><strong>Entrá a la web oficial de la regional</strong> (ej: frba.utn.edu.ar) y buscá "Ingreso 2027".</li>
+            <li><strong>Completá el formulario de preinscripción</strong> con tus datos personales y la carrera que elegís.</li>
+            <li><strong>Subí la documentación</strong>: DNI (frente y dorso), título secundario o constancia, foto 4x4, certificado de salud (en algunas regionales).</li>
+            <li><strong>Hacé el Seminario Universitario de Ingreso (SUI)</strong>: materias de Matemática, Física y Química. Dura 2-3 meses y es obligatorio.</li>
+            <li><strong>Esperá la confirmación de ingreso</strong> y anotate a las materias de primer año.</li>
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Fechas clave 2027 (estimadas)</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Octubre - Noviembre 2026</strong>: apertura de inscripción online.</li>
+            <li><strong>Diciembre 2026 - Enero 2027</strong>: Seminario Universitario de Ingreso (SUI).</li>
+            <li><strong>Febrero 2027</strong>: exámenes del SUI y cierre de inscripción.</li>
+            <li><strong>Marzo 2027</strong>: comienzo de clases de primer año.</li>
+          </ul>
+          <p class="mt-4 text-sm text-neutral-600">Las fechas exactas las publica cada regional. Chequeá la web oficial de la tuya.</p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Documentación que vas a necesitar</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li>DNI argentino o pasaporte con residencia (frente y dorso)</li>
+            <li>Título secundario en original. Si estás terminando, constancia de alumno regular</li>
+            <li>Foto 4x4 fondo blanco</li>
+            <li>Partida de nacimiento (algunas regionales)</li>
+            <li>Certificado de salud (algunas regionales, lo tramitás en los hospitales del convenio)</li>
+            <li>CUIL</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">¿Vas a arrancar la UTN?</h2>
+          <p class="mt-2 text-neutral-700">Sumate a la lista de espera de Muy App para UTN y te avisamos cuando lancemos la versión con materias, correlativas, opiniones de cátedras y comunidad.</p>
+          <a href="/universidad/utn" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">Sumarme a Muy UTN →</a>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más sobre la UTN</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/universidad/utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UTN · ficha general →</a>
+            <a href="/mejores-carreras-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Mejores carreras UTN →</a>
+            <a href="/uba-vs-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UTN →</a>
+            <a href="/estudiar-ingenieria-informatica-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Ing. Informática →</a>
+            <a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking universidades 2027 →</a>
+            <a href="/universidades" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Todas las universidades →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

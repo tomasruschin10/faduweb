@@ -1,0 +1,85 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/mejores-carreras-utn";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Cuál es la mejor carrera de la UTN?", "acceptedAnswer": { "@type": "Answer", "text": "Depende del área. En términos de salida laboral y demanda, Ingeniería en Sistemas lidera. Ingeniería Industrial es la segunda más popular. Ingeniería Civil, Mecánica y Electrónica tienen tasas de empleo muy altas también." } },
+    { "@type": "Question", "name": "¿Cuánto duran las carreras de la UTN?", "acceptedAnswer": { "@type": "Answer", "text": "El plan oficial es 5 años para todas las ingenierías. El egreso real promedio es 7-8 años porque la mayoría de los estudiantes empieza a trabajar mientras cursa." } },
+    { "@type": "Question", "name": "¿La UTN tiene carreras cortas?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Las tecnicaturas universitarias de la UTN duran 3 años y te permiten insertarte en el mercado antes. Las más populares: Tecnicatura en Programación, Tecnicatura Superior en Sistemas y Tecnicatura en Mantenimiento Industrial." } }
+  ],
+};
+
+const carreras = [
+  { nombre: "Ingeniería en Sistemas de Información", demanda: "Muy alta", duracion: "5 años", salida: "Desarrollo de software, consultoras tech, startups, Big 4", nota: "La más demandada del país. Enorme inserción laboral desde 2° año." },
+  { nombre: "Ingeniería Industrial", demanda: "Alta", duracion: "5 años", salida: "Plantas productivas, consultoras, logística, operaciones", nota: "Versátil. Buena para quienes mezclan técnica y gestión." },
+  { nombre: "Ingeniería Civil", demanda: "Media-alta", duracion: "5 años", salida: "Obras, estudios de arquitectura e ingeniería, Estado", nota: "Dependiente del ciclo económico argentino." },
+  { nombre: "Ingeniería Mecánica", demanda: "Alta", duracion: "5 años", salida: "Industria automotriz, metalmecánica, energía, mantenimiento", nota: "Muy estable en plantas y proveedores industriales." },
+  { nombre: "Ingeniería Electrónica", demanda: "Alta", duracion: "5 años", salida: "Industria electrónica, satelital, IoT, startups hardware", nota: "Cuello de botella del mercado: pocos egresados, mucha demanda." },
+  { nombre: "Ingeniería Química", demanda: "Media-alta", duracion: "5 años", salida: "Industria farmacéutica, química, alimenticia, petrolera", nota: "Fuerte en Buenos Aires, Córdoba y Rosario." },
+  { nombre: "Ingeniería Eléctrica", demanda: "Media-alta", duracion: "5 años", salida: "Generación y distribución de energía, grandes industrias", nota: "Buenas chances en el sector energético." },
+  { nombre: "Tecnicatura en Programación", demanda: "Alta", duracion: "3 años", salida: "Desarrollo junior, QA, soporte tech", nota: "Entrada rápida al mercado. Buena para quien quiere trabajar ya." },
+];
+---
+
+<Layout
+  title="Mejores carreras de la UTN 2027: cuál conviene por demanda y salida laboral"
+  description="Las carreras de la UTN con mejor salida laboral en 2027: Ingeniería en Sistemas, Industrial, Civil, Mecánica, Electrónica. Duración, demanda y perfil."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía UTN 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Las mejores carreras de la UTN</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">Ranking honesto de las carreras de la Universidad Tecnológica Nacional por demanda, salida laboral y perfil del egresado. Para que elijas sabiendo qué te espera.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+        <div class="space-y-5">
+          {carreras.map((c, i) => (
+            <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+              <div class="flex items-start gap-4">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EB5E29] text-white font-bold">#{i + 1}</div>
+                <div class="flex-1">
+                  <h3 class="text-lg font-bold text-neutral-900">{c.nombre}</h3>
+                  <dl class="mt-3 grid grid-cols-2 gap-2 text-sm md:grid-cols-4">
+                    <div><dt class="text-xs font-medium uppercase text-neutral-500">Demanda</dt><dd class="font-semibold text-neutral-900">{c.demanda}</dd></div>
+                    <div><dt class="text-xs font-medium uppercase text-neutral-500">Duración</dt><dd class="font-semibold text-neutral-900">{c.duracion}</dd></div>
+                  </dl>
+                  <p class="mt-3 text-sm text-neutral-700"><strong class="text-neutral-900">Salida laboral:</strong> {c.salida}</p>
+                  <p class="mt-2 text-sm text-neutral-700 italic">{c.nota}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">Antes de decidir, charlá con quien ya cursó</h2>
+          <p class="mt-2 text-neutral-700">Los números no dicen todo. Sumate a la lista de espera de Muy UTN y te vamos a conectar con estudiantes avanzados cuando lancemos.</p>
+          <a href="/universidad/utn" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">Sumarme a Muy UTN →</a>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más sobre la UTN</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/universidad/utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UTN · ficha general →</a>
+            <a href="/como-anotarse-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo anotarse en la UTN →</a>
+            <a href="/uba-vs-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UTN →</a>
+            <a href="/itba-vs-ingenieria-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">ITBA vs FIUBA →</a>
+            <a href="/estudiar-ingenieria-informatica-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Ing. Informática →</a>
+            <a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking 2027 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

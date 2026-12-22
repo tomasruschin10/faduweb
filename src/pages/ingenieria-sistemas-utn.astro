@@ -1,0 +1,103 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/ingenieria-sistemas-utn";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Qué es Ingeniería en Sistemas de Información en UTN?", "acceptedAnswer": { "@type": "Answer", "text": "Es la carrera de ingeniería informática de la UTN. Dura 5 años en el plan oficial, se cursa en todas las regionales grandes y forma ingenieros con perfil amplio: desarrollo, infraestructura, sistemas, bases de datos y gestión." } },
+    { "@type": "Question", "name": "¿Cuánto dura realmente Ing. en Sistemas UTN?", "acceptedAnswer": { "@type": "Answer", "text": "Plan oficial: 5 años. Egreso real promedio: 7-8 años. La mayoría empieza a trabajar en 2° o 3° año y eso ralentiza la cursada. Con dedicación full-time, se puede terminar en 5-6 años." } },
+    { "@type": "Question", "name": "¿Hay cursada nocturna?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Ingeniería en Sistemas tiene plan nocturno completo en todas las regionales grandes. Es una de las razones por las que la carrera es tan elegida por quienes trabajan." } },
+    { "@type": "Question", "name": "¿Cuánto gana un recién recibido?", "acceptedAnswer": { "@type": "Answer", "text": "Un desarrollador junior con 1-2 años de experiencia cobra entre USD 1.000 y 2.500/mes en empresas locales argentinas. En empresas del exterior desde USD 2.500 hasta USD 6.000+/mes. La mayoría de los estudiantes empieza a trabajar antes de recibirse." } }
+  ],
+};
+
+const materias = [
+  { anio: "1° año", lista: "Análisis Matemático I, Álgebra y Geometría Analítica, Algoritmos y Estructuras de Datos, Sistemas de Representación, Inglés I, Ingeniería y Sociedad" },
+  { anio: "2° año", lista: "Análisis Matemático II, Física I y II, Sintaxis y Semántica de Lenguajes, Sistemas y Organizaciones, Probabilidad y Estadística, Paradigmas de Programación" },
+  { anio: "3° año", lista: "Análisis de Sistemas, Diseño de Sistemas, Bases de Datos, Sistemas Operativos, Matemática Discreta, Legislación" },
+  { anio: "4° año", lista: "Administración Gerencial, Ingeniería de Software, Comunicaciones, Gestión de Datos, Habilitación Profesional" },
+  { anio: "5° año", lista: "Proyecto Final, Economía, Ingeniería y Sociedad II, Materias electivas, Práctica Profesional Supervisada" },
+];
+---
+
+<Layout
+  title="Ingeniería en Sistemas UTN 2027: plan de estudios, duración y salida laboral"
+  description="Guía completa de Ingeniería en Sistemas de Información en la UTN: plan de estudios por año, duración real, cursada nocturna, salidas laborales y sueldos."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía UTN 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Ingeniería en Sistemas UTN</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">La carrera de ingeniería más demandada del país. Todo sobre el plan de estudios, cursada nocturna, duración real y salida laboral en Ingeniería en Sistemas de Información UTN.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Datos básicos</h2>
+          <dl class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Duración plan</dt><dd class="mt-1 font-semibold text-neutral-900">5 años</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Egreso real</dt><dd class="mt-1 font-semibold text-neutral-900">7-8 años</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Nocturna</dt><dd class="mt-1 font-semibold text-neutral-900">Sí, completa</dd></div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4"><dt class="text-xs font-medium uppercase text-neutral-500">Costo</dt><dd class="mt-1 font-semibold text-neutral-900">Gratis</dd></div>
+          </dl>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Plan de estudios</h2>
+          <div class="mt-4 space-y-4">
+            {materias.map((m) => (
+              <div class="rounded-xl border border-neutral-200 bg-white p-5">
+                <h3 class="font-bold text-neutral-900">{m.anio}</h3>
+                <p class="mt-2 text-sm text-neutral-700">{m.lista}</p>
+              </div>
+            ))}
+          </div>
+          <p class="mt-4 text-sm text-neutral-600">El plan puede variar levemente según regional. Este es el esquema general de FRBA.</p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Cómo es la cursada</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Exigente desde el primer año:</strong> Análisis Matemático y Álgebra son los filtros principales.</li>
+            <li><strong>Mucho código desde temprano:</strong> Algoritmos y Estructuras de Datos (AED) ya en 1° año. Paradigmas de Programación en 2°.</li>
+            <li><strong>Teoría + práctica combinadas:</strong> además de materias de desarrollo, hay fundamentos (SO, bases de datos, comunicaciones).</li>
+            <li><strong>Proyecto final:</strong> en 5° año armás un sistema real, generalmente aplicado a una empresa.</li>
+            <li><strong>Correlatividades estrictas:</strong> si no aprobás X materia, no podés inscribirte en Y. Planificá bien.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Salida laboral</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">Tiene la mejor salida laboral de las carreras universitarias argentinas. Los estudiantes consiguen trabajo en 2° o 3° año. Empresas que toman UTNistas: Mercado Libre, Globant, Globallogic, Accenture, EY, Deloitte, Banco Galicia, YPF, bancos y startups. Muchos egresados laburan para empresas del exterior en modalidad remota, con sueldos en dólares.</p>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">¿Vas a cursar Ing. Sistemas en la UTN?</h2>
+          <p class="mt-2 text-neutral-700">Sumate a la lista de espera de Muy UTN y te vamos a avisar cuando esté lista la versión con opiniones de cátedras, planificador y comunidad de estudiantes UTN.</p>
+          <a href="/universidad/utn" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">Sumarme a Muy UTN →</a>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/universidad/utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UTN · ficha general →</a>
+            <a href="/como-anotarse-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo anotarse →</a>
+            <a href="/mejores-carreras-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Mejores carreras UTN →</a>
+            <a href="/sedes-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Sedes UTN →</a>
+            <a href="/uba-vs-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UTN →</a>
+            <a href="/estudiar-ingenieria-informatica-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Ing. Informática →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

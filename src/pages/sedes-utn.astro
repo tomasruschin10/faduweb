@@ -1,0 +1,85 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/sedes-utn";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Cuántas sedes tiene la UTN?", "acceptedAnswer": { "@type": "Answer", "text": "La UTN tiene más de 30 facultades regionales en todo el país, además de centros y unidades académicas. Es la red universitaria pública más extensa de Argentina." } },
+    { "@type": "Question", "name": "¿Puedo cursar entre dos regionales?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Las regionales de UTN comparten planes de estudio y permiten equivalencias entre sí. Si te mudás de ciudad, podés seguir tu carrera en la regional nueva cumpliendo trámites mínimos." } },
+    { "@type": "Question", "name": "¿Las regionales ofrecen las mismas carreras?", "acceptedAnswer": { "@type": "Answer", "text": "No todas. Cada regional ofrece algunas carreras según especialidad de la ciudad. FRBA (Buenos Aires) tiene más amplia; regionales chicas se especializan en 2-4 ingenierías." } }
+  ],
+};
+
+const regionales = [
+  { nombre: "FRBA", ciudad: "Buenos Aires (CABA)", carreras: "Todas las especialidades + posgrados", nota: "La más grande. Sede central Medrano." },
+  { nombre: "FRA", ciudad: "Avellaneda", carreras: "Civil, Industrial, Eléctrica, Mecánica, Química, Sistemas", nota: "Zona sur conurbano. Muy accesible desde CABA sur." },
+  { nombre: "FRLP", ciudad: "La Plata", carreras: "Civil, Electromecánica, Sistemas, Química, Industrial", nota: "Cerca de la UNLP, misma ciudad." },
+  { nombre: "FRC", ciudad: "Córdoba", carreras: "Civil, Industrial, Mecánica, Sistemas, Electrónica, Química", nota: "La principal del interior." },
+  { nombre: "FRR", ciudad: "Rosario", carreras: "Civil, Electromecánica, Sistemas, Industrial, Química", nota: "Principal del litoral." },
+  { nombre: "FRM", ciudad: "Mendoza", carreras: "Civil, Industrial, Eléctrica, Electrónica, Química, Sistemas", nota: "Principal de Cuyo." },
+  { nombre: "FRH", ciudad: "Haedo", carreras: "Civil, Electromecánica, Sistemas, Industrial", nota: "Oeste del GBA." },
+  { nombre: "FRGP", ciudad: "General Pacheco", carreras: "Automotriz, Electromecánica, Sistemas, Industrial", nota: "Especialidad en Ingeniería Automotriz." },
+  { nombre: "FRRe", ciudad: "Resistencia (Chaco)", carreras: "Civil, Eléctrica, Sistemas, Química", nota: "Principal del NEA." },
+  { nombre: "FRT", ciudad: "Tucumán", carreras: "Civil, Electromecánica, Sistemas, Química", nota: "Principal del NOA." },
+];
+---
+
+<Layout
+  title="Sedes de la UTN 2027: dónde está y qué se puede estudiar en cada regional"
+  description="Mapa de las facultades regionales de la UTN: Buenos Aires, La Plata, Córdoba, Rosario, Mendoza y más. Qué carreras ofrece cada una y cuál conviene según dónde vivís."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía UTN 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Sedes de la UTN</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">La UTN es una red federal con 30+ sedes en todo el país. Las principales regionales, qué carreras ofrece cada una y cuál conviene según dónde estás.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+        <div class="space-y-4">
+          {regionales.map((r) => (
+            <div class="rounded-xl border border-neutral-200 bg-white p-5">
+              <div class="flex flex-wrap items-baseline gap-2">
+                <h3 class="text-lg font-bold text-neutral-900">{r.nombre}</h3>
+                <span class="text-sm text-neutral-600">— {r.ciudad}</span>
+              </div>
+              <p class="mt-2 text-sm text-neutral-700"><strong class="text-neutral-900">Carreras:</strong> {r.carreras}</p>
+              <p class="mt-1 text-sm text-neutral-600 italic">{r.nota}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-5">
+          <p class="text-sm text-neutral-700">Hay regionales en más de 20 ciudades que no incluimos acá: Bahía Blanca (FRBB), San Nicolás (FRSN), Villa María (FRVM), Reconquista, Río Grande, Santa Cruz, Concepción del Uruguay, Paraná, Delta, Trenque Lauquen, Chubut, Río Gallegos, Venado Tuerto, Santa Fe, San Rafael, San Francisco, Concordia, entre otras. Si querés que agreguemos la tuya al detalle, escribinos.</p>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">¿Vas a cursar en la UTN?</h2>
+          <p class="mt-2 text-neutral-700">Sumate a la lista de espera de Muy UTN y te vamos a avisar cuando esté lista la versión con materias, correlativas y opiniones de cátedras de tu regional.</p>
+          <a href="/universidad/utn" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">Sumarme a Muy UTN →</a>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más sobre la UTN</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/universidad/utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UTN · ficha general →</a>
+            <a href="/como-anotarse-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo anotarse →</a>
+            <a href="/mejores-carreras-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Mejores carreras UTN →</a>
+            <a href="/uba-vs-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UTN →</a>
+            <a href="/estudiar-ingenieria-informatica-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Estudiar Ing. Informática →</a>
+            <a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking 2027 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

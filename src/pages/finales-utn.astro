@@ -1,0 +1,99 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/finales-utn";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Cómo son los finales en la UTN?", "acceptedAnswer": { "@type": "Answer", "text": "Depende de la materia y la cátedra. Lo típico es examen escrito y oral, con el jurado de la cátedra. En materias técnicas (Matemática, Física, Sistemas) suele haber una parte práctica fuerte. Algunas materias tienen promoción directa sin final." } },
+    { "@type": "Question", "name": "¿Se puede rendir libre en la UTN?", "acceptedAnswer": { "@type": "Answer", "text": "Depende de la materia y la cátedra. Varias materias UTN permiten rendir libre pero son más exigentes. Las materias con trabajo práctico obligatorio y laboratorios suelen no permitir libre." } },
+    { "@type": "Question", "name": "¿Cuánto tiempo tengo para rendir el final?", "acceptedAnswer": { "@type": "Answer", "text": "La regularidad vale 2 años desde que aprobás la cursada. Si no rendís en ese tiempo, la cursada vence y tenés que recursar." } },
+    { "@type": "Question", "name": "¿Cuántas veces puedo recursar una materia?", "acceptedAnswer": { "@type": "Answer", "text": "La UTN permite hasta 3 cursadas por materia. Después de la tercera tenés que pedir autorización especial al consejo académico." } }
+  ],
+};
+---
+
+<Layout
+  title="Finales UTN: cómo son, cuándo rendir y qué pasa si no aprobás"
+  description="Guía de los exámenes finales en la UTN: cómo son los exámenes, mesas, plazos de regularidad, final libre y qué pasa si no aprobás a tiempo."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía UTN 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Finales en la UTN</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">Cómo son los exámenes finales de la UTN, cuándo se rinden, plazos de regularidad y qué hacer si se vence la cursada. Todo lo que no te cuentan en el ingreso.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Cómo son los finales</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">La modalidad depende de cada materia y cátedra. Lo más común en UTN:</p>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Examen escrito:</strong> ejercicios prácticos (resolución de problemas, cálculo, desarrollo). En materias de Sistemas puede ser código.</li>
+            <li><strong>Examen oral:</strong> si aprobás el escrito, pasás al oral con el jurado. Te preguntan teoría sobre todo el programa.</li>
+            <li><strong>Trabajo final:</strong> en algunas materias técnicas, se entrega un TP adicional antes del examen.</li>
+          </ul>
+          <p class="mt-4 text-neutral-700">La nota para aprobar es 4. Con 7 o más en los parciales de muchas materias, se accede a promoción directa sin rendir final.</p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Turnos de examen</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Turno de verano (febrero-marzo)</strong></li>
+            <li><strong>Turno de invierno (julio-agosto)</strong></li>
+            <li><strong>Turno de verano chico (diciembre)</strong></li>
+          </ul>
+          <p class="mt-4 text-neutral-700">Hay 2 fechas de mesa por materia en cada turno, separadas por 2-3 semanas. Te podés inscribir a cualquiera con el SIU UTN.</p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Regularidad</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">Al aprobar la cursada quedás <strong>regular en la materia por 2 años</strong>. En ese tiempo podés rendir el final cuantas veces quieras (hasta 4-5 veces). Si se vence la regularidad sin aprobar el final, perdés la cursada y tenés que recursar.</p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Final libre</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">Varias materias UTN permiten rendir libre (sin cursar). Las más comunes: Matemáticas, Física, Química, Legislación. No se puede rendir libre las materias con TPs obligatorios, laboratorios o trabajo final de curso.</p>
+          <p class="mt-4 text-neutral-700">El examen libre es más exigente: incluye un examen escrito largo con teoría, práctica y defensa oral.</p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Consejos para aprobar</h2>
+          <ol class="mt-4 list-decimal pl-6 space-y-2 text-neutral-700">
+            <li><strong>Conseguí finales anteriores</strong> de la cátedra. Los patrones se repiten muchísimo.</li>
+            <li><strong>Hacé simulacros cronometrados</strong> una semana antes.</li>
+            <li><strong>El oral es donde más gente se cae.</strong> Practicá exponer la teoría en voz alta.</li>
+            <li><strong>Llevá un apunte de 1 hoja</strong> con fórmulas clave y repasalo justo antes de entrar.</li>
+            <li><strong>No te saltes el escrito mal:</strong> si no aprobás, el oral ni siquiera se da.</li>
+          </ol>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">¿Preparando un final de la UTN?</h2>
+          <p class="mt-2 text-neutral-700">Sumate a la lista de espera de Muy UTN. Cuando lancemos, vas a ver opiniones de quienes rindieron ese mismo final, qué temas priorizaron, qué cátedra toma mejor y cómo prepararte.</p>
+          <a href="/universidad/utn" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">Sumarme a Muy UTN →</a>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/universidad/utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UTN · ficha general →</a>
+            <a href="/como-anotarse-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo anotarse →</a>
+            <a href="/mejores-carreras-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Mejores carreras UTN →</a>
+            <a href="/sedes-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Sedes UTN →</a>
+            <a href="/ingenieria-sistemas-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ing. Sistemas UTN →</a>
+            <a href="/ingreso-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ingreso UTN SUI →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
