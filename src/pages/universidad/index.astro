@@ -1,0 +1,6 @@
+---
+// Si alguien entra a /universidad o /universidad/ sin slug, redirigir a la paraguas.
+export const prerender = false;
+
+return Astro.redirect("/universidades", 301);
+---
