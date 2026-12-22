@@ -56,9 +56,14 @@ function buildHref(overrides: Record<string, string | number | undefined>) {
   return `/mis-opiniones${qs ? `?${qs}` : ""}`;
 }
 
-const seoTitleParts = ["Opiniones de cátedras UBA"];
-if (facultySlug) seoTitleParts.push(facultySlug.shortName);
-const seoTitle = `${seoTitleParts.join(" — ")} — Muy App`;
+const NEXT_YEAR_OP = new Date().getFullYear() + 1;
+const seoTitleParts: string[] = [];
+if (facultySlug) {
+  seoTitleParts.push(`Opiniones de cátedras ${facultySlug.shortName} UBA ${NEXT_YEAR_OP}`);
+} else {
+  seoTitleParts.push(`Opiniones de cátedras UBA ${NEXT_YEAR_OP}: materias, profesores y experiencias reales`);
+}
+const seoTitle = `${seoTitleParts.join(" — ")} | Muy App`;
 ---
 
 <Layout
