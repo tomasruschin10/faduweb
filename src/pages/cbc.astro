@@ -1,0 +1,244 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { fetchOpinionsMeta } from "@/lib/ssr-api";
+
+// Página hub del CBC — materias comunes, cómo se cursa, enlaces a opiniones.
+// Apunta a la keyword "CBC UBA", "ciclo basico comun", "materias CBC".
+
+// subject_id en la DB para las materias "universales" del CBC.
+// NOTA: estos IDs son del CBC "común". Si cambian en la DB,
+// updetealos acá.
+const CBC_COMMON = [
+  {
+    code: "ICSE",
+    name: "Introducción al Conocimiento de la Sociedad y el Estado",
+    short: "ICSE",
+    desc: "Historia argentina del siglo XX y organización del Estado. Una de las dos materias que cursa todo el mundo en el CBC.",
+  },
+  {
+    code: "IPC",
+    name: "Introducción al Pensamiento Científico",
+    short: "IPC",
+    desc: "Lógica, filosofía de la ciencia y métodos de investigación. La otra materia universal del CBC.",
+  },
+];
+
+const CBC_SEGUN_CARRERA = [
+  { carrera: "Diseño (FADU)", materias: ["Matemática", "Semiología", "IPC", "ICSE", "Introducción al Conocimiento Proyectual I", "Introducción al Conocimiento Proyectual II"] },
+  { carrera: "Arquitectura", materias: ["Matemática", "Física", "IPC", "ICSE", "Dibujo", "Introducción al Conocimiento Proyectual"] },
+  { carrera: "Derecho", materias: ["IPC", "ICSE", "Sociología", "Economía", "Semiología", "Ciencia Política"] },
+  { carrera: "Económicas", materias: ["IPC", "ICSE", "Matemática", "Contabilidad", "Economía", "Sociología"] },
+  { carrera: "Medicina", materias: ["IPC", "ICSE", "Matemática", "Biología", "Química", "Física"] },
+  { carrera: "Psicología", materias: ["IPC", "ICSE", "Sociología", "Antropología", "Biología", "Psicología"] },
+  { carrera: "Ingeniería", materias: ["IPC", "ICSE", "Álgebra", "Análisis Matemático", "Física", "Química"] },
+  { carrera: "Comunicación", materias: ["IPC", "ICSE", "Semiología", "Sociología", "Antropología", "Principios de Ciencia Política"] },
+];
+
+const { total: totalOpiniones } = await fetchOpinionsMeta({ limit: 1 }).catch(() => ({ total: 0 }));
+
+const canonicalUrl = "https://muyapp.com/cbc";
+const seoTitle = "CBC UBA 2027 — Materias, cómo se cursa y opiniones reales | Muy App";
+const seoDesc = `Guía del Ciclo Básico Común de la UBA: qué materias tenés que hacer según tu carrera, cómo se cursa, y ${totalOpiniones}+ opiniones de estudiantes que ya pasaron por ahí.`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "¿Qué es el CBC de la UBA?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "El Ciclo Básico Común (CBC) es el primer año de todas las carreras de la Universidad de Buenos Aires. Son 6 materias cuatrimestrales que se cursan antes de entrar a la facultad elegida. Aprobar las 6 es requisito para empezar la carrera.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Cuántas materias tiene el CBC?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "El CBC son 6 materias. Dos son iguales para todas las carreras (ICSE e IPC) y las otras 4 cambian según la carrera que vayas a estudiar.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Cuánto dura el CBC?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "El CBC se puede hacer en un año si cursás 3 materias por cuatrimestre. Muchos lo hacen en año y medio o dos años, dependiendo de cuántas materias se banquen por cuatrimestre.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿El CBC se cursa en la facultad?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. El CBC se cursa en sedes propias del CBC distribuidas por CABA y el conurbano (Drago, Montes de Oca, Paternal, Ramos Mejía, entre otras). Recién al aprobar las 6 materias arrancás en la facultad.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Cómo me inscribo al CBC?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "La inscripción al CBC se hace una vez por año, entre octubre y diciembre, a través del sitio oficial del CBC UBA (cbc.uba.ar). Hay que completar el formulario, elegir carrera y sede, y entregar la documentación (DNI, título secundario).",
+      },
+    },
+  ],
+};
+---
+
+<Layout
+  title={seoTitle}
+  description={seoDesc}
+  url={canonicalUrl}
+  hideCreateOpinionBtn={true}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
+
+  <main class="mx-auto max-w-3xl px-4 py-8">
+    <header class="mb-8">
+      <h1 class="text-3xl font-semibold leading-tight text-neutral-900 md:text-4xl">
+        CBC UBA — guía, materias y opiniones reales
+      </h1>
+      <p class="mt-3 text-lg text-neutral-700">
+        Todo lo que necesitás saber del Ciclo Básico Común: qué materias te tocan según tu carrera, cómo se cursa y
+        {totalOpiniones > 0 && <> {totalOpiniones.toLocaleString("es-AR")}+ opiniones de </>}
+        estudiantes que ya lo terminaron.
+      </p>
+    </header>
+
+    <section class="mb-10">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">¿Qué es el CBC?</h2>
+      <p class="text-neutral-800">
+        El <strong>Ciclo Básico Común (CBC)</strong> es el primer año obligatorio de toda carrera de la Universidad de
+        Buenos Aires. Son 6 materias cuatrimestrales. Dos son iguales para todos
+        (<strong>ICSE</strong> e <strong>IPC</strong>) y las otras 4 cambian según la carrera. Aprobar las 6 es
+        condición para empezar a cursar la carrera en la facultad.
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Las 2 materias comunes a todas las carreras</h2>
+      <ul class="space-y-3">
+        {CBC_COMMON.map((m) => (
+          <li class="rounded-xl border border-neutral-200 bg-white p-4">
+            <div class="mb-1 flex items-baseline gap-2">
+              <span class="rounded bg-neutral-900 px-2 py-0.5 text-xs font-medium text-white">{m.code}</span>
+              <h3 class="text-base font-semibold text-neutral-900">{m.name}</h3>
+            </div>
+            <p class="text-sm text-neutral-700">{m.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">CBC según tu carrera</h2>
+      <p class="mb-4 text-neutral-700">
+        Las otras 4 materias del CBC dependen de la carrera que vayas a seguir. Acá tenés las combinaciones más
+        comunes.
+      </p>
+      <div class="space-y-3">
+        {CBC_SEGUN_CARRERA.map((c) => (
+          <details class="rounded-xl border border-neutral-200 bg-white p-4">
+            <summary class="cursor-pointer text-base font-semibold text-neutral-900">
+              CBC para {c.carrera}
+            </summary>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {c.materias.map((m) => (
+                <li class="rounded-full border border-neutral-300 bg-neutral-50 px-3 py-1 text-sm text-neutral-800">
+                  {m}
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Cómo se cursa el CBC</h2>
+      <ul class="space-y-2 text-neutral-800">
+        <li><strong>Sedes propias:</strong> el CBC no se cursa en la facultad. Hay sedes en Drago, Montes de Oca, Paternal, Ramos Mejía y otras.</li>
+        <li><strong>Modalidad:</strong> presencial, con prácticos y teóricos. Algunas materias dejan rendir libre.</li>
+        <li><strong>Carga:</strong> 3 materias por cuatrimestre es lo normal si lo querés terminar en un año. Muchos arrancan con 2 para ver el ritmo.</li>
+        <li><strong>Aprobación:</strong> con 4 promocionás algunas; con 7 promedio en otras. Depende de la materia y la cátedra.</li>
+        <li><strong>Equivalencias:</strong> si venís de otra universidad o carrera, podés pedir equivalencias por algunas materias.</li>
+      </ul>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Opiniones de estudiantes del CBC</h2>
+      <p class="mb-4 text-neutral-700">
+        En Muy App tenés opiniones sobre materias y cátedras del CBC, hechas por estudiantes que ya las cursaron.
+        Mirá qué cátedra conviene, qué no caer, y cómo son los parciales antes de anotarte.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/download"
+          class="inline-flex items-center rounded-full bg-neutral-900 px-5 py-2.5 font-medium text-white hover:bg-neutral-800"
+        >
+          Descargar Muy App →
+        </a>
+        <a
+          href="/plan-de-estudios"
+          class="inline-flex items-center rounded-full border border-neutral-300 bg-white px-5 py-2.5 font-medium text-neutral-900 hover:bg-neutral-50"
+        >
+          Ver planes de estudio
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-6">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Preguntas frecuentes del CBC</h2>
+      <div class="space-y-3">
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">
+            ¿Cuántas materias tiene el CBC?
+          </summary>
+          <p class="mt-2 text-neutral-800">
+            El CBC son 6 materias cuatrimestrales. Dos son iguales para todas las carreras (ICSE e IPC) y las otras 4
+            cambian según la carrera que vayas a estudiar.
+          </p>
+        </details>
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">
+            ¿Cuánto dura el CBC?
+          </summary>
+          <p class="mt-2 text-neutral-800">
+            Se puede hacer en un año si cursás 3 materias por cuatrimestre. La mayoría lo hace en año y medio o dos
+            años, dependiendo del ritmo que agarres.
+          </p>
+        </details>
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">
+            ¿El CBC se cursa en la facultad?
+          </summary>
+          <p class="mt-2 text-neutral-800">
+            No. El CBC se cursa en sedes propias del CBC distribuidas por CABA y el conurbano. Recién al aprobar las 6
+            materias arrancás en la facultad que elegiste.
+          </p>
+        </details>
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">
+            ¿Cómo me inscribo al CBC?
+          </summary>
+          <p class="mt-2 text-neutral-800">
+            La inscripción al CBC se hace una vez por año, entre octubre y diciembre, a través del sitio oficial del
+            CBC UBA (cbc.uba.ar). Hay que completar el formulario, elegir carrera y sede, y entregar la documentación.
+          </p>
+        </details>
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">
+            ¿Puedo cambiar de carrera después del CBC?
+          </summary>
+          <p class="mt-2 text-neutral-800">
+            Sí. Podés cambiar de carrera dentro del mismo grupo de carreras compatibles o rehacer las materias que no
+            se te reconozcan en la nueva carrera.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+</Layout>

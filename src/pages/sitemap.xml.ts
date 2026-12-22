@@ -47,6 +47,7 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/blog`, changefreq: "weekly", priority: 0.6 },
     { loc: `${SITE}/plan-de-estudios`, changefreq: "weekly", priority: 0.8 },
     { loc: `${SITE}/rankings/catedras-mejor-y-peor-2027`, changefreq: "weekly", priority: 0.8 },
+    { loc: `${SITE}/cbc`, changefreq: "monthly", priority: 0.9 },
   ];
 
   for (const f of FACULTY_SLUGS) {
