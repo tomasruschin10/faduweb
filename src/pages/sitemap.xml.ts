@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 
 import { FACULTY_SLUGS, slugify } from "@/lib/faculty-slug";
+import { UNIVERSIDADES } from "@/data/universidades";
 import {
   fetchActiveManualOffers,
   fetchAllCareers,
@@ -66,7 +67,17 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/carreras-nocturnas-uba`, changefreq: "monthly", priority: 0.8 },
     { loc: `${SITE}/beca-sarmiento-uba`, changefreq: "monthly", priority: 0.7 },
     { loc: `${SITE}/pasantias-uba`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/universidades`, changefreq: "weekly", priority: 0.9 },
   ];
+
+  // Landings por universidad (Argentina + LatAm)
+  for (const u of UNIVERSIDADES) {
+    entries.push({
+      loc: `${SITE}/universidad/${u.slug}`,
+      changefreq: "monthly",
+      priority: u.pais === "Argentina" ? 0.8 : 0.6,
+    });
+  }
 
   for (const f of FACULTY_SLUGS) {
     entries.push({

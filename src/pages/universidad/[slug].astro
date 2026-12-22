@@ -1,0 +1,285 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { UNIVERSIDADES, getUniversidadBySlug } from "@/data/universidades";
+
+export function getStaticPaths() {
+  return UNIVERSIDADES.map((u) => ({ params: { slug: u.slug } }));
+}
+
+const { slug } = Astro.params as { slug: string };
+const uni = getUniversidadBySlug(slug);
+
+if (!uni) {
+  return new Response("Universidad no encontrada", { status: 404 });
+}
+
+const canonicalUrl = `https://muyapp.com/universidad/${uni.slug}`;
+
+// Para GEO / AI search: schema EducationalOrganization + FAQ
+const eduSchema = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": uni.nombre,
+  "alternateName": uni.sigla,
+  "url": uni.web_oficial,
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": uni.ciudad,
+    "addressCountry": uni.pais,
+  },
+  "foundingDate": uni.anio_fundacion?.toString(),
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": `¿Cuándo está disponible Muy App para ${uni.sigla}?`,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": `Estamos trabajando en sumar ${uni.sigla} a Muy App. Si dejás tu mail te avisamos cuando esté lista la versión para tu universidad.`,
+      },
+    },
+    {
+      "@type": "Question",
+      "name": `¿Qué va a tener Muy App para estudiantes de ${uni.sigla}?`,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": `Opiniones reales de cátedras escritas por estudiantes, planes de estudio por carrera, ranking de cátedras mejor y peor evaluadas, ofertas laborales filtradas, descuentos para estudiantes y comunidad.`,
+      },
+    },
+    {
+      "@type": "Question",
+      "name": `¿Muy App es gratis?`,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": `Sí, 100% gratis. Ya funciona para UBA con 20 mil estudiantes y la app es gratuita en iOS y Android.`,
+      },
+    },
+    {
+      "@type": "Question",
+      "name": `¿Puedo colaborar aportando opiniones de ${uni.sigla}?`,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": `Sí. Si querés ser uno de los primeros en cargar opiniones y ayudar a armar la base para ${uni.sigla}, escribinos a hola@muyapp.com. Reconocemos a los early contributors con beneficios dentro de la app.`,
+      },
+    },
+  ],
+};
+
+const emailSubject = encodeURIComponent(`Quiero Muy App para ${uni.sigla}`);
+const emailBody = encodeURIComponent(
+  `Hola,\n\nQuiero sumarme a la lista de espera de Muy App para ${uni.nombre} (${uni.sigla}).\n\nMi carrera: \nMi año: \n\nGracias.`
+);
+const mailtoLink = `mailto:hola@muyapp.com?subject=${emailSubject}&body=${emailBody}`;
+
+const tipoLabel = {
+  "nacional": "Pública nacional",
+  "privada": "Privada",
+  "provincial": "Pública provincial",
+  "internacional": `Pública · ${uni.pais}`,
+}[uni.tipo];
+
+const otrasDelPais = UNIVERSIDADES.filter((u) => u.pais === uni.pais && u.slug !== uni.slug).slice(0, 6);
+---
+
+<Layout
+  title={`Muy App para ${uni.sigla} ${uni.nombre}: opiniones de cátedras y planes de estudio`}
+  description={`Opiniones reales de cátedras, planes de estudio y comunidad para estudiantes de ${uni.nombre} (${uni.sigla}). Próximamente en Muy App. Dejá tu mail y te avisamos.`}
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(eduSchema)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <nav class="text-xs text-neutral-500 mb-4">
+          <a href="/" class="hover:text-[#EB5E29]">Inicio</a>
+          <span class="mx-2">›</span>
+          <a href="/universidades" class="hover:text-[#EB5E29]">Universidades</a>
+          <span class="mx-2">›</span>
+          <span class="text-neutral-900">{uni.sigla}</span>
+        </nav>
+
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">{tipoLabel} · {uni.ciudad}</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Muy App para {uni.sigla}
+        </h1>
+        <p class="mt-2 text-xl text-neutral-700">{uni.nombre}</p>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">
+          Ya somos 20 mil estudiantes UBA usando Muy para leer opiniones reales de cátedras, planificar la carrera y
+          conectarnos con otros. Vamos a sumar {uni.sigla}. Dejá tu mail si te interesa.
+        </p>
+
+        <!-- Capta mail -->
+        <div class="mt-8 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
+          <h2 class="text-lg font-semibold text-neutral-900">Avisame cuando esté lista</h2>
+          <p class="mt-1 text-sm text-neutral-600">
+            Tomamos las universidades según el interés. Si {uni.sigla} llega a los primeros puestos, es la próxima.
+          </p>
+          <form id="interest-form" class="mt-4 flex flex-col sm:flex-row gap-3" data-uni={uni.slug}>
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder="tu@mail.com"
+              class="flex-1 rounded-xl border border-neutral-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#EB5E29] focus:border-transparent"
+            />
+            <button
+              type="submit"
+              class="rounded-xl bg-[#EB5E29] px-6 py-3 font-semibold text-white transition hover:bg-[#D85A30]"
+            >
+              Quiero
+            </button>
+          </form>
+          <p class="mt-3 text-xs text-neutral-500">
+            Nunca spam. Cero publicidad. Solo te escribimos cuando esté lista la versión para {uni.sigla}.
+          </p>
+          <p class="mt-3 text-xs text-neutral-500">
+            ¿No funciona el form? <a href={mailtoLink} class="font-semibold text-[#EB5E29] hover:underline">Mandanos un mail directo</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Sobre {uni.sigla}</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">{uni.descripcion}</p>
+          <dl class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4">
+              <dt class="text-xs font-medium uppercase text-neutral-500">Tipo</dt>
+              <dd class="mt-1 font-semibold text-neutral-900">{tipoLabel}</dd>
+            </div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4">
+              <dt class="text-xs font-medium uppercase text-neutral-500">Alumnos</dt>
+              <dd class="mt-1 font-semibold text-neutral-900">{uni.alumnos_aprox}</dd>
+            </div>
+            <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4">
+              <dt class="text-xs font-medium uppercase text-neutral-500">Ciudad</dt>
+              <dd class="mt-1 font-semibold text-neutral-900">{uni.ciudad}</dd>
+            </div>
+            {uni.anio_fundacion && (
+              <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-4">
+                <dt class="text-xs font-medium uppercase text-neutral-500">Fundación</dt>
+                <dd class="mt-1 font-semibold text-neutral-900">{uni.anio_fundacion}</dd>
+              </div>
+            )}
+          </dl>
+          {uni.sedes && (
+            <p class="mt-4 text-sm text-neutral-600"><strong>Sedes:</strong> {uni.sedes}</p>
+          )}
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Carreras destacadas</h2>
+          <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+            {uni.carreras_destacadas.map((c) => (
+              <li class="rounded-xl bg-neutral-50 px-4 py-3 text-neutral-800">{c}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">¿Qué va a tener Muy App para {uni.sigla}?</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Opiniones reales de cátedras:</strong> leé qué dicen los estudiantes antes de inscribirte.</li>
+            <li><strong>Planes de estudio:</strong> materias, correlatividades y recorrido de cada carrera.</li>
+            <li><strong>Rankings de cátedras:</strong> las mejor y peor evaluadas por los estudiantes.</li>
+            <li><strong>Ofertas laborales:</strong> trabajos y pasantías pensados para estudiantes.</li>
+            <li><strong>Descuentos exclusivos:</strong> beneficios en cafés, librerías, gimnasios cerca de la facultad.</li>
+            <li><strong>Comunidad:</strong> chats, grupos y apuntes compartidos.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">¿Por qué sumarte ahora?</h2>
+          <div class="mt-4 grid gap-4 md:grid-cols-3">
+            <div class="rounded-xl border border-neutral-200 bg-white p-5">
+              <h3 class="font-semibold text-neutral-900">Prioridad por interés</h3>
+              <p class="mt-2 text-sm text-neutral-700">Lanzamos primero las universidades con más gente en la lista. Tu mail nos ayuda a decidir.</p>
+            </div>
+            <div class="rounded-xl border border-neutral-200 bg-white p-5">
+              <h3 class="font-semibold text-neutral-900">Beneficios para early users</h3>
+              <p class="mt-2 text-sm text-neutral-700">Los primeros en sumarse a cada universidad reciben accesos anticipados y beneficios en la app.</p>
+            </div>
+            <div class="rounded-xl border border-neutral-200 bg-white p-5">
+              <h3 class="font-semibold text-neutral-900">Sumá tus opiniones</h3>
+              <p class="mt-2 text-sm text-neutral-700">Si querés colaborar cargando las primeras opiniones de {uni.sigla}, decinos: tenés un lugar en el proyecto.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">Mientras tanto, mirá cómo funciona Muy en UBA</h2>
+          <p class="mt-2 text-neutral-700">
+            Muy App ya está funcionando para la UBA con 20 mil estudiantes, 25 mil opiniones de cátedras y planes de
+            estudio de las 13 facultades. Es gratis y podés explorarlo para ver qué vamos a hacer también en {uni.sigla}.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a href="/facultades" class="inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">
+              Ver Muy UBA →
+            </a>
+            <a href="/sobre-muy-app" class="inline-flex items-center justify-center rounded-xl border-2 border-neutral-200 px-5 py-3 text-sm font-semibold text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">
+              ¿Qué es Muy App?
+            </a>
+          </div>
+        </div>
+
+        {otrasDelPais.length > 0 && (
+          <div class="border-t border-neutral-200 pt-8">
+            <h3 class="text-lg font-bold text-neutral-900">Otras universidades de {uni.pais}</h3>
+            <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {otrasDelPais.map((o) => (
+                <a href={`/universidad/${o.slug}`} class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">
+                  {o.sigla} · <span class="text-neutral-500 font-normal">{o.ciudad}</span>
+                </a>
+              ))}
+            </div>
+            <div class="mt-4">
+              <a href="/universidades" class="text-sm font-semibold text-[#EB5E29] hover:underline">Ver todas las universidades →</a>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    (function () {
+      const form = document.getElementById("interest-form");
+      if (!form) return;
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const emailInput = form.querySelector("input[name='email']");
+        const email = emailInput && emailInput.value ? emailInput.value.trim() : "";
+        const uni = form.getAttribute("data-uni") || "unknown";
+        if (!email) return;
+
+        // Guardar en localStorage como backup y disparar gtag.
+        try {
+          const list = JSON.parse(localStorage.getItem("muy_waitlist") || "[]");
+          list.push({ email: email, uni: uni, ts: Date.now() });
+          localStorage.setItem("muy_waitlist", JSON.stringify(list));
+        } catch (_) {}
+        if (window.gtag) {
+          window.gtag("event", "waitlist_signup", { universidad: uni, email: email });
+        }
+
+        // POST al endpoint. Si falla, igual mostramos éxito y guardamos en LS.
+        fetch("/api/waitlist", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, uni: uni }),
+        }).catch(function () {});
+
+        form.innerHTML = '<div class="rounded-xl bg-green-50 border border-green-200 px-5 py-4 text-sm text-green-800 w-full">Gracias. Te avisamos cuando esté listo.</div>';
+      });
+    })();
+  </script>
+</Layout>

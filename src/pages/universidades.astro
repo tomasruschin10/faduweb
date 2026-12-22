@@ -1,0 +1,153 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { UNIVERSIDADES, UNIVERSIDADES_POR_PAIS } from "@/data/universidades";
+
+const canonicalUrl = "https://muyapp.com/universidades";
+const total = UNIVERSIDADES.length;
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es Muy App?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Muy App es la app donde los estudiantes leen y comparten opiniones reales de cátedras, planes de estudio y comunidad. Ya funciona para la UBA con 20 mil usuarios y estamos sumando más universidades de Argentina y Latinoamérica.",
+      },
+    },
+    {
+      "@type": "Question",
+      "name": "¿Para qué universidades está disponible Muy App?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hoy funciona completo para la UBA (Universidad de Buenos Aires). Estamos armando las versiones para UTN, UNLP, UNC, UNR, universidades privadas como UP, UADE, UCA, Austral, Di Tella e ITBA, y preparando expansión a México, Chile, Uruguay, Brasil y Colombia.",
+      },
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo puedo pedir que agreguen mi universidad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Entrá a la página de tu universidad y dejá tu mail en el formulario. Priorizamos las universidades con más interés. Si tu universidad no está en la lista, escribinos a hola@muyapp.com.",
+      },
+    },
+  ],
+};
+---
+
+<Layout
+  title={`Opiniones de universidades: ${total}+ universidades argentinas y de LatAm | Muy App`}
+  description={`La app de opiniones de cátedras para estudiantes universitarios. Ya funciona para UBA y estamos sumando UTN, UNLP, UNC, UNR, UP, UADE, UCA y universidades de Chile, México, Uruguay, Brasil y Colombia.`}
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-5xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Universidades · Muy App</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Opiniones de cátedras para cada universidad
+        </h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">
+          Arrancamos en 2021 con la UBA y hoy somos 20 mil estudiantes. Vamos a cubrir todas las universidades grandes
+          de Argentina y después LatAm. Buscá la tuya abajo y dejá tu mail — las que más gente las piden, se lanzan antes.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-5xl px-6 space-y-12">
+
+        <!-- Nacionales Argentina -->
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Universidades nacionales argentinas</h2>
+          <p class="mt-2 text-neutral-600">Públicas, gratuitas. Donde está el mayor volumen de estudiantes.</p>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {UNIVERSIDADES.filter((u) => u.pais === "Argentina" && u.tipo === "nacional").map((u) => (
+              <a href={`/universidad/${u.slug}`} class="group block rounded-xl border border-neutral-200 bg-white p-5 transition hover:border-[#EB5E29] hover:shadow-md">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-lg font-bold text-neutral-900 group-hover:text-[#EB5E29]">{u.sigla}</div>
+                    <div class="text-sm text-neutral-600">{u.nombre}</div>
+                  </div>
+                </div>
+                <div class="mt-3 flex items-center justify-between text-xs text-neutral-500">
+                  <span>{u.ciudad}</span>
+                  <span>{u.alumnos_aprox} alumnos</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Privadas Argentina -->
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Universidades privadas argentinas</h2>
+          <p class="mt-2 text-neutral-600">Arancelado. Mix de negocios, diseño, ingeniería y humanidades.</p>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {UNIVERSIDADES.filter((u) => u.pais === "Argentina" && u.tipo === "privada").map((u) => (
+              <a href={`/universidad/${u.slug}`} class="group block rounded-xl border border-neutral-200 bg-white p-5 transition hover:border-[#EB5E29] hover:shadow-md">
+                <div>
+                  <div class="text-lg font-bold text-neutral-900 group-hover:text-[#EB5E29]">{u.sigla}</div>
+                  <div class="text-sm text-neutral-600">{u.nombre}</div>
+                </div>
+                <div class="mt-3 flex items-center justify-between text-xs text-neutral-500">
+                  <span>{u.ciudad}</span>
+                  <span>{u.alumnos_aprox} alumnos</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Internacional -->
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Latinoamérica (próximamente)</h2>
+          <p class="mt-2 text-neutral-600">Si tu universidad está acá, dejá tu mail. Sumamos países según el interés.</p>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {UNIVERSIDADES.filter((u) => u.tipo === "internacional").map((u) => (
+              <a href={`/universidad/${u.slug}`} class="group block rounded-xl border border-neutral-200 bg-white p-5 transition hover:border-[#EB5E29] hover:shadow-md">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-lg font-bold text-neutral-900 group-hover:text-[#EB5E29]">{u.sigla}</div>
+                    <div class="text-sm text-neutral-600">{u.nombre}</div>
+                  </div>
+                  <span class="rounded-full bg-neutral-100 px-2 py-1 text-xs font-medium text-neutral-600">{u.pais}</span>
+                </div>
+                <div class="mt-3 flex items-center justify-between text-xs text-neutral-500">
+                  <span>{u.ciudad}</span>
+                  <span>{u.alumnos_aprox} alumnos</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Qué tenemos ya + no vemos tu uni -->
+        <div class="grid gap-6 md:grid-cols-2">
+          <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+            <h3 class="text-xl font-bold text-neutral-900">Ya funciona para la UBA</h3>
+            <p class="mt-2 text-neutral-700">
+              Muy App está completa para la Universidad de Buenos Aires: 20 mil estudiantes, 25 mil opiniones, 13 facultades.
+              Es gratis. Podés explorarla para ver qué vamos a replicar en las otras.
+            </p>
+            <a href="/facultades" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">
+              Ver Muy UBA →
+            </a>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+            <h3 class="text-xl font-bold text-neutral-900">¿Tu universidad no está?</h3>
+            <p class="mt-2 text-neutral-700">
+              Escribinos a <a href="mailto:hola@muyapp.com" class="font-semibold text-[#EB5E29] hover:underline">hola@muyapp.com</a> y la sumamos.
+              Priorizamos las que más interés acumulan.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</Layout>
