@@ -58,16 +58,21 @@ const chairs: string[] = [...professorBySlug.entries()]
 const opinions = allOpinions.slice(0, 50);
 const opCount = allOpinions.length;
 
+// Próxima camada: 2027 (2026 + 1)
+const NEXT_YEAR = new Date().getFullYear() + 1;
+const careerLabel = career?.name ?? "UBA";
+const facLabel = facultySlug?.shortName ?? "UBA";
+
 const seoTitle = opCount > 0
-  ? `${subject.name} — ${opCount} opiniones de estudiantes${career ? ` · ${career.name}` : ""}${facultySlug ? ` ${facultySlug.shortName}` : ""}`
-  : `Opiniones ${subject.name}${career ? ` ${career.name}` : ""}${facultySlug ? ` ${facultySlug.shortName}` : ""} — Muy App`;
+  ? `${subject.name} ${careerLabel} ${NEXT_YEAR}: cátedras, parciales y ${opCount} opiniones | Muy App`
+  : `${subject.name} — ${careerLabel} ${facLabel} ${NEXT_YEAR}: guía de la materia | Muy App`;
 
 const descChairs = chairs.length > 0
   ? ` Cátedras: ${chairs.slice(0, 3).join(", ")}${chairs.length > 3 ? " y más" : ""}.`
   : "";
 const seoDesc = opCount > 0
-  ? `${opCount} opiniones de estudiantes de ${career?.name ?? "UBA"} sobre ${subject.name}.${descChairs} Leé experiencias reales antes de inscribirte.`
-  : `Opiniones reales sobre la materia ${subject.name}${career ? ` de ${career.name}` : ""}. Leé qué dicen los estudiantes sobre las cátedras y cómo les fue.`;
+  ? `${opCount} opiniones reales de estudiantes de ${careerLabel} sobre ${subject.name}.${descChairs} Elegí la mejor cátedra antes de inscribirte.`.slice(0, 160)
+  : `${subject.name} en ${careerLabel}: cómo es la materia, correlatividades y qué esperar antes de cursarla. Guía hecha por estudiantes de la UBA.`.slice(0, 160);
 
 const canonicalUrl = `https://muyapp.com/materia/${subject.id}/${slugify(subject.name)}`;
 

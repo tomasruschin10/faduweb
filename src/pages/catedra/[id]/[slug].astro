@@ -95,13 +95,12 @@ function preview(input: string | null | undefined, max = 420): string {
 const canonicalUrl  = `https://muyapp.com/catedra/${subject.id}/${slug}`;
 const materiaUrl    = `/materia/${subject.id}/${slugify(subject.name)}`;
 
-const seoTitle = `Cátedra ${chairName} — ${subject.name}${career ? ` · ${career.name}` : ""}${
-  facultySlug ? ` · ${facultySlug.shortName}` : ""
-} — Muy App`;
+const NEXT_YEAR_CAT = new Date().getFullYear() + 1;
+const seoTitle = `Cátedra ${chairName} ${subject.name} ${NEXT_YEAR_CAT}: ${opinions.length} opinión${opinions.length !== 1 ? "es" : ""}${career ? ` · ${career.name}` : ""} | Muy App`;
 
-const seoDesc = `${opinions.length} opinión${opinions.length !== 1 ? "es" : ""} reales de estudiantes UBA sobre la Cátedra ${chairName} de ${subject.name}${
+const seoDesc = `${opinions.length} opinión${opinions.length !== 1 ? "es" : ""} reales sobre la cátedra ${chairName} de ${subject.name}${
   career ? ` (${career.name})` : ""
-}. Leé experiencias antes de inscribirte.`;
+}. Cómo evalúa, parciales, finales y dificultad real antes de inscribirte.`.slice(0, 160);
 
 const jsonLd: Record<string, unknown> = {
   "@context": "https://schema.org",
