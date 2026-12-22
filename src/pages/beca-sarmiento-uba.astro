@@ -1,0 +1,155 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/beca-sarmiento-uba";
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es la beca Sarmiento de la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La Beca Sarmiento es una beca económica que otorga la UBA a estudiantes de grado con necesidad económica demostrada. Cubre un apoyo mensual durante el año académico, pensado para ayudar con gastos de estudio, transporte y materiales."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Quién puede pedir la beca Sarmiento UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Estudiantes de carreras de grado de la UBA que estén cursando regularmente, con un rendimiento académico mínimo (en general, haber aprobado una cantidad de materias por año) y que acrediten necesidad económica. Los requisitos exactos se publican cada año en la convocatoria oficial."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuándo se abre la inscripción a la beca Sarmiento?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generalmente la convocatoria se abre entre marzo y mayo de cada año, para cubrir el ciclo lectivo en curso. Las fechas exactas las publica la UBA en su web oficial y en los departamentos de alumnos de cada facultad."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se puede combinar la beca Sarmiento con la Progresar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende de la convocatoria del año. En algunos años son compatibles y en otros no. Lo mejor es consultar la convocatoria vigente en el momento de inscribirte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué otras becas ofrece la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Además de la Sarmiento, la UBA ofrece: becas de apuntes (cubren fotocopias y material), becas de comedor (comidas en facultades con comedor universitario), becas de residencia (para estudiantes del interior), becas de investigación (para estudiantes avanzados) y becas específicas de cada facultad."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="Beca Sarmiento UBA 2027: requisitos, inscripción y monto"
+  description="Guía de la Beca Sarmiento de la UBA: quién puede pedirla, cuándo se abre la inscripción, qué documentación hace falta y otras becas disponibles para estudiantes UBA."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía UBA 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Beca Sarmiento UBA
+        </h1>
+        <p class="mt-5 text-lg text-neutral-700">
+          La beca económica que ofrece la propia UBA para estudiantes con necesidades económicas. Te contamos los
+          requisitos, cuándo se abre la inscripción y qué otras ayudas podés combinar.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Qué es la beca Sarmiento</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">
+            Es un apoyo económico mensual que da la UBA a estudiantes de grado durante el ciclo lectivo. Se otorga por
+            orden de mérito (académico + económico) y cubre gastos vinculados al estudio: transporte, material, apuntes.
+            El monto se actualiza año a año según la convocatoria.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Requisitos generales</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li>Estar inscripto como alumno regular en una carrera de grado de la UBA.</li>
+            <li>Tener la cantidad mínima de materias aprobadas que pide la convocatoria del año (en general 2 por año).</li>
+            <li>Acreditar necesidad económica (declaración jurada + documentación).</li>
+            <li>No tener otro título universitario previo.</li>
+            <li>No superar la edad máxima que establezca la convocatoria.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Cómo se inscribe</h2>
+          <ol class="mt-4 list-decimal pl-6 space-y-3 text-neutral-700">
+            <li>Entrá a la web oficial de la UBA de becas: <a href="https://www.uba.ar/becas" target="_blank" rel="noopener" class="font-semibold text-[#EB5E29] hover:underline">uba.ar/becas</a></li>
+            <li>Chequeá que la convocatoria esté abierta para el año en curso.</li>
+            <li>Completá el formulario online.</li>
+            <li>Subí la documentación: analítico de materias, DNI, comprobantes de ingresos familiares.</li>
+            <li>Esperá la evaluación — suele tardar 2-4 meses.</li>
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Otras becas UBA que podés mirar</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Beca de Apuntes:</strong> cubre el gasto de fotocopias y material de cursada. Monto chico pero útil.</li>
+            <li><strong>Beca de Comedor:</strong> acceso al comedor universitario gratis o subsidiado.</li>
+            <li><strong>Beca de Residencia:</strong> para estudiantes del interior que no tienen donde vivir en Buenos Aires.</li>
+            <li><strong>Beca Progresar (nacional):</strong> no es de la UBA sino del Estado Nacional. Compatible en algunos casos con Sarmiento.</li>
+            <li><strong>Becas de Facultad:</strong> cada facultad tiene becas específicas (ej: becas de ayudantía, becas de investigación para estudiantes avanzados).</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Consejos para que te la aprueben</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li>Presentala completa desde el inicio. Faltar un papel puede hacerte perder la ronda.</li>
+            <li>Si tenés dudas sobre si calificás, hablá con el departamento de becas de tu facultad antes de aplicar.</li>
+            <li>Si no te la dan, podés reinscribirte el año siguiente — mejorar el promedio ayuda.</li>
+            <li>Si durante el año cambia tu situación económica (ej. pérdida de trabajo en tu familia), podés pedir reevaluación.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">Ahorrá en lo cotidiano también</h2>
+          <p class="mt-2 text-neutral-700">
+            En Muy App tenés descuentos exclusivos para estudiantes UBA en cafeterías, librerías, gimnasios y más
+            cerca de las facultades.
+          </p>
+          <a href="/descuentos" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">
+            Ver descuentos →
+          </a>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más guías UBA</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/uba-es-gratis" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">¿La UBA es gratis? →</a>
+            <a href="/como-anotarse-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo anotarse UBA →</a>
+            <a href="/inscripcion-uba-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Inscripción UBA 2027 →</a>
+            <a href="/cbc" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">CBC UBA →</a>
+            <a href="/carreras-nocturnas-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Carreras nocturnas →</a>
+            <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz carrera UBA →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

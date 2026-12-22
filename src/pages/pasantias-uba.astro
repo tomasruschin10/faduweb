@@ -1,0 +1,159 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/pasantias-uba";
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es una pasantía universitaria en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Una pasantía es una práctica laboral remunerada en una empresa u organismo, vinculada a tu carrera, con reglamentación especial. Dura entre 3 y 12 meses prorrogables hasta 24, con jornada reducida (20-30 horas semanales) y una asignación estímulo que no es sueldo técnicamente pero funciona como tal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto paga una pasantía UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La asignación estímulo se calcula según el convenio colectivo de la actividad de la empresa. En general, está por encima del salario mínimo vital y móvil, pero por debajo del sueldo de un empleado con relación de dependencia por la misma función. Varía mucho según rubro y tamaño de empresa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo consigo una pasantía siendo estudiante UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Por tres vías: (1) la bolsa de trabajo de tu facultad; (2) programas de empresa (Mercado Libre, YPF, Techint, etc. publican búsquedas para estudiantes avanzados); (3) ofertas abiertas en plataformas de empleo que filtres por 'pasantía' + tu carrera."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué carreras tienen más oferta de pasantías?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Las carreras con más oferta en el mercado son Ingeniería (sobre todo Informática y Industrial), Contador Público, Administración, Economía, Comunicación, Diseño Gráfico y Psicología. Pero prácticamente todas las carreras tienen alguna oferta disponible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo hacer una pasantía antes de aprobar materias?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende de la empresa. Muchas pasantías piden un porcentaje mínimo de la carrera aprobada (en general 50-60%). Las pasantías más genéricas (atención, soporte, trainee) pueden tomar estudiantes de ciclo inicial."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="Pasantías UBA 2027: cómo conseguir, cuánto pagan y qué carreras tienen más"
+  description="Guía completa de pasantías para estudiantes UBA: dónde buscarlas, cuánto pagan, qué carreras tienen más demanda y cómo postularte para la primera."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía UBA 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Pasantías UBA
+        </h1>
+        <p class="mt-5 text-lg text-neutral-700">
+          Si estás por arrancar a trabajar o querés sumar experiencia relacionada con tu carrera, la pasantía
+          universitaria es el camino clásico. Te contamos cómo funcionan, dónde buscar y qué esperar.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Qué es exactamente una pasantía</h2>
+          <p class="mt-3 text-neutral-700 leading-relaxed">
+            Es una práctica laboral con reglamentación especial regulada por la Ley 26.427. Vos cursás tu carrera y
+            trabajás en paralelo en una empresa relacionada a lo que estudiás. La figura no es la de empleado en relación
+            de dependencia, por eso lo que cobrás se llama "asignación estímulo" en lugar de sueldo. Pero en la práctica
+            es un trabajo con sus derechos y obligaciones.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Características básicas</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Duración:</strong> 3 a 12 meses, renovable hasta 24.</li>
+            <li><strong>Jornada:</strong> máximo 20 horas semanales (hasta 30 en algunos casos excepcionales).</li>
+            <li><strong>Asignación estímulo:</strong> proporcional al convenio colectivo del rubro.</li>
+            <li><strong>Obra social:</strong> incluida.</li>
+            <li><strong>Vacaciones:</strong> 15 días hábiles por año si la pasantía dura más de 6 meses.</li>
+            <li><strong>Un tutor académico</strong> (profe tuyo) y un tutor en la empresa.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Dónde buscar pasantías UBA</h2>
+          <ol class="mt-4 list-decimal pl-6 space-y-3 text-neutral-700">
+            <li><strong>Bolsa de trabajo de tu facultad:</strong> cada facultad tiene su propia bolsa con empresas que firmaron convenio. Suelen ser las mejores oportunidades.</li>
+            <li><strong>Programas de empresas grandes:</strong> Mercado Libre, YPF, Techint, Globant, Accenture, BBVA, Galicia abren rondas de pasantías 1-2 veces al año.</li>
+            <li><strong>Plataformas de empleo:</strong> LinkedIn, Bumeran, Zonajobs, Indeed. Filtrá por "pasantía" + tu carrera.</li>
+            <li><strong>Redes de tus profes:</strong> si tu profe trabaja en una empresa o ONG, preguntale si tienen pasantías disponibles.</li>
+            <li><strong>Ferias de empleo universitario:</strong> cada facultad hace 1-2 por año, útiles para conocer empresas.</li>
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Carreras con más demanda</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Ingeniería Informática / Ciencias de la Computación:</strong> enorme oferta, sobre todo en empresas tech.</li>
+            <li><strong>Contador Público / Administración:</strong> en estudios contables, bancos, empresas.</li>
+            <li><strong>Ingeniería Industrial:</strong> en plantas productivas, consultoras.</li>
+            <li><strong>Diseño Gráfico / Imagen y Sonido:</strong> en agencias, estudios de diseño, productoras.</li>
+            <li><strong>Comunicación:</strong> en medios, agencias de PR, marketing.</li>
+            <li><strong>Psicología:</strong> en RRHH de empresas medianas y grandes.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Consejos para conseguir la primera pasantía</h2>
+          <ol class="mt-4 list-decimal pl-6 space-y-3 text-neutral-700">
+            <li><strong>Arranca por la bolsa de trabajo de tu facultad.</strong> La competencia es menor que en LinkedIn abierto.</li>
+            <li><strong>Armá un CV corto</strong> (1 página) con lo que hiciste en la carrera + proyectos personales.</li>
+            <li><strong>No esperes a terminar el CBC.</strong> Muchas pasantías aceptan estudiantes de primer o segundo año.</li>
+            <li><strong>Postulate a 10-15 pasantías por semana</strong> si estás buscando activamente. Las entrevistas son filtro.</li>
+            <li><strong>En la entrevista, demostrá curiosidad:</strong> preguntales qué hace el equipo, cómo es el día a día. Importa más que tu nota de Álgebra.</li>
+          </ol>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">Ofertas para estudiantes UBA en Muy App</h2>
+          <p class="mt-2 text-neutral-700">
+            En Muy App publicamos ofertas de trabajo part-time y pasantías filtradas por carrera y nivel de avance.
+            Todo pensado para estudiantes.
+          </p>
+          <a href="/ofertas" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">
+            Ver ofertas →
+          </a>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más guías UBA</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/carreras-nocturnas-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Carreras nocturnas →</a>
+            <a href="/beca-sarmiento-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Beca Sarmiento UBA →</a>
+            <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz carrera UBA →</a>
+            <a href="/como-estudiar-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo estudiar UBA →</a>
+            <a href="/carreras-cortas-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Carreras cortas UBA →</a>
+            <a href="/facultades" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Las 13 facultades →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

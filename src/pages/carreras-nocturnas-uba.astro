@@ -1,0 +1,147 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/carreras-nocturnas-uba";
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué carreras tienen cursada nocturna en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La mayoría de las facultades de la UBA tienen comisiones nocturnas en al menos parte de sus materias. Las carreras con mayor oferta nocturna son: Abogacía, Contador Público, Administración, Economía, Ciencia Política, Sociología, Letras, Historia, Filosofía, Ciencias de la Comunicación y varias de Ingeniería. Medicina, Odontología y FADU tienen menos opciones nocturnas por la cantidad de horas de taller/práctica."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿En qué horario son las clases nocturnas en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generalmente entre las 18:30 y las 22:30, de lunes a viernes. Algunas facultades llegan hasta las 23:00. Depende del departamento y la cátedra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se puede hacer toda la carrera de noche en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En carreras como Abogacía, Contador, Administración, Economía, Letras, Historia y Filosofía: sí. Hay suficientes comisiones nocturnas para cursar toda la carrera por la tarde-noche. En Medicina, Odontología y FADU: parcial — algunas materias no tienen nocturna y vas a tener que combinar con alguna materia diurna."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿El CBC tiene comisiones nocturnas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Casi todas las sedes del CBC ofrecen comisiones de noche. Al inscribirte podés elegir horario según disponibilidad de la sede."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo trabajar full-time y estudiar de noche en la UBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, es lo que hace la mayoría de los estudiantes nocturnos. Lo realista es cursar 2-3 materias por cuatrimestre, no 5. Vas a tardar más tiempo en recibirte, pero es sostenible si combinás bien horarios."
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="Carreras nocturnas UBA 2027: qué facultades y cómo cursar trabajando"
+  description="Guía de carreras nocturnas en la UBA: qué facultades ofrecen cursada de noche, en qué horarios y cómo organizarte si trabajás full-time. Recomendaciones reales."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía UBA 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+          Carreras nocturnas en la UBA
+        </h1>
+        <p class="mt-5 text-lg text-neutral-700">
+          Si trabajás de día o estás en otra actividad, cursar de noche en la UBA es totalmente posible. Te contamos qué
+          facultades tienen más oferta nocturna, en qué horarios, y cómo organizarte para que te rinda.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Facultades con mayor oferta nocturna</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Derecho:</strong> Abogacía tiene muchísimas comisiones de noche, podés hacer toda la carrera sin pisar la facultad de día.</li>
+            <li><strong>Ciencias Económicas:</strong> Contador Público, Licenciatura en Administración y Economía tienen cursada nocturna completa.</li>
+            <li><strong>Ciencias Sociales:</strong> Sociología, Ciencia Política, Trabajo Social, Comunicación — buena oferta nocturna.</li>
+            <li><strong>Filosofía y Letras:</strong> Letras, Historia, Filosofía — tradicionales de cursar de noche.</li>
+            <li><strong>Ingeniería:</strong> hay algunas carreras con nocturna (Industrial, Informática) pero combinado con mañana.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Facultades con oferta nocturna limitada</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li><strong>Medicina y Odontología:</strong> poca nocturna porque las prácticas clínicas son de día. Vas a tener que combinar.</li>
+            <li><strong>FADU:</strong> los talleres tienen horarios fijos, generalmente tarde. No hay cursada 100% nocturna.</li>
+            <li><strong>Veterinaria y Agronomía:</strong> las prácticas de campo requieren horario diurno.</li>
+            <li><strong>Exactas:</strong> depende de la carrera. Química y Física tienen poca oferta nocturna.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Horarios típicos</h2>
+          <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700">
+            <li>Primer módulo: 18:30 - 20:00</li>
+            <li>Segundo módulo: 20:30 - 22:00</li>
+            <li>Tercer módulo (algunas facultades): 22:00 - 23:30</li>
+          </ul>
+          <p class="mt-3 text-neutral-700">
+            La mayoría de las cursadas duran 4 horas (dos módulos) o 2 horas (uno). De lunes a viernes.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Consejos para que te funcione</h2>
+          <ol class="mt-4 list-decimal pl-6 space-y-3 text-neutral-700">
+            <li><strong>Empezá con 2 o 3 materias</strong>, no con 5. Trabajás todo el día y después tenés que estudiar. La carga real es más alta que para un estudiante full-time.</li>
+            <li><strong>Priorizá cátedras con material grabado</strong> para repasar fuera de hora.</li>
+            <li><strong>Agendá 1-2 horas de estudio por día</strong> antes de ir a cursar o los fines de semana.</li>
+            <li><strong>Hablá con tu jefe antes de los parciales</strong>: la mayoría de empresas permite flexibilidad una semana cada 2-3 meses.</li>
+            <li><strong>Hacé grupo con otros estudiantes nocturnos</strong>: comparten ritmo de vida, es más fácil mantenerse.</li>
+          </ol>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 class="text-xl font-bold text-neutral-900">Chequeá cátedras antes de inscribirte</h2>
+          <p class="mt-2 text-neutral-700">
+            En Muy App tenés opiniones reales de cada cátedra con detalles sobre nivel de exigencia, cantidad de TPs y
+            si son amigables con estudiantes que trabajan.
+          </p>
+          <a href="/download" class="mt-4 inline-flex items-center justify-center rounded-xl bg-[#EB5E29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D85A30]">
+            Descargar Muy App →
+          </a>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Más guías UBA</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/carreras-cortas-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Carreras cortas UBA →</a>
+            <a href="/como-estudiar-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo estudiar UBA →</a>
+            <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz carrera UBA →</a>
+            <a href="/uba-es-gratis" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">¿La UBA es gratis? →</a>
+            <a href="/como-anotarse-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo anotarse →</a>
+            <a href="/plan-de-estudios" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Planes de estudio →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
