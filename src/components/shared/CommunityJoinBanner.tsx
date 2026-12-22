@@ -25,7 +25,7 @@ const CommunityJoinBanner: React.FC = () => {
           Esta opinión la escribió un estudiante de la UBA
         </h2>
         <p className="mt-3 max-w-lg mx-auto text-neutral-600">
-          Somos 16 mil compartiendo cómo es cursar cada materia. Sumate gratis.
+          Somos 20 mil compartiendo cómo es cursar cada materia. Sumate gratis.
         </p>
         <button
           onClick={() => openRegisterModal()}

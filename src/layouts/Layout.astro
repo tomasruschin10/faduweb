@@ -74,6 +74,23 @@ const { title, description, url, image, hideCreateOpinionBtn = false } = Astro.p
             "query-input": "required name=search_term_string"
           }
         })} />
+        <script type="application/ld+json" is:inline set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "MobileApplication",
+          "name": "Muy App",
+          "operatingSystem": "iOS, ANDROID",
+          "applicationCategory": "EducationApplication",
+          "description": "La app para estudiantes de la UBA: opiniones de cátedras y materias, planes de estudio, calendario y comunidad. 20 mil estudiantes de las 13 facultades.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "ARS"
+          },
+          "downloadUrl": [
+            "https://play.google.com/store/apps/details?id=dev.millionsolutions.faduapp",
+            "https://apps.apple.com/ar/app/id1642521024"
+          ]
+        })} />
         <slot name="head" />
         <script
           is:inline
@@ -100,7 +117,7 @@ const { title, description, url, image, hideCreateOpinionBtn = false } = Astro.p
         <SiteMapFooter />
         <footer class="border-t border-neutral-200 bg-white py-6">
           <div class="mx-auto max-w-6xl px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-neutral-500">
-            <span>© {new Date().getFullYear()} Muy App — 16 mil estudiantes de las 13 facultades de la UBA. Hecha por estudiantes, para estudiantes.</span>
+            <span>© {new Date().getFullYear()} Muy App — 20 mil estudiantes de las 13 facultades de la UBA. Hecha por estudiantes, para estudiantes.</span>
             <nav class="flex gap-6">
               <a href="/terminos" class="hover:text-[#EB5E29] transition-colors">Términos de uso</a>
               <a href="/privacidad" class="hover:text-[#EB5E29] transition-colors">Privacidad</a>
