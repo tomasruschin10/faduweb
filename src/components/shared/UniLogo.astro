@@ -1,0 +1,53 @@
+---
+// Logo de universidad.
+// 1. Si existe /public/logos/universidades/{slug}.svg o .png, lo renderiza.
+// 2. Si no, muestra un placeholder con las siglas sobre el color identitario.
+// Permite subir logos oficiales después sin cambiar el componente.
+
+interface Props {
+  slug: string;
+  sigla: string;
+  color?: string;
+  size?: number;
+  rounded?: boolean;
+  className?: string;
+}
+
+const {
+  slug,
+  sigla,
+  color = "#EB5E29",
+  size = 64,
+  rounded = true,
+  className = "",
+} = Astro.props;
+
+// Convención: /public/logos/universidades/{slug}.svg (preferido) o .png
+const logoSvg = `/logos/universidades/${slug}.svg`;
+const logoPng = `/logos/universidades/${slug}.png`;
+
+// Siglas: primera letra + hasta 4 totales (ej. UNCuyo -> "UC", UBA -> "UBA")
+const siglaMostrada = sigla.length > 4 ? sigla.slice(0, 4).toUpperCase() : sigla.toUpperCase();
+const fontSize = Math.max(14, Math.floor(size / (siglaMostrada.length > 3 ? 3.2 : 2.6)));
+---
+
+<div
+  class={`relative inline-flex items-center justify-center shrink-0 overflow-hidden ${rounded ? "rounded-xl" : ""} ${className}`}
+  style={`width: ${size}px; height: ${size}px; background: ${color};`}
+  data-uni-logo={slug}
+>
+  <!-- Placeholder siempre visible debajo -->
+  <span
+    class="absolute inset-0 flex items-center justify-center font-bold text-white tracking-tight"
+    style={`font-size: ${fontSize}px;`}
+  >{siglaMostrada}</span>
+
+  <!-- Si hay logo real, lo tapa. onerror oculta la img y queda el placeholder. -->
+  <img
+    src={logoSvg}
+    alt={`Logo ${sigla}`}
+    class="relative z-10 w-full h-full object-contain p-2"
+    loading="lazy"
+    onerror={`this.onerror=null;this.src='${logoPng}';this.addEventListener('error',()=>{this.style.display='none'},{once:true})`}
+  />
+</div>

@@ -14,6 +14,8 @@ export type Universidad = {
   web_oficial: string;
   anio_fundacion?: number;
   sedes?: string;
+  // Color identitario (hex) para fallback visual cuando no hay logo subido.
+  color: string;
 };
 
 export const UNIVERSIDADES: Universidad[] = [
@@ -32,6 +34,7 @@ export const UNIVERSIDADES: Universidad[] = [
     web_oficial: "https://www.utn.edu.ar",
     anio_fundacion: 1948,
     sedes: "Buenos Aires (FRBA), Avellaneda (FRA), La Plata (FRLP), Córdoba, Rosario, Mendoza y más",
+    color: "#003366",
   },
   {
     slug: "unlp",
@@ -46,6 +49,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Medicina", "Abogacía", "Arquitectura", "Ingeniería", "Bellas Artes", "Veterinaria"],
     web_oficial: "https://www.unlp.edu.ar",
     anio_fundacion: 1897,
+    color: "#8b0000",
   },
   {
     slug: "unc",
@@ -60,6 +64,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Medicina", "Abogacía", "Arquitectura", "Ciencias Económicas", "Psicología"],
     web_oficial: "https://www.unc.edu.ar",
     anio_fundacion: 1613,
+    color: "#002147",
   },
   {
     slug: "unr",
@@ -74,6 +79,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Medicina", "Odontología", "Psicología", "Ciencias Económicas", "Arquitectura"],
     web_oficial: "https://www.unr.edu.ar",
     anio_fundacion: 1968,
+    color: "#d4af37",
   },
   {
     slug: "unt",
@@ -88,6 +94,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Medicina", "Abogacía", "Ingeniería", "Agronomía", "Arquitectura"],
     web_oficial: "https://www.unt.edu.ar",
     anio_fundacion: 1914,
+    color: "#007a33",
   },
   {
     slug: "uncuyo",
@@ -102,6 +109,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Medicina", "Ingeniería", "Agronomía", "Derecho", "Arte y Diseño"],
     web_oficial: "https://www.uncuyo.edu.ar",
     anio_fundacion: 1939,
+    color: "#0056a4",
   },
   {
     slug: "unlam",
@@ -116,6 +124,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Contador Público", "Administración", "Ingeniería", "Derecho", "Comunicación"],
     web_oficial: "https://www.unlam.edu.ar",
     anio_fundacion: 1989,
+    color: "#c8102e",
   },
   {
     slug: "unne",
@@ -130,6 +139,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Veterinaria", "Medicina", "Agronomía", "Arquitectura", "Abogacía"],
     web_oficial: "https://www.unne.edu.ar",
     anio_fundacion: 1956,
+    color: "#006b3f",
   },
   {
     slug: "unq",
@@ -144,6 +154,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Comunicación Social", "Biotecnología", "Administración", "Educación"],
     web_oficial: "https://www.unq.edu.ar",
     anio_fundacion: 1989,
+    color: "#003366",
   },
   {
     slug: "untref",
@@ -158,6 +169,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Artes Electrónicas", "Historia", "Administración", "Gestión Cultural", "Psicología"],
     web_oficial: "https://www.untref.edu.ar",
     anio_fundacion: 1995,
+    color: "#1a237e",
   },
   {
     slug: "ungs",
@@ -172,6 +184,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Economía Política", "Educación", "Ingeniería Industrial", "Urbanismo"],
     web_oficial: "https://www.ungs.edu.ar",
     anio_fundacion: 1992,
+    color: "#2e7d32",
   },
   {
     slug: "unm",
@@ -186,6 +199,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Contador Público", "Administración", "Educación", "Ingeniería"],
     web_oficial: "https://www.unm.edu.ar",
     anio_fundacion: 2009,
+    color: "#1565c0",
   },
   {
     slug: "unaj",
@@ -200,6 +214,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Enfermería", "Medicina", "Ingeniería", "Trabajo Social"],
     web_oficial: "https://www.unaj.edu.ar",
     anio_fundacion: 2009,
+    color: "#0d47a1",
   },
   {
     slug: "unsam",
@@ -214,6 +229,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Biotecnología", "Economía", "Cine", "Historia del Arte", "Relaciones Internacionales"],
     web_oficial: "https://www.unsam.edu.ar",
     anio_fundacion: 1992,
+    color: "#424242",
   },
 
   // --- ARGENTINA — PRIVADAS TOP ---
@@ -230,6 +246,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Diseño Gráfico", "Publicidad", "Arquitectura", "Negocios", "Derecho"],
     web_oficial: "https://www.palermo.edu",
     anio_fundacion: 1986,
+    color: "#f57c00",
   },
   {
     slug: "uade",
@@ -244,6 +261,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Administración", "Ingeniería en Sistemas", "Marketing", "Economía", "Derecho"],
     web_oficial: "https://www.uade.edu.ar",
     anio_fundacion: 1957,
+    color: "#e91e63",
   },
   {
     slug: "uca",
@@ -258,6 +276,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Abogacía", "Economía", "Psicología", "Comunicación", "Filosofía"],
     web_oficial: "https://www.uca.edu.ar",
     anio_fundacion: 1958,
+    color: "#002856",
   },
   {
     slug: "austral",
@@ -272,6 +291,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Medicina", "Ingeniería", "Economía", "Derecho", "Comunicación"],
     web_oficial: "https://www.austral.edu.ar",
     anio_fundacion: 1991,
+    color: "#004b85",
   },
   {
     slug: "itba",
@@ -286,6 +306,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Ingeniería Informática", "Ingeniería Industrial", "Bioingeniería", "Ingeniería Mecánica"],
     web_oficial: "https://www.itba.edu.ar",
     anio_fundacion: 1959,
+    color: "#003366",
   },
   {
     slug: "ditella",
@@ -300,6 +321,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Economía", "Ciencia Política", "Derecho", "Historia", "Negocios"],
     web_oficial: "https://www.utdt.edu",
     anio_fundacion: 1991,
+    color: "#000000",
   },
   {
     slug: "san-andres",
@@ -314,6 +336,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Economía", "Administración", "Comunicación", "Historia", "Ciencia Política"],
     web_oficial: "https://www.udesa.edu.ar",
     anio_fundacion: 1988,
+    color: "#002349",
   },
   {
     slug: "ub",
@@ -328,6 +351,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Abogacía", "Arquitectura", "Relaciones Internacionales", "Psicología"],
     web_oficial: "https://www.ub.edu.ar",
     anio_fundacion: 1964,
+    color: "#c62828",
   },
   {
     slug: "ucema",
@@ -342,6 +366,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Economía", "Finanzas", "Administración", "Marketing", "Dirección de Empresas"],
     web_oficial: "https://www.ucema.edu.ar",
     anio_fundacion: 1978,
+    color: "#1e3a8a",
   },
   {
     slug: "siglo21",
@@ -356,6 +381,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Administración", "Abogacía", "Marketing", "Psicología", "Comunicación"],
     web_oficial: "https://www.21.edu.ar",
     anio_fundacion: 1995,
+    color: "#f57f17",
   },
 
   // --- INTERNACIONAL (hubs a futuro) ---
@@ -372,6 +398,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Medicina", "Derecho", "Ingeniería", "Arquitectura", "Economía"],
     web_oficial: "https://www.unam.mx",
     anio_fundacion: 1551,
+    color: "#003f2d",
   },
   {
     slug: "uchile",
@@ -386,6 +413,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Medicina", "Ingeniería", "Derecho", "Arquitectura", "Economía"],
     web_oficial: "https://www.uchile.cl",
     anio_fundacion: 1842,
+    color: "#003399",
   },
   {
     slug: "udelar",
@@ -400,6 +428,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Medicina", "Abogacía", "Ingeniería", "Arquitectura", "Agronomía"],
     web_oficial: "https://www.udelar.edu.uy",
     anio_fundacion: 1849,
+    color: "#003f87",
   },
   {
     slug: "usp",
@@ -414,6 +443,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Medicina", "Ingeniería", "Derecho", "Economía", "Arquitectura"],
     web_oficial: "https://www.usp.br",
     anio_fundacion: 1934,
+    color: "#0e4b99",
   },
   {
     slug: "u-nacional-colombia",
@@ -428,6 +458,7 @@ export const UNIVERSIDADES: Universidad[] = [
     carreras_destacadas: ["Medicina", "Ingeniería", "Derecho", "Arquitectura", "Economía"],
     web_oficial: "https://unal.edu.co",
     anio_fundacion: 1867,
+    color: "#8B0000",
   },
 ];
 

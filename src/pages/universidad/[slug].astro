@@ -1,5 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import UniLogo from "@/components/shared/UniLogo.astro";
 import { UNIVERSIDADES, getUniversidadBySlug } from "@/data/universidades";
 import { fetchUniversityWaitlistCount, PUBLIC_API_BASE } from "@/lib/ssr-api";
 
@@ -112,11 +113,16 @@ const tgLink = `https://t.me/share/url?url=${shareUrlEnc}&text=${shareText}`;
           <span class="text-neutral-900">{uni.sigla}</span>
         </nav>
 
-        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">{tipoLabel} · {uni.ciudad}</p>
-        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
-          Muy App para {uni.sigla}
-        </h1>
-        <p class="mt-2 text-xl text-neutral-700">{uni.nombre}</p>
+        <div class="flex items-start gap-5">
+          <UniLogo slug={uni.slug} sigla={uni.sigla} color={uni.color} size={96} />
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">{tipoLabel} · {uni.ciudad}</p>
+            <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">
+              Muy App para {uni.sigla}
+            </h1>
+            <p class="mt-2 text-xl text-neutral-700">{uni.nombre}</p>
+          </div>
+        </div>
 
         {metaCumplida ? (
           <p class="mt-5 text-lg text-neutral-800 max-w-3xl">
