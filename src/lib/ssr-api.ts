@@ -35,6 +35,8 @@ const RAW_BASE =
   import.meta.env.PUBLIC_API_URL || "https://api.masfadu.com/";
 const API_BASE = RAW_BASE.endsWith("/") ? RAW_BASE.slice(0, -1) : RAW_BASE;
 
+export const PUBLIC_API_BASE = API_BASE;
+
 // Optional server-only JWT (defined as SERVICE_JWT env var) that the
 // deploy can set to unlock JWT-guarded endpoints like /job-offers during
 // SSR. If absent we simply return empty arrays.
@@ -582,4 +584,29 @@ export async function fetchChairRanking(): Promise<FacultyRanking[]> {
     const data = await fetchJson<FacultyRanking[]>('/subject/meta/ranking');
     return data ?? [];
   });
+}
+
+// ── University waitlist (contador en landings /universidad/[slug]) ──────────
+
+export async function fetchUniversityWaitlistCount(slug: string): Promise<number> {
+  try {
+    const url = `${API_BASE}/university-waitlist/count?uni=${encodeURIComponent(slug)}`;
+    const res = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!res.ok) return 0;
+    const data = await res.json();
+    return Number(data?.total ?? 0);
+  } catch {
+    return 0;
+  }
+}
+
+export async function fetchAllWaitlistCounts(): Promise<Record<string, number>> {
+  try {
+    const url = `${API_BASE}/university-waitlist/counts`;
+    const res = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!res.ok) return {};
+    return (await res.json()) as Record<string, number>;
+  } catch {
+    return {};
+  }
 }
