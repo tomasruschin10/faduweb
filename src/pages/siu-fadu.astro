@@ -1,0 +1,104 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/siu-fadu";
+const seoTitle = "SIU FADU — Cómo entrar al sistema de inscripciones UBA 2027 | Muy App";
+const seoDesc = "Guía para usar el SIU Guaraní de FADU: cómo entrar, anotarte a materias, ver tu libreta y resolver los problemas más comunes del sistema.";
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    { "@type": "Question", name: "¿Qué es el SIU Guaraní?", acceptedAnswer: { "@type": "Answer", text: "El SIU Guaraní es el sistema de gestión académica que usa toda la UBA (y la mayoría de las universidades públicas de Argentina) para inscribirte a materias, ver tu libreta, consultar correlativas y descargar comprobantes." }},
+    { "@type": "Question", name: "¿Cómo entro al SIU de FADU?", acceptedAnswer: { "@type": "Answer", text: "Entrás a g3w3.fadu.uba.ar/autogestion/acceso con tu usuario (número de DNI) y la contraseña que te dieron al inscribirte al CBC. Si olvidaste la contraseña, podés recuperarla desde la misma pantalla." }},
+    { "@type": "Question", name: "¿Por qué el SIU no me deja anotarme?", acceptedAnswer: { "@type": "Answer", text: "Las causas más frecuentes: no cumplís correlativas, la inscripción todavía no está abierta para tu carrera, la materia no tiene cupo o tenés un problema administrativo pendiente. Entrá a Reportes para ver tu situación." }},
+    { "@type": "Question", name: "¿Cuándo abre el SIU para inscripciones?", acceptedAnswer: { "@type": "Answer", text: "Las fechas de inscripción las publica cada facultad en su calendario académico. En FADU típicamente abre a fines de febrero para 1er cuatrimestre y a principios de julio para 2do cuatrimestre." }},
+  ],
+};
+---
+
+<Layout title={seoTitle} description={seoDesc} url={canonicalUrl} hideCreateOpinionBtn={true}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} slot="head" />
+  <main class="mx-auto max-w-3xl px-4 py-8">
+    <header class="mb-8">
+      <h1 class="text-3xl font-semibold leading-tight text-neutral-900 md:text-4xl">
+        SIU FADU — guía del sistema de inscripciones
+      </h1>
+      <p class="mt-3 text-lg text-neutral-700">
+        Cómo entrar al SIU de la Facultad de Arquitectura, Diseño y Urbanismo, anotarte a materias y
+        resolver los problemas más frecuentes.
+      </p>
+    </header>
+
+    <section class="mb-10 rounded-xl border border-amber-200 bg-amber-50 p-5">
+      <h2 class="mb-2 text-base font-semibold text-neutral-900">Acceso directo</h2>
+      <p class="text-neutral-800">
+        El sistema está en <a href="https://g3w3.fadu.uba.ar/autogestion/acceso" target="_blank" rel="nofollow noopener" class="font-semibold text-[#EB5E29] hover:underline">g3w3.fadu.uba.ar/autogestion/acceso</a>.
+      </p>
+      <p class="mt-2 text-sm text-neutral-700">
+        Usuario: tu <strong>DNI</strong>. Contraseña: la que te dieron al inscribirte al CBC.
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Qué podés hacer en el SIU</h2>
+      <ul class="space-y-2 text-neutral-800">
+        <li>✓ <strong>Inscribirte a materias</strong> al inicio de cada cuatrimestre</li>
+        <li>✓ <strong>Ver tu libreta</strong> con todas las materias aprobadas y las notas</li>
+        <li>✓ <strong>Consultar correlativas</strong> y qué podés cursar</li>
+        <li>✓ <strong>Anotarte a finales</strong> en los llamados oficiales</li>
+        <li>✓ <strong>Descargar certificados</strong> de alumno regular</li>
+        <li>✓ <strong>Actualizar datos personales</strong> (mail, teléfono, domicilio)</li>
+      </ul>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Cómo anotarte a una materia</h2>
+      <ol class="list-decimal space-y-2 pl-5 text-neutral-800">
+        <li>Entrá con tu DNI y contraseña.</li>
+        <li>Clic en "Inscripción a materias".</li>
+        <li>Elegí la materia y la cátedra. El sistema valida correlativas automáticamente.</li>
+        <li>Confirmá la inscripción y descargá el comprobante.</li>
+        <li>Chequeá que la materia aparezca en "Mis inscripciones".</li>
+      </ol>
+    </section>
+
+    <section class="mb-10 rounded-xl bg-neutral-100 p-5">
+      <h2 class="mb-2 text-lg font-semibold text-neutral-900">Antes de elegir cátedra</h2>
+      <p class="mb-4 text-neutral-700">
+        Las cátedras de FADU tienen famas muy distintas. En Muy App tenés opiniones reales de estudiantes
+        que ya las cursaron.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/facultad/fadu" class="inline-flex items-center rounded-full bg-neutral-900 px-5 py-2.5 font-medium text-white hover:bg-neutral-800">
+          Ver cátedras FADU →
+        </a>
+        <a href="/rankings/catedras-mejor-y-peor-2027" class="inline-flex items-center rounded-full border border-neutral-300 bg-white px-5 py-2.5 font-medium text-neutral-900 hover:bg-neutral-50">
+          Ranking de cátedras
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-6">
+      <h2 class="mb-3 text-xl font-semibold text-neutral-900">Preguntas frecuentes</h2>
+      <div class="space-y-3">
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">¿Qué es el SIU Guaraní?</summary>
+          <p class="mt-2 text-neutral-800">El sistema de gestión académica que usa toda la UBA para inscripciones a materias, libreta, correlativas y comprobantes.</p>
+        </details>
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">¿Por qué el SIU no me deja anotarme?</summary>
+          <p class="mt-2 text-neutral-800">Las causas más frecuentes: no cumplís correlativas, la inscripción todavía no está abierta, la materia no tiene cupo, o tenés un problema administrativo pendiente. Entrá a Reportes para ver tu situación.</p>
+        </details>
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">¿Cuándo abre el SIU?</summary>
+          <p class="mt-2 text-neutral-800">A fines de febrero para el 1er cuatrimestre y a principios de julio para el 2do cuatrimestre. Las fechas exactas las publica FADU en su calendario académico.</p>
+        </details>
+        <details class="rounded-xl border border-neutral-200 bg-white p-4">
+          <summary class="cursor-pointer text-base font-semibold text-neutral-900">¿Olvidé la contraseña, qué hago?</summary>
+          <p class="mt-2 text-neutral-800">Desde la pantalla de login hay un link para recuperarla con tu mail registrado. Si no funciona, tenés que acercarte a Alumnos de FADU con DNI.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+</Layout>
