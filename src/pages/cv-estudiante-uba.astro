@@ -1,0 +1,202 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ShareButtons from "@/components/shared/ShareButtons.astro";
+
+const canonicalUrl = "https://muyapp.com/cv-estudiante-uba";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Qué poner en un CV si soy estudiante y no tengo experiencia?", "acceptedAnswer": { "@type": "Answer", "text": "Materias relevantes aprobadas, idioma, software y herramientas que manejás, trabajos académicos destacados, voluntariado, hobbies con responsabilidad (centros de estudiantes, equipos deportivos). No inventes experiencia." } },
+    { "@type": "Question", "name": "¿Hace falta foto en el CV?", "acceptedAnswer": { "@type": "Answer", "text": "En Argentina es común pero no obligatorio. Para posiciones junior/pasantías la mayoría de empresas no la requiere. Si la ponés, que sea profesional (no selfie)." } },
+    { "@type": "Question", "name": "¿Cuánto tiene que tener de largo un CV?", "acceptedAnswer": { "@type": "Answer", "text": "Siendo estudiante sin mucha experiencia, 1 página. Si tenés pasantías y proyectos relevantes, máximo 2. Nunca más." } }
+  ],
+};
+---
+
+<Layout
+  title="Generador de CV para estudiantes UBA 2027: gratis y sin registro"
+  description="Armá tu CV de estudiante paso a paso. Template limpio y profesional. Descargalo en PDF para postularte a pasantías."
+  url={canonicalUrl}
+  image="https://muyapp.com/og/herramienta/Generador-de-CV-estudiante.svg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-10 md:py-12">
+      <div class="mx-auto max-w-5xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Herramienta gratuita</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Generador de CV para estudiantes UBA</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">Armá tu CV en 5 minutos. Template limpio que vas a poder imprimir o descargar como PDF para mandar a pasantías y empleos junior.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-8">
+      <div class="mx-auto max-w-6xl px-6 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-neutral-200 bg-white p-5 print:hidden">
+          <h2 class="text-lg font-bold text-neutral-900 mb-4">Tus datos</h2>
+          <div class="space-y-3">
+            <div><label class="text-xs font-medium text-neutral-600">Nombre completo</label><input id="f-nombre" placeholder="Juan Pérez" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm" /></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs font-medium text-neutral-600">Email</label><input id="f-email" placeholder="juan@mail.com" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm" /></div>
+              <div><label class="text-xs font-medium text-neutral-600">Teléfono</label><input id="f-tel" placeholder="+54 9 11 ..." class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs font-medium text-neutral-600">Ciudad</label><input id="f-ciudad" placeholder="CABA" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm" /></div>
+              <div><label class="text-xs font-medium text-neutral-600">LinkedIn (opcional)</label><input id="f-linkedin" placeholder="linkedin.com/in/..." class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm" /></div>
+            </div>
+            <div><label class="text-xs font-medium text-neutral-600">Perfil (2 líneas sobre vos)</label><textarea id="f-perfil" rows="3" placeholder="Estudiante de Ingeniería en Sistemas con interés en desarrollo backend..." class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm"></textarea></div>
+          </div>
+
+          <h3 class="mt-5 font-bold text-neutral-900">Educación</h3>
+          <div class="mt-2 space-y-2">
+            <div><label class="text-xs font-medium text-neutral-600">Carrera</label><input id="f-carrera" placeholder="Ingeniería en Sistemas de Información" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm" /></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs font-medium text-neutral-600">Facultad</label><input id="f-facultad" placeholder="FIUBA — UBA" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm" /></div>
+              <div><label class="text-xs font-medium text-neutral-600">Avance</label><input id="f-avance" placeholder="50% · 3er año" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs font-medium text-neutral-600">Promedio (opcional)</label><input id="f-promedio" placeholder="7.8" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm" /></div>
+              <div><label class="text-xs font-medium text-neutral-600">Secundario</label><input id="f-sec" placeholder="Carlos Pellegrini" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm" /></div>
+            </div>
+          </div>
+
+          <h3 class="mt-5 font-bold text-neutral-900">Experiencia (una por línea)</h3>
+          <textarea id="f-exp" rows="4" placeholder="Pasantía — Mercado Libre — 2026
+Freelance — Diseño web para pyme — 2025" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm"></textarea>
+
+          <h3 class="mt-5 font-bold text-neutral-900">Habilidades (separadas por coma)</h3>
+          <textarea id="f-skills" rows="2" placeholder="Python, Git, SQL, Excel avanzado, Trabajo en equipo" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm"></textarea>
+
+          <h3 class="mt-5 font-bold text-neutral-900">Idiomas</h3>
+          <input id="f-idiomas" placeholder="Español (nativo) · Inglés (B2) · Portugués (básico)" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm" />
+
+          <h3 class="mt-5 font-bold text-neutral-900">Otros (una por línea)</h3>
+          <textarea id="f-otros" rows="2" placeholder="Voluntariado en Asociación X · 2024-2026
+Centro de Estudiantes FIUBA · Comisión directiva" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm"></textarea>
+
+          <div class="mt-5 flex items-center gap-3 flex-wrap">
+            <button id="btn-print" class="rounded-lg bg-[#EB5E29] text-white text-sm font-semibold px-4 py-2 hover:bg-[#D85A30]">Imprimir / Guardar PDF</button>
+            <button id="btn-clear" class="text-sm text-neutral-500 hover:text-neutral-900">Limpiar</button>
+            <ShareButtons titulo="Generador de CV para estudiantes" texto="Armá tu CV en 5 minutos y bajalo en PDF" />
+          </div>
+          <p class="mt-3 text-xs text-neutral-500">Tus datos se guardan en tu navegador. Nadie más los ve.</p>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-200 bg-white p-8 print:border-0 print:p-0" id="cv-preview">
+          <div class="border-b border-neutral-200 pb-4">
+            <h2 class="text-3xl font-bold text-neutral-900" id="p-nombre">Tu nombre</h2>
+            <p class="mt-1 text-sm text-neutral-600"><span id="p-contact">tu@mail.com · +54 9 11 ... · CABA</span></p>
+            <p class="mt-0.5 text-xs text-[#EB5E29]" id="p-linkedin"></p>
+          </div>
+
+          <div class="mt-4 text-sm text-neutral-700" id="p-perfil"></div>
+
+          <div class="mt-5">
+            <h3 class="text-xs font-bold text-[#EB5E29] uppercase tracking-wide">Educación</h3>
+            <div class="mt-2 text-sm">
+              <div class="font-semibold text-neutral-900" id="p-carrera"></div>
+              <div class="text-neutral-600" id="p-facultad"></div>
+              <div class="text-xs text-neutral-500" id="p-avance-prom"></div>
+              <div class="text-xs text-neutral-500 mt-1" id="p-sec"></div>
+            </div>
+          </div>
+
+          <div class="mt-4" id="p-exp-block">
+            <h3 class="text-xs font-bold text-[#EB5E29] uppercase tracking-wide">Experiencia</h3>
+            <ul class="mt-2 text-sm text-neutral-700 space-y-1" id="p-exp"></ul>
+          </div>
+
+          <div class="mt-4" id="p-skills-block">
+            <h3 class="text-xs font-bold text-[#EB5E29] uppercase tracking-wide">Habilidades</h3>
+            <p class="mt-2 text-sm text-neutral-700" id="p-skills"></p>
+          </div>
+
+          <div class="mt-4" id="p-idiomas-block">
+            <h3 class="text-xs font-bold text-[#EB5E29] uppercase tracking-wide">Idiomas</h3>
+            <p class="mt-2 text-sm text-neutral-700" id="p-idiomas"></p>
+          </div>
+
+          <div class="mt-4" id="p-otros-block">
+            <h3 class="text-xs font-bold text-[#EB5E29] uppercase tracking-wide">Otros</h3>
+            <ul class="mt-2 text-sm text-neutral-700 space-y-1" id="p-otros"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <style>
+    @media print {
+      body > *:not(main) { display: none !important; }
+      main > section:first-child, nav, header, footer, .print\\:hidden { display: none !important; }
+      main { padding: 0 !important; }
+      #cv-preview { border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+    }
+  </style>
+
+  <script is:inline>
+    (function() {
+      const FIELDS = ["nombre","email","tel","ciudad","linkedin","perfil","carrera","facultad","avance","promedio","sec","exp","skills","idiomas","otros"];
+      const state = {};
+      FIELDS.forEach((k) => { state[k] = ""; });
+
+      function save() { try { localStorage.setItem("cv-estudiante-uba", JSON.stringify(state)); } catch {} }
+      function load() {
+        try {
+          const s = JSON.parse(localStorage.getItem("cv-estudiante-uba") || "null");
+          if (s && typeof s === "object") Object.assign(state, s);
+        } catch {}
+      }
+
+      function render() {
+        document.getElementById("p-nombre").textContent = state.nombre || "Tu nombre";
+        const contactParts = [state.email, state.tel, state.ciudad].filter(Boolean);
+        document.getElementById("p-contact").textContent = contactParts.join(" · ") || "tu@mail.com · +54 ... · Ciudad";
+        document.getElementById("p-linkedin").textContent = state.linkedin || "";
+        document.getElementById("p-perfil").textContent = state.perfil || "";
+        document.getElementById("p-carrera").textContent = state.carrera || "";
+        document.getElementById("p-facultad").textContent = state.facultad || "";
+        const ap = [];
+        if (state.avance) ap.push(state.avance);
+        if (state.promedio) ap.push("Promedio " + state.promedio);
+        document.getElementById("p-avance-prom").textContent = ap.join(" · ");
+        document.getElementById("p-sec").textContent = state.sec ? "Secundario: " + state.sec : "";
+
+        const expItems = (state.exp || "").split("\n").map(l => l.trim()).filter(Boolean);
+        document.getElementById("p-exp").innerHTML = expItems.map(l => "<li>• " + l + "</li>").join("");
+        document.getElementById("p-exp-block").style.display = expItems.length ? "" : "none";
+
+        document.getElementById("p-skills").textContent = state.skills || "";
+        document.getElementById("p-skills-block").style.display = state.skills ? "" : "none";
+        document.getElementById("p-idiomas").textContent = state.idiomas || "";
+        document.getElementById("p-idiomas-block").style.display = state.idiomas ? "" : "none";
+
+        const otrosItems = (state.otros || "").split("\n").map(l => l.trim()).filter(Boolean);
+        document.getElementById("p-otros").innerHTML = otrosItems.map(l => "<li>• " + l + "</li>").join("");
+        document.getElementById("p-otros-block").style.display = otrosItems.length ? "" : "none";
+      }
+
+      FIELDS.forEach((k) => {
+        const el = document.getElementById("f-" + k);
+        if (!el) return;
+        el.addEventListener("input", () => { state[k] = el.value; save(); render(); });
+      });
+
+      document.getElementById("btn-print").addEventListener("click", () => window.print());
+      document.getElementById("btn-clear").addEventListener("click", () => {
+        if (!confirm("¿Borrar todos los datos del CV?")) return;
+        FIELDS.forEach((k) => { state[k] = ""; const el = document.getElementById("f-" + k); if (el) el.value = ""; });
+        save(); render();
+      });
+
+      load();
+      FIELDS.forEach((k) => {
+        const el = document.getElementById("f-" + k);
+        if (el && state[k] !== undefined) el.value = state[k];
+      });
+      render();
+    })();
+  </script>
+</Layout>

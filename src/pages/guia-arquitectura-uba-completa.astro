@@ -1,0 +1,182 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ShareButtons from "@/components/shared/ShareButtons.astro";
+import BreadcrumbSchema from "@/components/shared/BreadcrumbSchema.astro";
+
+const canonicalUrl = "https://muyapp.com/guia-arquitectura-uba-completa";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Guía completa de Arquitectura en FADU-UBA 2027",
+  "description": "Todo sobre la carrera de Arquitectura en FADU-UBA: ingreso, duración, taller, materias clave, software y salida laboral.",
+  "author": { "@type": "Organization", "name": "Muy App" },
+  "publisher": { "@type": "Organization", "name": "Muy App", "logo": { "@type": "ImageObject", "url": "https://muyapp.com/new-logo.png" } },
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalUrl },
+};
+---
+
+<Layout
+  title="Guía completa de Arquitectura FADU-UBA 2027"
+  description="Todo sobre Arquitectura FADU-UBA: ingreso, 6 años de carrera, materias, taller, software y salida laboral. Guía escrita por estudiantes."
+  url={canonicalUrl}
+  image="https://muyapp.com/og/blog/Guia-completa-Arquitectura-FADU-UBA.svg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
+  <BreadcrumbSchema items={[
+    { name: "Muy App", url: "https://muyapp.com/" },
+    { name: "Guías", url: "https://muyapp.com/preguntas-frecuentes-uba" },
+    { name: "Arquitectura FADU", url: canonicalUrl },
+  ]} showVisible={true} />
+
+  <article class="bg-white">
+    <header class="bg-gradient-to-b from-orange-50 via-white to-white py-10">
+      <div class="mx-auto max-w-3xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía · FADU</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Arquitectura en FADU-UBA: la guía completa 2027</h1>
+        <p class="mt-5 text-lg text-neutral-700">De la Pampa a la madrugada entregando la maqueta: todo lo que necesitás saber antes de empezar Arquitectura en la FADU.</p>
+        <div class="mt-5 text-xs text-neutral-500">21 min de lectura · diciembre 2026</div>
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-3xl px-6 py-10 prose prose-neutral max-w-none">
+      <nav class="rounded-xl bg-neutral-50 border border-neutral-200 p-4 not-prose">
+        <strong class="text-sm text-neutral-900">En esta guía</strong>
+        <ol class="mt-2 text-sm text-neutral-600 space-y-1">
+          <li><a href="#que-es" class="hover:text-[#EB5E29]">1. Qué es ser arquitecto en 2027</a></li>
+          <li><a href="#ingreso" class="hover:text-[#EB5E29]">2. Ingreso y CBC</a></li>
+          <li><a href="#taller" class="hover:text-[#EB5E29]">3. El taller: columna vertebral de la carrera</a></li>
+          <li><a href="#plan" class="hover:text-[#EB5E29]">4. Plan de estudios año por año</a></li>
+          <li><a href="#software" class="hover:text-[#EB5E29]">5. Software que vas a aprender</a></li>
+          <li><a href="#ritmo" class="hover:text-[#EB5E29]">6. El ritmo real de la facultad</a></li>
+          <li><a href="#costo-material" class="hover:text-[#EB5E29]">7. Cuánto cuestan los materiales</a></li>
+          <li><a href="#salida" class="hover:text-[#EB5E29]">8. Salida laboral</a></li>
+          <li><a href="#consejos" class="hover:text-[#EB5E29]">9. Consejos de egresados</a></li>
+          <li><a href="#faq" class="hover:text-[#EB5E29]">10. Preguntas frecuentes</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="que-es">1. Qué es ser arquitecto en 2027</h2>
+      <p>Hace 20 años el arquitecto era un profesional que diseñaba edificios y dirigía obras. Hoy el rol se expandió: hay arquitectos en estudios tradicionales, en desarrolladoras inmobiliarias, haciendo visualización 3D o renders para marketing, especializándose en BIM (Building Information Modeling), diseñando interiores, haciendo urbanismo, patrimonio, retail, sostenibilidad, incluso UX para empresas tech.</p>
+      <p>FADU-UBA sigue siendo la facultad de Arquitectura más grande y prestigiosa del país. Es gratis, masiva (25 mil alumnos aprox.) y con un perfil proyectual muy marcado. Los egresados FADU trabajan en Argentina y afuera (España, Chile, México, EE.UU.) con mucho reconocimiento.</p>
+
+      <h2 id="ingreso">2. Ingreso y CBC</h2>
+      <p>El ingreso a Arquitectura UBA es como cualquier otra carrera UBA: preinscripción online en octubre-diciembre, elegís "Arquitectura" como carrera y empezás el CBC.</p>
+      <p>El <strong>CBC de Arquitectura</strong> tiene 6 materias, agrupadas en dos cuatrimestres típicos:</p>
+      <ul>
+        <li>Introducción al Pensamiento Científico (IPC)</li>
+        <li>Introducción al Conocimiento de la Sociedad y el Estado (ICSE)</li>
+        <li>Matemática</li>
+        <li>Física</li>
+        <li>Introducción al Pensamiento Proyectual (IPP) — propia de FADU, taller introductorio</li>
+        <li>Introducción al Conocimiento Visual (ICV) — percepción visual, propia de FADU</li>
+      </ul>
+      <p>IPP e ICV son el primer contacto con el modo FADU de trabajar: taller intensivo, correcciones semanales, entregas con maqueta/dibujo/panel. Para muchos ingresantes es un shock: no es una materia típica de aulas.</p>
+
+      <h2 id="taller">3. El taller: columna vertebral de la carrera</h2>
+      <p>En FADU, el <strong>taller</strong> es la materia troncal. Cursás un taller cada cuatrimestre, desde el primer año de la carrera (Arquitectura 1) hasta el último (Arquitectura 6). Son 6 niveles de taller.</p>
+      <p>Cada taller tiene su cátedra con un enfoque proyectual propio. Al inicio del cuatrimestre elegís cátedra según tu afinidad. Las más conocidas: Berdichevsky-Cherny, Baudizzone, Varas, Sbarra, Ledesma, Kovarsky, Berdichevsky-Cherny... cada una con su estilo.</p>
+      <p>El taller es <strong>semanal o bisemanal</strong>, con correcciones personalizadas al trabajo que estés desarrollando (una casa, un equipamiento urbano, una vivienda colectiva, una reconversión industrial, etc.). Al final del cuatrimestre entregás un conjunto de láminas + maquetas + memoria descriptiva.</p>
+      <p>Muy App tiene opiniones reales de cada cátedra de taller, filtradas por nivel. Antes de inscribirte, leé qué dicen los que la cursaron: <a href="/facultad/fadu">cátedras FADU</a>.</p>
+
+      <h2 id="plan">4. Plan de estudios año por año</h2>
+      <p><strong>Año 1 (CBC)</strong>: 6 materias del CBC.</p>
+      <p><strong>Año 2</strong>: Arquitectura 1 (taller), Matemática 2, Física Aplicada, Introducción a la Historia, Morfología 1, Sistemas de Representación.</p>
+      <p><strong>Año 3</strong>: Arquitectura 2 (taller), Construcciones 1, Estructuras 1, Historia de la Arquitectura 1, Morfología 2, Urbanismo 1.</p>
+      <p><strong>Año 4</strong>: Arquitectura 3 (taller), Construcciones 2, Estructuras 2, Historia 2, Instalaciones 1, Urbanismo 2.</p>
+      <p><strong>Año 5</strong>: Arquitectura 4 (taller), Construcciones 3, Estructuras 3, Historia 3, Instalaciones 2.</p>
+      <p><strong>Año 6</strong>: Arquitectura 5 (taller), Diseño Final, Teoría, Materias optativas, electivas de especialización.</p>
+      <p>Después del taller Arquitectura 5, muchos alumnos entran al <strong>PFC (Proyecto Final de Carrera)</strong> o taller Arquitectura 6, dependiendo del plan vigente.</p>
+      <p>El plan en papel dura 6 años. En la práctica el promedio FADU está en <strong>8-9 años</strong>. Los dos años "extra" vienen del taller (ritmo intensivo, trabajos no lineales) y de las materias técnicas pesadas (Estructuras, Construcciones, Instalaciones) que no se pueden atropellar.</p>
+
+      <h2 id="software">5. Software que vas a aprender</h2>
+      <p>Lo que se usa en FADU y en el mercado:</p>
+      <ul>
+        <li><strong>AutoCAD</strong>: dibujo 2D, planos técnicos. Estándar histórico.</li>
+        <li><strong>Revit / Archicad</strong>: BIM. El futuro ya presente.</li>
+        <li><strong>SketchUp</strong>: 3D rápido para taller.</li>
+        <li><strong>Rhinoceros + Grasshopper</strong>: diseño paramétrico.</li>
+        <li><strong>Twinmotion / Lumion / Enscape</strong>: renderización en tiempo real.</li>
+        <li><strong>Adobe Suite</strong> (Photoshop, Illustrator, InDesign): paneles de presentación.</li>
+        <li><strong>AI (Midjourney, DALL-E, Stable Diffusion)</strong>: cada vez más usado para generar ideas iniciales de concepto.</li>
+      </ul>
+      <p>La FADU no te enseña todo esto en detalle: te muestra lo básico y aprendés el resto por tu cuenta, en cursos privados (Domestika, Coursera, YouTube) o trabajando en estudios. La facultad te da la <strong>cabeza proyectual</strong>; el software es tool que decides cuánto profundizás.</p>
+
+      <h2 id="ritmo">6. El ritmo real de la facultad</h2>
+      <p>Arquitectura FADU es una carrera <strong>intensiva en horas presenciales y de dedicación personal</strong>. Un cuatrimestre típico con 4-5 materias implica:</p>
+      <ul>
+        <li>15-20 horas semanales de cursada presencial.</li>
+        <li>+20-30 horas de trabajo propio (taller principalmente).</li>
+        <li>Finales de curso: noches sin dormir entregando láminas y maqueta.</li>
+      </ul>
+      <p>El taller es el que marca el ritmo. Si querés trabajar part-time, es posible hasta año 4. A partir de año 5 se vuelve cada vez más difícil combinar con un trabajo exigente.</p>
+
+      <h2 id="costo-material">7. Cuánto cuestan los materiales (siendo UBA gratuita)</h2>
+      <p>La carrera es gratis, pero los <strong>materiales</strong> no. Por cuatrimestre vas a gastar en:</p>
+      <ul>
+        <li><strong>Maquetas</strong>: cartón, madera balsa, acrílico, pegamentos. Cada taller puede costar entre $30.000 y $150.000 ARS en materiales.</li>
+        <li><strong>Impresiones</strong>: láminas en plotter. Un panel A1 color sale entre $5.000 y $10.000 ARS. Y entregás muchos.</li>
+        <li><strong>Útiles de taller</strong>: lápices, escalímetro, cutter, regla, carpetas. Inversión inicial de $50.000-$80.000.</li>
+        <li><strong>Visita técnica</strong>: viajes de taller fuera de CABA. Pagás pasaje y estadía.</li>
+      </ul>
+      <p>Presupuestá al menos <strong>$200.000-$400.000 ARS por cuatrimestre</strong> en materiales. Es un costo real a considerar.</p>
+
+      <h2 id="salida">8. Salida laboral</h2>
+      <p>Caminos típicos del egresado FADU-UBA:</p>
+      <ul>
+        <li><strong>Estudio propio</strong>: asociado con compañeros, trabajando con viviendas, locales comerciales o reformas. Variable en ingresos.</li>
+        <li><strong>Empleado en estudio grande</strong>: proyecto, dirección de obra, documentación técnica. Sueldo $700.000-$1.500.000 ARS junior → $2M-$4M ssr.</li>
+        <li><strong>Desarrolladora inmobiliaria</strong>: coordinación proyectual, gestión. Bien paga.</li>
+        <li><strong>BIM Manager</strong>: especialista en software BIM. Muy demandado, sueldos arriba del promedio.</li>
+        <li><strong>Visualización 3D</strong>: freelance con clientes de exterior en USD. Puede escalar mucho.</li>
+        <li><strong>Diseño de interiores / retail</strong>: creciente en CABA y GBA.</li>
+        <li><strong>Docencia</strong>: en FADU misma o privadas.</li>
+      </ul>
+      <p>Ver <a href="/sueldos-carreras-argentina">sueldos por carrera</a> para rangos actualizados.</p>
+
+      <h2 id="consejos">9. Consejos de egresados</h2>
+      <ul>
+        <li><strong>Elegí bien el taller</strong>. Las cátedras de taller son tu familia por un cuatrimestre entero. Leé opiniones y hablá con quien cursó antes de anotarte.</li>
+        <li><strong>No postergues técnicas</strong>. Estructuras y Construcciones no son materias que puedas rendir libre al toque. Hacelas con cursada.</li>
+        <li><strong>Aprendé Revit en el año 3</strong>. Cuando salgas al mercado, va a hacer la diferencia.</li>
+        <li><strong>Trabajá en estudio desde año 3-4</strong>. Aunque sea 4 horas por día. Lo que aprendés ahí es diferente a lo que pasa en el aula.</li>
+        <li><strong>Armate un portfolio</strong> desde temprano. Fotos de maquetas, procesos, bocetos. En arquitectura el portfolio pesa más que el CV.</li>
+      </ul>
+
+      <h2 id="faq">10. Preguntas frecuentes</h2>
+      <p><strong>¿Dura 5 o 6 años Arquitectura?</strong><br>En FADU-UBA, el plan es de 6 años. En privadas (UP, Palermo), es de 5 años con cronograma intensivo.</p>
+      <p><strong>¿Es muy difícil FADU?</strong><br>No es difícil técnicamente; es exigente en volumen. Entregas largas, maquetas que llevan noches, cuatrimestres de 5+ materias. Lo duro no es la dificultad conceptual sino la carga de trabajo.</p>
+      <p><strong>¿FADU o UP para Diseño/Arquitectura?</strong><br>Para arquitectura, FADU tiene más prestigio académico y es gratis. UP es más corta y práctica. Para Diseño Gráfico y Publicidad, UP tiene más taller y vinculación con marcas. Comparación detallada en <a href="/uba-vs-up">UBA vs UP</a>.</p>
+      <p><strong>¿Se puede ser arquitecto sin dibujar bien a mano?</strong><br>Sí. El dibujo a mano se practica en los primeros talleres. Si sos bueno con software y ideas proyectuales, el dibujo a mano es una habilidad que entrenás, no un requisito excluyente.</p>
+
+      <div class="mt-10 not-prose rounded-2xl bg-orange-50 border border-[#EB5E29] p-6">
+        <h3 class="text-xl font-bold text-neutral-900">Muy App para FADU</h3>
+        <p class="mt-2 text-neutral-700">Opiniones reales de cátedras de taller, correlativas y plan de estudios de Arquitectura FADU-UBA.</p>
+        <div class="mt-4 flex items-center gap-3">
+          <a href="/facultad/fadu" class="rounded-lg bg-[#EB5E29] text-white text-sm font-semibold px-4 py-2 hover:bg-[#D85A30]">Ver cátedras FADU</a>
+          <a href="/download" class="rounded-lg border border-[#EB5E29] text-[#EB5E29] text-sm font-semibold px-4 py-2 hover:bg-orange-50">Bajar Muy App</a>
+        </div>
+      </div>
+
+      <div class="mt-8 not-prose">
+        <ShareButtons titulo="Guía completa de Arquitectura FADU-UBA" texto="Todo sobre Arquitectura: ingreso, taller, materias, software y salida laboral" />
+      </div>
+    </div>
+
+    <section class="bg-neutral-50 py-10">
+      <div class="mx-auto max-w-4xl px-6">
+        <h3 class="text-lg font-bold text-neutral-900">Otras guías completas</h3>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="/guia-medicina-uba-completa" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Medicina UBA →</a>
+          <a href="/guia-ingenieria-sistemas-uba-completa" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ing. Sistemas UBA →</a>
+          <a href="/estudiar-arquitectura-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Arquitectura en otras unis →</a>
+          <a href="/preguntas-frecuentes-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">FAQ UBA →</a>
+          <a href="/calculadora-promedio-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Calculadora promedio →</a>
+          <a href="/stats-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Stats UBA →</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>

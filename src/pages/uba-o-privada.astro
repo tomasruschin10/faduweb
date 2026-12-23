@@ -219,7 +219,6 @@ const faqSchema = {
         else if (diff > -8) { veredicto = "Más probable privada"; color = "orange"; emoji = "🏛️"; }
         else { veredicto = "Universidad privada"; color = "orange"; emoji = "💼"; }
 
-        // Deduplicar recomendaciones y limitar a 3
         const uniqRecs = Array.from(new Set(recs)).slice(0, 3);
         const recsHtml = uniqRecs.map((slug) => {
           const u = UNIS[slug];
@@ -239,7 +238,16 @@ const faqSchema = {
               <div class="mt-3 space-y-2">${recsHtml}</div>
             </div>
           ` : ''}
-          <div class="mt-6 border-t border-neutral-200 pt-5 flex items-center gap-3">
+          <div class="mt-6 rounded-xl border border-dashed border-[#EB5E29] bg-orange-50 p-5">
+            <h3 class="font-bold text-neutral-900 text-sm">¿Querés el resultado por mail?</h3>
+            <p class="mt-1 text-xs text-neutral-600">Te mandamos este resultado y te avisamos cuando lancemos para tu universidad.</p>
+            <form id="lead-form" class="mt-3 flex gap-2">
+              <input id="lead-email" type="email" required placeholder="tu@mail.com" class="flex-1 rounded-lg border border-neutral-300 px-3 py-2 text-sm" />
+              <button type="submit" class="shrink-0 rounded-lg bg-[#EB5E29] text-white text-sm font-semibold px-4 py-2 hover:bg-[#D85A30]">Mandarme</button>
+            </form>
+            <p id="lead-msg" class="mt-2 text-xs hidden"></p>
+          </div>
+          <div class="mt-5 border-t border-neutral-200 pt-5 flex items-center gap-3">
             <button id="share" class="rounded-lg border border-[#EB5E29] text-[#EB5E29] text-sm font-semibold px-4 py-2 hover:bg-orange-50">Compartir por WhatsApp</button>
             <button id="restart" class="text-sm text-neutral-500 hover:text-neutral-900">Volver a empezar</button>
           </div>
@@ -250,6 +258,33 @@ const faqSchema = {
         document.getElementById('share').addEventListener('click', () => {
           const txt = `Según el simulador de Muy App me conviene: ${veredicto}. Probalo acá: https://muyapp.com/uba-o-privada`;
           window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+        });
+        document.getElementById('lead-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = document.getElementById('lead-email').value.trim();
+          const msg = document.getElementById('lead-msg');
+          msg.classList.remove('hidden');
+          msg.className = 'mt-2 text-xs text-neutral-600';
+          msg.textContent = 'Enviando...';
+          try {
+            const r = await fetch('/api/newsletter', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                email,
+                source: 'quiz-uba-o-privada',
+                path: '/uba-o-privada?result=' + encodeURIComponent(veredicto) + (uniqRecs.length ? '&recs=' + uniqRecs.join(',') : ''),
+              }),
+            });
+            if (r.ok) {
+              msg.className = 'mt-2 text-xs text-emerald-700 font-medium';
+              msg.textContent = '¡Listo! Te sumamos. Vas a recibir el resultado.';
+              if (typeof gtag === 'function') gtag('event', 'quiz_lead_captured', { source: 'uba-o-privada' });
+            } else { throw new Error('backend'); }
+          } catch (err) {
+            msg.className = 'mt-2 text-xs text-amber-700';
+            msg.textContent = 'No se pudo guardar. Intentá de nuevo.';
+          }
         });
       }
 

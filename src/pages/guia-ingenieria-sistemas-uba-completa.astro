@@ -1,0 +1,200 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ShareButtons from "@/components/shared/ShareButtons.astro";
+import BreadcrumbSchema from "@/components/shared/BreadcrumbSchema.astro";
+
+const canonicalUrl = "https://muyapp.com/guia-ingenieria-sistemas-uba-completa";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Guía completa de Ingeniería en Informática UBA 2027",
+  "description": "Todo sobre Ingeniería en Informática en FIUBA: ingreso, duración, plan de estudios, tecnologías, salida laboral y sueldos en dólares.",
+  "author": { "@type": "Organization", "name": "Muy App" },
+  "publisher": { "@type": "Organization", "name": "Muy App" },
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalUrl },
+};
+---
+
+<Layout
+  title="Guía completa de Ingeniería en Informática UBA (FIUBA) 2027"
+  description="Todo sobre Ing. Informática FIUBA: ingreso, duración real, plan de estudios, tecnologías, prácticas, salida laboral y sueldos."
+  url={canonicalUrl}
+  image="https://muyapp.com/og/blog/Guia-Ing-Informatica-FIUBA.svg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
+  <BreadcrumbSchema items={[
+    { name: "Muy App", url: "https://muyapp.com/" },
+    { name: "Guías", url: "https://muyapp.com/preguntas-frecuentes-uba" },
+    { name: "Ing. Informática FIUBA", url: canonicalUrl },
+  ]} showVisible={true} />
+
+  <article class="bg-white">
+    <header class="bg-gradient-to-b from-orange-50 via-white to-white py-10">
+      <div class="mx-auto max-w-3xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía · FIUBA</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Ingeniería en Informática UBA: la guía completa 2027</h1>
+        <p class="mt-5 text-lg text-neutral-700">Una de las carreras más difíciles y mejor pagas del país. Todo sobre FIUBA Informática: ingreso, plan, tecnologías, ritmo real y salida laboral.</p>
+        <div class="mt-5 text-xs text-neutral-500">22 min de lectura · diciembre 2026</div>
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-3xl px-6 py-10 prose prose-neutral max-w-none">
+      <nav class="rounded-xl bg-neutral-50 border border-neutral-200 p-4 not-prose">
+        <strong class="text-sm text-neutral-900">En esta guía</strong>
+        <ol class="mt-2 text-sm text-neutral-600 space-y-1">
+          <li><a href="#que-es" class="hover:text-[#EB5E29]">1. Ing. en Informática vs otras carreras IT</a></li>
+          <li><a href="#ingreso" class="hover:text-[#EB5E29]">2. Ingreso y CBC</a></li>
+          <li><a href="#plan" class="hover:text-[#EB5E29]">3. Plan de estudios</a></li>
+          <li><a href="#materias-dificiles" class="hover:text-[#EB5E29]">4. Materias que todos la cagan</a></li>
+          <li><a href="#stack" class="hover:text-[#EB5E29]">5. Qué stack vas a aprender</a></li>
+          <li><a href="#trabajo" class="hover:text-[#EB5E29]">6. Trabajar mientras estudiás</a></li>
+          <li><a href="#tiempo" class="hover:text-[#EB5E29]">7. Tiempo real para recibirte</a></li>
+          <li><a href="#sueldo" class="hover:text-[#EB5E29]">8. Sueldos y mercado</a></li>
+          <li><a href="#exterior" class="hover:text-[#EB5E29]">9. Opciones para irse al exterior</a></li>
+          <li><a href="#consejos" class="hover:text-[#EB5E29]">10. Consejos de egresados</a></li>
+          <li><a href="#faq" class="hover:text-[#EB5E29]">11. Preguntas frecuentes</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="que-es">1. Ing. en Informática vs otras carreras IT</h2>
+      <p>En UBA hay varias carreras IT: Ingeniería en Informática (FIUBA), Licenciatura en Ciencias de la Computación (FCEN), Licenciatura en Sistemas de Información (FCE). Son distintas en enfoque:</p>
+      <ul>
+        <li><strong>Ing. Informática (FIUBA)</strong>: perfil ingenieril, más duro en matemáticas, electrónica y sistemas embebidos. 6 años.</li>
+        <li><strong>Lic. en Ciencias de la Computación (FCEN)</strong>: perfil teórico/académico, con mucha matemática, algoritmos, teoría de la computación. 5 años.</li>
+        <li><strong>Lic. en Sistemas de Información (FCE)</strong>: perfil más empresarial, con management, gestión, menos matemática dura. 5 años.</li>
+      </ul>
+      <p>FIUBA Informática es <strong>la más difícil</strong>, con una matemática exigente y asignaturas de ingeniería (Análisis Numérico, Álgebra, Electrónica, Teoría de la Computación). Si te gusta lo técnico-matemático y querés trabajar cerca del hardware o en sistemas de alto rendimiento, FIUBA.</p>
+
+      <h2 id="ingreso">2. Ingreso y CBC</h2>
+      <p>Inscripción online en inscripcion.uba.ar entre octubre y diciembre. Elegís "Ingeniería" como orientación en el CBC.</p>
+      <p>El <strong>CBC de Ingeniería</strong> tiene 6 materias:</p>
+      <ul>
+        <li>Análisis Matemático I (ex Matemática 51)</li>
+        <li>Álgebra I (ex Matemática 71)</li>
+        <li>Física I</li>
+        <li>Química General</li>
+        <li>IPC o Semiología</li>
+        <li>ICSE o Introducción a la Vida Universitaria</li>
+      </ul>
+      <p>Análisis y Álgebra son las materias "fuertes" del CBC Ing. Si las pasás, ya tenés una señal de que la carrera es para vos. Si te cuesta mucho, replantéatela.</p>
+
+      <h2 id="plan">3. Plan de estudios</h2>
+      <p>El plan de Ingeniería en Informática tiene <strong>~52 materias distribuidas en 6 años</strong>. Grandes bloques:</p>
+      <p><strong>Ciclo básico (años 1-2)</strong>: Análisis I y II, Álgebra, Probabilidad, Física I/II/III, Programación I/II, Algoritmos y Estructuras de Datos, Arquitectura de Computadoras, Organización del Computador.</p>
+      <p><strong>Ciclo profesional (años 3-5)</strong>: Sistemas Operativos, Redes, Bases de Datos, Teoría de la Computación, Diseño de Sistemas, Paradigmas de Programación, Ingeniería de Software, Taller de Programación, Compiladores, Seguridad Informática, Inteligencia Artificial.</p>
+      <p><strong>Especialización (año 6)</strong>: Optativas de la rama elegida + Proyecto Final (tesis).</p>
+      <p>Las ramas de especialización típicas son: Sistemas Distribuidos, IA/ML, Seguridad, Sistemas Embebidos, Redes.</p>
+
+      <h2 id="materias-dificiles">4. Materias que todos la cagan</h2>
+      <p>Las materias con <strong>peor reputación</strong> por volumen de trabajo y dificultad:</p>
+      <ul>
+        <li><strong>Análisis Matemático II</strong>: funciones de varias variables, integrales múltiples, análisis complejo. Mucho ejercicio y poco espacio para zafar.</li>
+        <li><strong>Algoritmos y Estructuras de Datos II (Algo 2)</strong>: C++, memoria, templates. La materia que define si te gusta programar "bajo nivel".</li>
+        <li><strong>Teoría de la Computación</strong>: autómatas, máquinas de Turing, complejidad. Teórica pura.</li>
+        <li><strong>Organización del Computador</strong>: Assembly, pipelines, caches. Clave para entender hardware.</li>
+        <li><strong>Sistemas Operativos</strong>: TPs enormes implementando parte de un SO desde cero.</li>
+        <li><strong>Trabajo Profesional (TP Final)</strong>: proyecto de software completo con un cliente.</li>
+      </ul>
+      <p>Muy App tiene opiniones por cátedra de cada una de estas materias. Revísalas antes de inscribirte.</p>
+
+      <h2 id="stack">5. Qué stack vas a aprender</h2>
+      <p>FIUBA te da bases fuertes en:</p>
+      <ul>
+        <li><strong>C y C++</strong> (en profundidad). Mucho.</li>
+        <li><strong>Java</strong> (paradigmas orientados a objetos).</li>
+        <li><strong>Python</strong> (más en materias de ML/data).</li>
+        <li><strong>Haskell / Scheme</strong> (funcional, en paradigmas).</li>
+        <li><strong>Prolog</strong> (lógico, en paradigmas).</li>
+        <li><strong>Assembly</strong> (en Organización).</li>
+        <li><strong>SQL</strong> (en bases de datos).</li>
+      </ul>
+      <p>Lo que <strong>NO</strong> te da la facultad (y vas a tener que aprender por tu cuenta):</p>
+      <ul>
+        <li>Frameworks web modernos (React, Vue, Svelte).</li>
+        <li>DevOps y cloud (AWS, GCP, Azure).</li>
+        <li>Mobile (iOS, Android, React Native).</li>
+        <li>Herramientas de productividad real (Docker, Kubernetes, CI/CD).</li>
+      </ul>
+      <p>La facultad te da la <strong>cabeza de ingeniero</strong>; las herramientas del mercado las aprendés trabajando o con cursos externos.</p>
+
+      <h2 id="trabajo">6. Trabajar mientras estudiás</h2>
+      <p>Trabajar part-time es la norma en FIUBA. La mayoría empieza entre segundo y tercer año con pasantías o trabajos junior. Para año 4-5 muchos ya tienen posiciones semi-senior.</p>
+      <p>Las empresas que más contratan estudiantes de FIUBA: Mercado Libre, Globant, Accenture, Despegar, Satellogic, startups argentinas y remotos para exterior.</p>
+      <p>El <strong>problema de trabajar mucho</strong> es que las materias se vuelven más difíciles (menos tiempo de estudio) y la carrera se extiende. Es trade-off: plata vs tiempo de recibida.</p>
+
+      <h2 id="tiempo">7. Tiempo real para recibirte</h2>
+      <p>El plan es 6 años. El promedio real en FIUBA Informática está entre <strong>8 y 10 años</strong>. Es común que la gente se recibe a los 27-30 años.</p>
+      <p>Razones del atraso típico:</p>
+      <ul>
+        <li>Trabajar en paralelo (muy común).</li>
+        <li>Materias difíciles con tiempo de regularización largo.</li>
+        <li>Trabajo Profesional al final: entrega y defensa pueden demorar.</li>
+      </ul>
+      <p>Si el objetivo es "terminar en 6-7 años", es posible pero requiere dedicación casi full y no trabajar más de 20 horas/semana.</p>
+
+      <h2 id="sueldo">8. Sueldos y mercado</h2>
+      <p>Rangos típicos a diciembre 2026 (actualizados en <a href="/sueldos-carreras-argentina">sueldos por carrera</a>):</p>
+      <ul>
+        <li><strong>Pasantía / junior (año 2-3)</strong>: $800.000 - $1.500.000 ARS/mes.</li>
+        <li><strong>Semi-senior (año 4-6)</strong>: $1.800.000 - $3.500.000 ARS/mes.</li>
+        <li><strong>Senior recién recibido</strong>: $3.500.000 - $7.000.000 ARS/mes.</li>
+        <li><strong>Remoto para USA/EU</strong>: USD 2.500 - 8.000/mes dependiendo de nivel y empresa.</li>
+      </ul>
+      <p>Perfiles más demandados: backend scaling, infraestructura/DevOps, mobile, data engineering, ML engineering.</p>
+
+      <h2 id="exterior">9. Opciones para irse al exterior</h2>
+      <p>FIUBA Informática tiene buen reconocimiento afuera. Caminos típicos:</p>
+      <ul>
+        <li><strong>Remoto desde Argentina para empresas del exterior</strong>: el más común. Vivís acá, cobrás en USD/EUR.</li>
+        <li><strong>Relocación</strong>: empresas de EU, USA, Canadá, Australia contratan con relocation package. Suele requerir inglés avanzado y un proceso técnico.</li>
+        <li><strong>Maestría/PhD en el exterior</strong>: becas competitivas en Europa (Alemania, Países Bajos tienen fuerte comunidad latina). Con el título de FIUBA te aceptan sin reválida en muchos países.</li>
+      </ul>
+
+      <h2 id="consejos">10. Consejos de egresados</h2>
+      <ul>
+        <li><strong>No postergues materias pesadas</strong>. Análisis II, Algo 2, Orga son obstáculos: pasalos pronto.</li>
+        <li><strong>Grupo de estudio</strong>. Los TPs de FIUBA son largos y complejos. Estudiar solo multiplica el tiempo.</li>
+        <li><strong>Empezá a trabajar</strong>. Aunque sea poco. La experiencia laboral abre puertas más que una nota más alta.</li>
+        <li><strong>Hacé open source</strong>. Contribuciones públicas a repos conocidos pesan en el CV, especialmente para posiciones internacionales.</li>
+        <li><strong>Inglés</strong>. Hoy sin inglés B2+ cerrás el acceso a posiciones mejor pagas.</li>
+        <li><strong>No te enamores de un stack</strong>. El que aprendas se va a hacer obsoleto. Lo que importa es la base conceptual (algoritmos, redes, SO) para poder cambiar de tecnología cuando el mercado se mueva.</li>
+      </ul>
+
+      <h2 id="faq">11. Preguntas frecuentes</h2>
+      <p><strong>¿Es mejor FIUBA Informática o Sistemas en UTN?</strong><br>Perfiles distintos. FIUBA es más fuerte en matemática y bajo nivel. UTN es más aplicada y práctica. UTN suele ser más corta para trabajar. Depende de lo que busques. Comparación en <a href="/uba-vs-utn">UBA vs UTN</a>.</p>
+      <p><strong>¿Se puede programar sin esta carrera?</strong><br>Sí. Muchos devs son autodidactas o bootcamps. La carrera te da base sólida en algoritmos y teoría que te hace mejor desarrollador a largo plazo, pero no es requisito para trabajar.</p>
+      <p><strong>¿FIUBA o FCEN para IA/ML?</strong><br>Para IA/ML teórico (investigación), FCEN (Lic. en Computación) es mejor. Para IA/ML aplicado en industria, FIUBA está bien y tiene materias optativas específicas.</p>
+      <p><strong>¿Es muy difícil FIUBA?</strong><br>Sí. Es la facultad de UBA con mayor tasa de abandono. Materias matemáticas y TPs largos exigen dedicación constante. Pero si te gusta lo técnico, la recompensa es enorme.</p>
+
+      <div class="mt-10 not-prose rounded-2xl bg-orange-50 border border-[#EB5E29] p-6">
+        <h3 class="text-xl font-bold text-neutral-900">Muy App para FIUBA</h3>
+        <p class="mt-2 text-neutral-700">Opiniones reales de cátedras de Análisis II, Algo 2, SO, Orga, Teoría. Elegí la mejor cátedra antes de inscribirte.</p>
+        <div class="mt-4 flex items-center gap-3">
+          <a href="/facultad/fiuba" class="rounded-lg bg-[#EB5E29] text-white text-sm font-semibold px-4 py-2 hover:bg-[#D85A30]">Ver cátedras FIUBA</a>
+          <a href="/download" class="rounded-lg border border-[#EB5E29] text-[#EB5E29] text-sm font-semibold px-4 py-2 hover:bg-orange-50">Bajar Muy App</a>
+        </div>
+      </div>
+
+      <div class="mt-8 not-prose">
+        <ShareButtons titulo="Guía completa de Ing. Informática FIUBA" texto="Todo sobre Ing. Informática UBA: ingreso, plan, tecnologías, sueldos en dólares" />
+      </div>
+    </div>
+
+    <section class="bg-neutral-50 py-10">
+      <div class="mx-auto max-w-4xl px-6">
+        <h3 class="text-lg font-bold text-neutral-900">Otras guías completas</h3>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="/guia-medicina-uba-completa" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Medicina UBA →</a>
+          <a href="/guia-arquitectura-uba-completa" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Arquitectura FADU →</a>
+          <a href="/estudiar-ingenieria-informatica-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ing. Informática en otras unis →</a>
+          <a href="/uba-vs-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UTN →</a>
+          <a href="/itba-vs-ingenieria-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">ITBA vs FIUBA →</a>
+          <a href="/sueldos-carreras-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Sueldos por carrera →</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>

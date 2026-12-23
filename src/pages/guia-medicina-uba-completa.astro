@@ -1,0 +1,187 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ShareButtons from "@/components/shared/ShareButtons.astro";
+import BreadcrumbSchema from "@/components/shared/BreadcrumbSchema.astro";
+
+const canonicalUrl = "https://muyapp.com/guia-medicina-uba-completa";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Guía completa de Medicina en UBA 2027",
+  "description": "Todo lo que necesitás saber para empezar Medicina en la UBA: ingreso, CBC, duración, materias, hospitales escuela, residencias y salida laboral.",
+  "author": { "@type": "Organization", "name": "Muy App" },
+  "publisher": { "@type": "Organization", "name": "Muy App", "logo": { "@type": "ImageObject", "url": "https://muyapp.com/new-logo.png" } },
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalUrl },
+};
+---
+
+<Layout
+  title="Guía completa de Medicina en UBA 2027"
+  description="Todo sobre Medicina UBA: CBC, duración de 6 años, hospitales escuela, residencia, especialidades y salida laboral. Escrita por estudiantes."
+  url={canonicalUrl}
+  image="https://muyapp.com/og/blog/Guia-completa-Medicina-UBA.svg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
+  <BreadcrumbSchema items={[
+    { name: "Muy App", url: "https://muyapp.com/" },
+    { name: "Guías", url: "https://muyapp.com/preguntas-frecuentes-uba" },
+    { name: "Medicina UBA", url: canonicalUrl },
+  ]} showVisible={true} />
+
+  <article class="bg-white">
+    <header class="bg-gradient-to-b from-orange-50 via-white to-white py-10">
+      <div class="mx-auto max-w-3xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía · UBA</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Medicina en UBA: la guía completa 2027</h1>
+        <p class="mt-5 text-lg text-neutral-700">Todo lo que no te cuentan antes de empezar. De cómo funciona el CBC hasta qué especialidad te conviene elegir, pasando por hospitales escuela, residencia y salida laboral.</p>
+        <div class="mt-5 text-xs text-neutral-500">23 min de lectura · diciembre 2026</div>
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-3xl px-6 py-10 prose prose-neutral max-w-none">
+      <nav class="rounded-xl bg-neutral-50 border border-neutral-200 p-4 not-prose">
+        <strong class="text-sm text-neutral-900">En esta guía</strong>
+        <ol class="mt-2 text-sm text-neutral-600 space-y-1">
+          <li><a href="#introduccion" class="hover:text-[#EB5E29]">1. ¿Es para vos Medicina?</a></li>
+          <li><a href="#ingreso" class="hover:text-[#EB5E29]">2. Ingreso: inscripción y CBC Médico</a></li>
+          <li><a href="#duracion" class="hover:text-[#EB5E29]">3. Duración real de la carrera</a></li>
+          <li><a href="#plan" class="hover:text-[#EB5E29]">4. El plan de estudios año por año</a></li>
+          <li><a href="#hospitales" class="hover:text-[#EB5E29]">5. Hospitales escuela</a></li>
+          <li><a href="#internado" class="hover:text-[#EB5E29]">6. Internado rotatorio</a></li>
+          <li><a href="#residencia" class="hover:text-[#EB5E29]">7. Residencia médica</a></li>
+          <li><a href="#especialidades" class="hover:text-[#EB5E29]">8. Especialidades y cuál conviene</a></li>
+          <li><a href="#sueldo" class="hover:text-[#EB5E29]">9. Cuánto se gana como médico</a></li>
+          <li><a href="#consejos" class="hover:text-[#EB5E29]">10. Consejos de egresados</a></li>
+          <li><a href="#faq" class="hover:text-[#EB5E29]">11. Preguntas frecuentes</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="introduccion">1. ¿Es para vos Medicina?</h2>
+      <p>Medicina es, probablemente, la carrera más demandante de la UBA. Son 6 años intensos, con un sexto año de internado rotatorio donde dejás de ser estudiante y pasás a trabajar en hospitales 60 horas por semana. Después vienen 3 a 5 años más de residencia para hacerte especialista. En total, estás entre 9 y 11 años desde que entrás al CBC hasta que podés ejercer autónomamente como especialista.</p>
+      <p>Pero si la vocación está, es una carrera con <strong>cero desempleo</strong>, demanda sostenida, variedad enorme de caminos (clínica, cirugía, investigación, salud pública, docencia, medios) y la posibilidad de ejercer en Argentina o emigrar con reválida.</p>
+      <p>No es para quien busca terminar rápido, tener un horario fijo o un ingreso alto desde el primer día. Sí es para quien quiere algo con sentido claro, tolera la incertidumbre y el estudio continuo (vas a estar aprendiendo toda la vida).</p>
+
+      <h2 id="ingreso">2. Ingreso: inscripción y CBC Médico</h2>
+      <p>El ingreso a Medicina UBA es por preinscripción online en <code>inscripcion.uba.ar</code>, entre octubre y diciembre del año previo. Elegís "Medicina" como carrera y te asignan una sede del CBC (hay varias por CABA y GBA).</p>
+      <p>El <strong>CBC de Medicina</strong> tiene 6 materias:</p>
+      <ul>
+        <li>Introducción al Pensamiento Científico (IPC)</li>
+        <li>Introducción al Conocimiento de la Sociedad y el Estado (ICSE)</li>
+        <li>Biofísica</li>
+        <li>Química</li>
+        <li>Biología</li>
+        <li>Salud Pública y Salud Mental (SP-SM)</li>
+      </ul>
+      <p>Las 6 se hacen idealmente en un año (dos cuatrimestres de 3 materias). Muchos las hacen en dos años trabajando en paralelo. El CBC <strong>no es eliminatorio</strong>, pero sí tiene nota: un promedio alto en el CBC te ayuda después para postularte a cátedras más demandadas o para residencias donde cuenta la trayectoria académica.</p>
+      <p>Para más detalle: <a href="/cbc">guía del CBC</a> · <a href="/como-anotarse-uba">cómo anotarse</a>.</p>
+
+      <h2 id="duracion">3. Duración real de la carrera</h2>
+      <p>En papel, Medicina dura 6 años. En la práctica, el promedio de la UBA está en alrededor de <strong>8 años</strong>, variando según si trabajás mientras estudiás, si tenés materias que te atrasan (Anatomía, Fisiopatología, Farmacología son clásicas trabas) y cómo te organizás con los exámenes.</p>
+      <p>El sexto año, el internado rotatorio, es a tiempo completo: 60 horas por semana en hospitales, sin posibilidad real de trabajar en otra cosa. Eso significa que en el último tramo tenés que estar liberado económicamente, o con ayuda familiar, o con una beca.</p>
+
+      <h2 id="plan">4. El plan de estudios año por año</h2>
+      <p>Un esquema aproximado del plan de Medicina UBA:</p>
+      <p><strong>Año 1 (CBC)</strong>: las 6 materias del ciclo básico común. Es un año de nivelación y presencia moderada.</p>
+      <p><strong>Año 2</strong>: entrás a la Facultad de Medicina propiamente dicha. Materias clave: Anatomía, Histología, Biología Celular, Bioquímica, Embriología. Es un año muy intenso en cantidad de información para memorizar.</p>
+      <p><strong>Año 3</strong>: Fisiología Humana, Microbiología e Inmunología, Patología. Empezás a cruzar lo aprendido en anatomía con cómo funciona el cuerpo y cómo se enferma.</p>
+      <p><strong>Año 4</strong>: Clínica Médica (la materia más grande), Farmacología, Salud Pública, Psiquiatría, Pediatría introductoria. Empezás a ver pacientes en hospitales con la facultad.</p>
+      <p><strong>Año 5</strong>: Cirugía, Ginecología y Obstetricia, Pediatría, Medicina Familiar, Medicina Legal, Toxicología. Empezás rotaciones.</p>
+      <p><strong>Año 6 (Internado Rotatorio)</strong>: no cursás más materias académicas. Trabajás a tiempo completo en un hospital como interno, rotando por: Clínica Médica, Cirugía, Pediatría, Ginecología/Tocología, Medicina Familiar o Guardia. Al terminar, te recibís.</p>
+
+      <h2 id="hospitales">5. Hospitales escuela</h2>
+      <p>Durante toda la carrera cursás en hospitales asociados a la UBA. Los principales son:</p>
+      <ul>
+        <li><strong>Hospital de Clínicas</strong> José de San Martín — el hospital-escuela central de la UBA. Está en Córdoba y Paraguay.</li>
+        <li><strong>Hospital Argerich</strong> — en La Boca. Buena cirugía y trauma.</li>
+        <li><strong>Hospital Muñiz</strong> — enfermedades infecciosas.</li>
+        <li><strong>Hospital Ricardo Gutiérrez</strong> — pediatría.</li>
+        <li><strong>Hospital Durand</strong>, <strong>Pirovano</strong>, <strong>Álvarez</strong>, <strong>Vélez Sarsfield</strong>, <strong>Santojanni</strong> — clínica general.</li>
+      </ul>
+      <p>El hospital en el que cursás depende de la Unidad Hospitalaria asignada al momento de ingresar a la Facultad después del CBC. Podés pedir cambio pero con restricciones.</p>
+
+      <h2 id="internado">6. Internado rotatorio</h2>
+      <p>El internado es el último año y, probablemente, el más intenso. Tenés guardias de 24 horas, rotás por áreas, hacés ateneos y clases, y preparás en paralelo el <strong>Examen Único de Residencias</strong> (EUR) que te habilita a postularte a residencias.</p>
+      <p>Durante el internado podés cobrar una beca mínima (según hospital), pero no es un sueldo ni cubre vida independiente. La mayoría de los internos vive con familia o con ahorros/apoyo.</p>
+
+      <h2 id="residencia">7. Residencia médica</h2>
+      <p>Al terminar Medicina te recibís, pero no sos especialista. Para especializarte hacés una <strong>residencia</strong>: 3 a 5 años de formación hospitalaria con carga horaria completa, bajo tutoría. Durante la residencia cobrás un sueldo del Estado (si es hospital público) o del hospital privado.</p>
+      <p>Para entrar a residencia rendís el EUR. Según tu nota, elegís especialidad y hospital. Las más demandadas son:</p>
+      <ul>
+        <li><strong>Pediatría</strong> (3 años)</li>
+        <li><strong>Clínica Médica</strong> (4 años)</li>
+        <li><strong>Cirugía General</strong> (4 años)</li>
+        <li><strong>Tocoginecología</strong> (4 años)</li>
+        <li><strong>Medicina Familiar</strong> (3 años)</li>
+        <li><strong>Anestesiología</strong> (3-4 años)</li>
+        <li><strong>Diagnóstico por Imágenes</strong> (4 años)</li>
+      </ul>
+      <p>Después de la residencia podés hacer una <strong>subespecialidad</strong> (ej. cardiología dentro de clínica médica), que agrega 2-3 años más.</p>
+
+      <h2 id="especialidades">8. Especialidades y cuál conviene</h2>
+      <p>Cada especialidad tiene su lógica de mercado:</p>
+      <ul>
+        <li><strong>Anestesiología, dermatología, oftalmología</strong>: alta demanda, bien pagas, con más horario predecible.</li>
+        <li><strong>Cirugía cardiovascular, neurocirugía</strong>: muy bien pagas, pero carga horaria y presión altísimas.</li>
+        <li><strong>Clínica médica, medicina familiar</strong>: puerta de entrada a lo privado y al sistema público. Base muy sólida para toda la carrera.</li>
+        <li><strong>Pediatría</strong>: muy demandada, sueldo medio, horario mejor que cirugía.</li>
+        <li><strong>Psiquiatría</strong>: en alza por aumento de demanda de salud mental.</li>
+      </ul>
+      <p>Lo que decide no es solo el sueldo: es vocación + estilo de vida + mercado. Residencias en hospitales top compiten mucho; residencias en el conurbano o interior son más accesibles.</p>
+
+      <h2 id="sueldo">9. Cuánto se gana como médico en Argentina</h2>
+      <p>Rangos aproximados a diciembre 2026 (actualizados en <a href="/sueldos-carreras-argentina">sueldos por carrera</a>):</p>
+      <ul>
+        <li>Residente (R1): $900.000 - $1.400.000 ARS/mes (según hospital, con pluriempleo informal además).</li>
+        <li>Médico recién salido de residencia: $1.600.000 - $2.800.000 ARS/mes.</li>
+        <li>Especialista con 5+ años: $2.500.000 - $6.000.000 ARS/mes (varía MUCHO por especialidad y combinación pública/privada).</li>
+        <li>Cirujanos top, anestesiólogos privados con buena agenda: $10M+ por mes.</li>
+      </ul>
+      <p>La mayoría de los médicos en Argentina trabajan en 2-3 instituciones (público + privado + obra social). Un sueldo único raramente cubre lo que se espera.</p>
+
+      <h2 id="consejos">10. Consejos de egresados</h2>
+      <ul>
+        <li><strong>Sostené el ritmo</strong> desde el CBC. Perder impulso en los primeros 2 años se paga caro después.</li>
+        <li><strong>Hacé rotaciones electivas</strong> apenas puedas, aun fuera de la facultad. Sirven para probar especialidades y para armar red de contactos.</li>
+        <li><strong>Grupo de estudio</strong>: Anatomía, Fisiopatología, Clínica. Solo no se aprueba.</li>
+        <li><strong>Empezá a preparar el EUR</strong> desde quinto año. No esperes al último minuto del internado.</li>
+        <li><strong>Trabajá en salud</strong> apenas puedas: enfermería auxiliar, ayudantía de cátedra, voluntariado en hospital. Suma al CV y te mete en el sistema.</li>
+      </ul>
+
+      <h2 id="faq">11. Preguntas frecuentes</h2>
+      <p><strong>¿Se puede trabajar y estudiar Medicina a la vez?</strong><br>Sí hasta el año 5. En el internado prácticamente no. Al empezar la residencia volvés a trabajar (es trabajo + formación).</p>
+      <p><strong>¿Medicina UBA es mejor que una privada?</strong><br>En prestigio académico sí, con ventaja. Y es gratis. Las privadas (Favaloro, Austral, UCA, Salvador) tienen mejor seguimiento personalizado pero su costo total puede llegar a $500M ARS en 6 años (ver <a href="/costo-total-privada">calculadora</a>).</p>
+      <p><strong>¿Puedo irme a trabajar al exterior?</strong><br>Sí, pero necesitás <strong>reválida</strong> en el país destino. España, Italia y Portugal son los destinos más comunes. Alemania y Reino Unido exigen examen de idioma y homologación extensa. Estados Unidos: el USMLE son 3 exámenes y toma 2-3 años prepararlo.</p>
+      <p><strong>¿Es muy traumática la facultad?</strong><br>Es demandante, sí. El sistema es exigente y el contacto temprano con enfermedad y muerte pega. La contención emocional (amigos, terapia, familia) es parte del trabajo. Muchas facultades tienen programas de apoyo al estudiante.</p>
+
+      <div class="mt-10 not-prose rounded-2xl bg-orange-50 border border-[#EB5E29] p-6">
+        <h3 class="text-xl font-bold text-neutral-900">Muy App para Medicina</h3>
+        <p class="mt-2 text-neutral-700">Opiniones de cátedras de Anatomía, Fisio, Clínica Médica y todas las materias de Medicina. Elegí la mejor cátedra antes de inscribirte.</p>
+        <div class="mt-4 flex items-center gap-3">
+          <a href="/facultad/medicina" class="rounded-lg bg-[#EB5E29] text-white text-sm font-semibold px-4 py-2 hover:bg-[#D85A30]">Ver cátedras de Medicina</a>
+          <a href="/download" class="rounded-lg border border-[#EB5E29] text-[#EB5E29] text-sm font-semibold px-4 py-2 hover:bg-orange-50">Bajar Muy App</a>
+        </div>
+      </div>
+
+      <div class="mt-8 not-prose">
+        <ShareButtons titulo="Guía completa de Medicina en UBA" texto="Todo sobre Medicina: ingreso, duración, residencia, especialidades y sueldos" />
+      </div>
+    </div>
+
+    <section class="bg-neutral-50 py-10">
+      <div class="mx-auto max-w-4xl px-6">
+        <h3 class="text-lg font-bold text-neutral-900">Otras guías completas</h3>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="/guia-arquitectura-uba-completa" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Arquitectura UBA →</a>
+          <a href="/guia-ingenieria-sistemas-uba-completa" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ing. Sistemas UBA →</a>
+          <a href="/estudiar-medicina-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Medicina en otras unis →</a>
+          <a href="/sueldos-carreras-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Sueldos por carrera →</a>
+          <a href="/preguntas-frecuentes-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">FAQ UBA →</a>
+          <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz: ¿qué carrera? →</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>

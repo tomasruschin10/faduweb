@@ -1,0 +1,40 @@
+---
+/**
+ * BreadcrumbList schema reutilizable para cualquier página.
+ * Se autogenera también un breadcrumb visible encima del contenido si showVisible=true.
+ */
+interface Crumb { name: string; url: string }
+interface Props {
+  items: Crumb[];
+  showVisible?: boolean;
+}
+const { items, showVisible = false } = Astro.props as Props;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": items.map((c, i) => ({
+    "@type": "ListItem",
+    "position": i + 1,
+    "name": c.name,
+    "item": c.url,
+  })),
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+{showVisible && (
+  <nav aria-label="Breadcrumb" class="mx-auto max-w-4xl px-6 pt-4 text-xs text-neutral-500">
+    <ol class="flex flex-wrap items-center gap-1">
+      {items.map((c, i) => (
+        <li class="flex items-center gap-1">
+          {i > 0 && <span class="text-neutral-300">/</span>}
+          {i === items.length - 1 ? (
+            <span class="text-neutral-900 font-medium">{c.name}</span>
+          ) : (
+            <a href={c.url} class="hover:text-[#EB5E29]">{c.name}</a>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

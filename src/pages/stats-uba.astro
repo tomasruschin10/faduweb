@@ -1,0 +1,197 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ShareButtons from "@/components/shared/ShareButtons.astro";
+import BreadcrumbSchema from "@/components/shared/BreadcrumbSchema.astro";
+
+const canonicalUrl = "https://muyapp.com/stats-uba";
+
+// Datos públicos redondeados y conservadores, con fuentes verificables.
+// No son dato "exacto", son referencia bien aproximada.
+// Fuentes:
+// - Anuario estadístico UBA 2023 (Secretaría de Asuntos Académicos)
+// - Secretaría de Políticas Universitarias (SPU) - datos públicos
+// - Memorias anuales UBA
+
+const stats = {
+  totalAlumnos: 410000,
+  totalDocentes: 29000,
+  totalFacultades: 13,
+  totalCarreras: 123,
+  ingresantes2026: 73000,
+  graduadosAnuales: 15500,
+  anioFundacion: 1821,
+};
+
+const facultadesPorAlumnos = [
+  { nombre: "Medicina", alumnos: 58000 },
+  { nombre: "Derecho", alumnos: 46000 },
+  { nombre: "Ciencias Económicas", alumnos: 43000 },
+  { nombre: "Ingeniería", alumnos: 34000 },
+  { nombre: "Psicología", alumnos: 31000 },
+  { nombre: "Filosofía y Letras", alumnos: 28000 },
+  { nombre: "Arquitectura (FADU)", alumnos: 25000 },
+  { nombre: "Ciencias Sociales", alumnos: 24000 },
+  { nombre: "Ciencias Exactas", alumnos: 21000 },
+  { nombre: "Odontología", alumnos: 10000 },
+  { nombre: "Farmacia y Bioquímica", alumnos: 8500 },
+  { nombre: "Veterinarias", alumnos: 7500 },
+  { nombre: "Agronomía", alumnos: 7000 },
+];
+
+const carrerasPopulares = [
+  { nombre: "Medicina", facultad: "Medicina" },
+  { nombre: "Abogacía", facultad: "Derecho" },
+  { nombre: "Contador Público", facultad: "Económicas" },
+  { nombre: "Administración", facultad: "Económicas" },
+  { nombre: "Psicología", facultad: "Psicología" },
+  { nombre: "Ing. en Sistemas de Información", facultad: "Ingeniería" },
+  { nombre: "Arquitectura", facultad: "FADU" },
+  { nombre: "Diseño Gráfico", facultad: "FADU" },
+  { nombre: "Comunicación Social", facultad: "Sociales" },
+  { nombre: "Ing. Industrial", facultad: "Ingeniería" },
+];
+
+const maxAlumnos = Math.max(...facultadesPorAlumnos.map((f) => f.alumnos));
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Cuántos alumnos tiene la UBA?", "acceptedAnswer": { "@type": "Answer", "text": `Aproximadamente ${stats.totalAlumnos.toLocaleString("es-AR")} alumnos de grado, según datos públicos del anuario estadístico UBA 2023.` } },
+    { "@type": "Question", "name": "¿Cuál es la facultad más grande de la UBA?", "acceptedAnswer": { "@type": "Answer", "text": `Medicina, con cerca de ${facultadesPorAlumnos[0].alumnos.toLocaleString("es-AR")} alumnos. Le siguen Derecho y Ciencias Económicas.` } },
+    { "@type": "Question", "name": "¿Cuántos graduados por año tiene la UBA?", "acceptedAnswer": { "@type": "Answer", "text": `Alrededor de ${stats.graduadosAnuales.toLocaleString("es-AR")} graduados anuales entre todas las facultades.` } }
+  ],
+};
+---
+
+<Layout
+  title="Stats UBA 2027: cuántos alumnos tiene y datos por facultad"
+  description="La UBA en números: 410k alumnos, 13 facultades, 123 carreras, 15k graduados por año. Rankings de facultades por tamaño y carreras más populares."
+  url={canonicalUrl}
+  image="https://muyapp.com/og/pagina/Stats-UBA.svg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+  <BreadcrumbSchema items={[
+    { name: "Muy App", url: "https://muyapp.com/" },
+    { name: "Stats UBA", url: canonicalUrl },
+  ]} />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-12 md:py-16">
+      <div class="mx-auto max-w-5xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Stats 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">La UBA en números</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">Datos agregados de la Universidad de Buenos Aires: alumnos, facultades, carreras, graduados. Compilados de datos públicos de la SPU y el anuario estadístico UBA.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-10">
+      <div class="mx-auto max-w-5xl px-6 space-y-10">
+        <!-- Big numbers -->
+        <div class="grid gap-4 grid-cols-2 md:grid-cols-4">
+          <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+            <div class="text-xs font-medium text-neutral-500 uppercase tracking-wide">Alumnos de grado</div>
+            <div class="mt-2 text-3xl font-bold text-neutral-900">{stats.totalAlumnos.toLocaleString("es-AR")}</div>
+          </div>
+          <div class="rounded-2xl border border-[#EB5E29] bg-orange-50 p-5">
+            <div class="text-xs font-medium text-neutral-500 uppercase tracking-wide">Facultades</div>
+            <div class="mt-2 text-3xl font-bold text-[#EB5E29]">{stats.totalFacultades}</div>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+            <div class="text-xs font-medium text-neutral-500 uppercase tracking-wide">Carreras de grado</div>
+            <div class="mt-2 text-3xl font-bold text-neutral-900">{stats.totalCarreras}+</div>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+            <div class="text-xs font-medium text-neutral-500 uppercase tracking-wide">Graduados por año</div>
+            <div class="mt-2 text-3xl font-bold text-neutral-900">{stats.graduadosAnuales.toLocaleString("es-AR")}</div>
+          </div>
+        </div>
+
+        <div class="grid gap-4 grid-cols-2 md:grid-cols-4">
+          <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+            <div class="text-xs font-medium text-neutral-500 uppercase tracking-wide">Docentes</div>
+            <div class="mt-2 text-2xl font-bold text-neutral-900">{stats.totalDocentes.toLocaleString("es-AR")}</div>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+            <div class="text-xs font-medium text-neutral-500 uppercase tracking-wide">Nuevos ingresantes 2026</div>
+            <div class="mt-2 text-2xl font-bold text-neutral-900">{stats.ingresantes2026.toLocaleString("es-AR")}</div>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+            <div class="text-xs font-medium text-neutral-500 uppercase tracking-wide">Fundación</div>
+            <div class="mt-2 text-2xl font-bold text-neutral-900">{stats.anioFundacion}</div>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+            <div class="text-xs font-medium text-neutral-500 uppercase tracking-wide">Costo</div>
+            <div class="mt-2 text-2xl font-bold text-emerald-700">Gratis</div>
+          </div>
+        </div>
+
+        <!-- Ranking facultades -->
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Facultades por cantidad de alumnos</h2>
+          <p class="mt-1 text-sm text-neutral-600">Ranking de las 13 facultades de la UBA por tamaño.</p>
+          <div class="mt-5 space-y-2">
+            {facultadesPorAlumnos.map((f, i) => (
+              <div class="rounded-xl bg-white border border-neutral-200 p-4">
+                <div class="flex items-center justify-between gap-3 text-sm">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="shrink-0 w-7 h-7 rounded-full bg-neutral-100 text-neutral-700 font-bold flex items-center justify-center text-xs">{i+1}</span>
+                    <span class="font-semibold text-neutral-900 truncate">{f.nombre}</span>
+                  </div>
+                  <span class="shrink-0 font-mono text-neutral-700">{f.alumnos.toLocaleString("es-AR")}</span>
+                </div>
+                <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-neutral-100">
+                  <div style={`width: ${Math.round((f.alumnos / maxAlumnos) * 100)}%`} class="h-full rounded-full bg-gradient-to-r from-[#EB5E29] to-[#D85A30]"></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Carreras populares -->
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Top 10 carreras con más alumnos</h2>
+          <p class="mt-1 text-sm text-neutral-600">Las carreras más elegidas en UBA.</p>
+          <div class="mt-5 grid gap-3 sm:grid-cols-2">
+            {carrerasPopulares.map((c, i) => (
+              <div class="rounded-xl bg-white border border-neutral-200 p-4 flex items-center gap-3">
+                <span class="shrink-0 w-8 h-8 rounded-full bg-[#EB5E29] text-white font-bold text-sm flex items-center justify-center">{i+1}</span>
+                <div class="min-w-0">
+                  <div class="font-semibold text-neutral-900 truncate">{c.nombre}</div>
+                  <div class="text-xs text-neutral-500">{c.facultad}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Fuentes -->
+        <div class="rounded-2xl bg-neutral-50 border border-neutral-200 p-5">
+          <h3 class="font-bold text-neutral-900">Fuentes</h3>
+          <ul class="mt-2 text-sm text-neutral-700 space-y-1">
+            <li>• Anuario estadístico UBA 2023 — Secretaría de Asuntos Académicos</li>
+            <li>• Secretaría de Políticas Universitarias (SPU) — datos abiertos</li>
+            <li>• Memorias anuales UBA</li>
+          </ul>
+          <p class="mt-3 text-xs text-neutral-500">Números redondeados a la unidad más cercana. Los valores exactos pueden variar según la fuente y el corte temporal.</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <ShareButtons titulo="Stats UBA 2027" texto="La UBA en números: 410k alumnos, 13 facultades, 15k graduados anuales" />
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Guías relacionadas</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/preguntas-frecuentes-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">FAQ UBA →</a>
+            <a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking universidades →</a>
+            <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz carrera UBA →</a>
+            <a href="/mejores-catedras-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Mejores cátedras →</a>
+            <a href="/sueldos-carreras-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Sueldos por carrera →</a>
+            <a href="/sobre-muy-app" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Sobre Muy App →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

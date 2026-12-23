@@ -141,6 +141,14 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/uba-o-privada`, changefreq: "monthly", priority: 0.98 },
     { loc: `${SITE}/armador-horarios-uba`, changefreq: "monthly", priority: 0.98 },
     { loc: `${SITE}/mi-historia-uba`, changefreq: "weekly", priority: 0.9 },
+    { loc: `${SITE}/costo-total-privada`, changefreq: "monthly", priority: 0.95 },
+    { loc: `${SITE}/cv-estudiante-uba`, changefreq: "monthly", priority: 0.95 },
+    { loc: `${SITE}/preguntas-frecuentes-uba`, changefreq: "monthly", priority: 0.95 },
+    { loc: `${SITE}/stats-uba`, changefreq: "monthly", priority: 0.9 },
+    // Guías longform (pillar content)
+    { loc: `${SITE}/guia-medicina-uba-completa`, changefreq: "monthly", priority: 0.95 },
+    { loc: `${SITE}/guia-arquitectura-uba-completa`, changefreq: "monthly", priority: 0.95 },
+    { loc: `${SITE}/guia-ingenieria-sistemas-uba-completa`, changefreq: "monthly", priority: 0.95 },
   ];
 
   // Landings por universidad (Argentina + LatAm)

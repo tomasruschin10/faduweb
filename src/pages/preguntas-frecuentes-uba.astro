@@ -1,0 +1,93 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ShareButtons from "@/components/shared/ShareButtons.astro";
+import BreadcrumbSchema from "@/components/shared/BreadcrumbSchema.astro";
+import { FAQ_UBA } from "@/data/faq-uba";
+
+const canonicalUrl = "https://muyapp.com/preguntas-frecuentes-uba";
+
+// Schema FAQPage con todas las preguntas (aplanadas)
+const todas = FAQ_UBA.flatMap((s) => s.items);
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": todas.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a },
+  })),
+};
+---
+
+<Layout
+  title="Preguntas frecuentes UBA 2027: todo lo que necesitás saber"
+  description={`${todas.length}+ preguntas y respuestas sobre la UBA: ingreso, CBC, cursada, finales, becas, equivalencias, carreras y más.`}
+  url={canonicalUrl}
+  image="https://muyapp.com/og/pagina/Preguntas-frecuentes-UBA.svg"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+  <BreadcrumbSchema items={[
+    { name: "Muy App", url: "https://muyapp.com/" },
+    { name: "Preguntas frecuentes UBA", url: canonicalUrl },
+  ]} />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-12 md:py-16">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Preguntas frecuentes UBA</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">Todo lo que no sabías sobre la UBA en {todas.length} preguntas. Ingreso, CBC, finales, becas, equivalencias, carreras. Agrupadas por tema.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-10">
+      <div class="mx-auto max-w-4xl px-6">
+        <!-- Índice -->
+        <div class="rounded-2xl bg-neutral-50 border border-neutral-200 p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Saltá a una sección</h2>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {FAQ_UBA.map((s) => (
+              <a href={`#${s.id}`} class="rounded-full border border-neutral-300 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 hover:border-[#EB5E29] hover:text-[#EB5E29]">{s.titulo}</a>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-8 space-y-10">
+          {FAQ_UBA.map((s) => (
+            <section id={s.id}>
+              <h2 class="text-2xl font-bold text-neutral-900">{s.titulo}</h2>
+              <p class="mt-1 text-sm text-neutral-600">{s.descripcion}</p>
+              <div class="mt-4 space-y-2">
+                {s.items.map((it) => (
+                  <details class="group rounded-xl border border-neutral-200 bg-white p-4 hover:border-neutral-300">
+                    <summary class="flex items-start justify-between gap-3 cursor-pointer list-none">
+                      <span class="font-semibold text-neutral-900">{it.q}</span>
+                      <span class="shrink-0 w-6 h-6 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-500 group-open:bg-[#EB5E29] group-open:text-white transition">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-neutral-700 whitespace-pre-wrap">{it.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <div class="mt-10 flex items-center gap-3">
+          <ShareButtons titulo="Preguntas frecuentes UBA" texto="Todo lo que no sabías sobre la UBA en 30+ preguntas" />
+        </div>
+
+        <div class="mt-12 border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Guías y herramientas relacionadas</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/como-anotarse-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo anotarse UBA →</a>
+            <a href="/cbc" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Guía del CBC →</a>
+            <a href="/final-libre-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Final libre →</a>
+            <a href="/calculadora-promedio-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Calculadora promedio →</a>
+            <a href="/armador-horarios-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Armador de horarios →</a>
+            <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz: ¿qué carrera? →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
