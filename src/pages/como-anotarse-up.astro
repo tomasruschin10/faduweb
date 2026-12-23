@@ -1,0 +1,21 @@
+---
+import Layout from "@/layouts/Layout.astro";
+const canonicalUrl = "https://muyapp.com/como-anotarse-up";
+const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"¿Tiene examen de ingreso UP?","acceptedAnswer":{"@type":"Answer","text":"No tiene examen eliminatorio. Hay entrevista y curso de ingreso introductorio, pero no es selectivo en la mayoría de las carreras."}},
+  {"@type":"Question","name":"¿Cuánto sale UP 2027?","acceptedAnswer":{"@type":"Answer","text":"El arancel mensual está entre $500.000 y $700.000 ARS según carrera (aprox. 2027), más matrícula anual. Consultá siempre valores actualizados en palermo.edu."}},
+  {"@type":"Question","name":"¿Hay becas en UP?","acceptedAnswer":{"@type":"Answer","text":"Sí. UP tiene becas académicas, deportivas y por mérito. Se solicitan al momento de inscribirse."}}
+]};
+---
+<Layout title="Cómo anotarse en UP (Universidad de Palermo) 2027" description="Inscripción UP 2027: pasos, costos, carreras, becas y qué esperar del proceso de ingreso." url={canonicalUrl}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16"><div class="mx-auto max-w-4xl px-6"><h1 class="text-4xl font-bold text-neutral-900 md:text-5xl">Cómo anotarse en UP 2027</h1><p class="mt-5 text-lg text-neutral-700">UP tiene 100+ carreras de grado y posgrado. El ingreso es simple: no hay examen eliminatorio en la mayoría.</p></div></section>
+    <section class="bg-white py-14"><div class="mx-auto max-w-4xl px-6 space-y-8">
+      <div><h2 class="text-2xl font-bold text-neutral-900">Pasos de inscripción</h2><ol class="mt-4 space-y-3 list-decimal pl-5 text-neutral-700"><li><strong>Preinscripción online</strong> en palermo.edu: elegís carrera y turno.</li><li><strong>Entrevista</strong>: breve, con orientación vocacional. No eliminatoria.</li><li><strong>Documentación</strong>: DNI, título secundario (o constancia), 2 fotos 4x4, analítico parcial si aún estás terminando.</li><li><strong>Pago de matrícula</strong>: fija el inicio en febrero o agosto (dos cohortes al año).</li><li><strong>Curso de ingreso</strong>: dura unas semanas, nivelatorio pero no eliminatorio.</li></ol></div>
+      <div><h2 class="text-2xl font-bold text-neutral-900">Carreras destacadas</h2><p class="mt-3 text-neutral-700">UP es especialmente fuerte en Diseño (Gráfico, Industrial, Indumentaria), Publicidad, Arquitectura, Psicología y Administración. También Ingeniería en Sistemas y carreras de salud.</p></div>
+      <div class="rounded-xl bg-neutral-50 border border-neutral-200 p-5"><h2 class="text-xl font-bold text-neutral-900">Costo estimado 2027</h2><p class="mt-2 text-neutral-700">Matrícula + 10 cuotas mensuales. Valor por mes: $500.000-$700.000 ARS (verificá en palermo.edu valores actualizados).</p></div>
+      <div class="border-t border-neutral-200 pt-8"><h3 class="text-lg font-bold text-neutral-900">Más sobre UP</h3><div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><a href="/universidad/up" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UP en Muy App →</a><a href="/mejores-carreras-up" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Mejores carreras UP →</a><a href="/up-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UP vs UADE →</a></div></div>
+    </div></section>
+  </main>
+</Layout>

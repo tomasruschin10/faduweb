@@ -1,0 +1,60 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/como-anotarse-unlp";
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Cuándo abre la inscripción en UNLP?", "acceptedAnswer": { "@type": "Answer", "text": "La preinscripción al CCU (Curso de Compatibilización Universitaria) suele abrir entre octubre y noviembre del año previo. Fechas exactas en unlp.edu.ar." } },
+    { "@type": "Question", "name": "¿UNLP es gratuita?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Todas las carreras de grado de la UNLP son gratuitas para argentinos y extranjeros con residencia." } },
+    { "@type": "Question", "name": "¿Qué es el CCU en UNLP?", "acceptedAnswer": { "@type": "Answer", "text": "El Curso de Compatibilización Universitaria es el ingreso. Es nivelatorio, no eliminatorio en la mayoría de las carreras (varía por facultad)." } }
+  ],
+};
+---
+
+<Layout
+  title="Cómo anotarse en la UNLP 2027: pasos y fechas"
+  description="Inscripción UNLP 2027: cuándo abre, qué documentación necesitás, qué es el CCU y cómo elegir carrera. Guía paso a paso."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <h1 class="text-4xl font-bold text-neutral-900 md:text-5xl">Cómo anotarse en la UNLP 2027</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">La Universidad Nacional de La Plata tiene 17 facultades y 100+ carreras. Te explicamos cómo hacer la preinscripción paso a paso.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-14">
+      <div class="mx-auto max-w-4xl px-6 space-y-10">
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-900">Pasos para inscribirse</h2>
+          <ol class="mt-4 space-y-4 list-decimal pl-5">
+            <li class="text-neutral-700"><strong>Preinscripción online</strong>: ingresás a preinscripcion.unlp.edu.ar entre octubre y diciembre del año previo. Elegís carrera y facultad.</li>
+            <li class="text-neutral-700"><strong>Entrega de documentación</strong>: DNI, partida de nacimiento, título secundario (o constancia en trámite si lo estás por terminar), 2 fotos 4x4.</li>
+            <li class="text-neutral-700"><strong>CCU (Curso de Compatibilización)</strong>: dura 6 semanas en febrero/marzo. Nivelatorio en matemáticas, lectoescritura y materias específicas según facultad.</li>
+            <li class="text-neutral-700"><strong>Inicio de cursada</strong>: marzo/abril. Según facultad, el CCU puede ser eliminatorio (ej. Medicina) o nivelatorio sin eliminación (la mayoría).</li>
+          </ol>
+        </div>
+
+        <div class="rounded-2xl bg-neutral-50 p-6 border border-neutral-200">
+          <h2 class="text-2xl font-bold text-neutral-900">17 facultades de UNLP</h2>
+          <p class="mt-2 text-neutral-700">Arquitectura y Urbanismo, Bellas Artes, Ciencias Agrarias y Forestales, Ciencias Astronómicas y Geofísicas, Ciencias Económicas, Ciencias Exactas, Ciencias Jurídicas y Sociales, Ciencias Médicas, Ciencias Naturales y Museo, Ciencias Veterinarias, Humanidades y Ciencias de la Educación, Informática, Ingeniería, Odontología, Periodismo y Comunicación Social, Psicología, Trabajo Social.</p>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">También te puede interesar</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/universidad/unlp" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UNLP en Muy App →</a>
+            <a href="/mejores-carreras-unlp" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Mejores carreras UNLP →</a>
+            <a href="/como-anotarse-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Inscripción UBA →</a>
+            <a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking 2027 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -85,6 +85,24 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/ingenieria-sistemas-utn`, changefreq: "monthly", priority: 0.9 },
     { loc: `${SITE}/ingreso-utn`, changefreq: "monthly", priority: 0.85 },
     { loc: `${SITE}/finales-utn`, changefreq: "monthly", priority: 0.75 },
+    // UNLP
+    { loc: `${SITE}/como-anotarse-unlp`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/mejores-carreras-unlp`, changefreq: "monthly", priority: 0.85 },
+    { loc: `${SITE}/sedes-unlp`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/medicina-unlp`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/ingreso-unlp`, changefreq: "monthly", priority: 0.85 },
+    { loc: `${SITE}/finales-unlp`, changefreq: "monthly", priority: 0.75 },
+    // UP
+    { loc: `${SITE}/como-anotarse-up`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/mejores-carreras-up`, changefreq: "monthly", priority: 0.85 },
+    { loc: `${SITE}/sedes-up`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/diseno-grafico-up`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/ingreso-up`, changefreq: "monthly", priority: 0.85 },
+    { loc: `${SITE}/finales-up`, changefreq: "monthly", priority: 0.75 },
+    // Hubs y comparadores nuevos
+    { loc: `${SITE}/up-vs-uca`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/estudiar-arquitectura-argentina`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/estudiar-contador-publico-argentina`, changefreq: "monthly", priority: 0.9 },
   ];
 
   // Landings por universidad (Argentina + LatAm)

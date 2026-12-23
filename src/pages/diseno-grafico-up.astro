@@ -1,0 +1,21 @@
+---
+import Layout from "@/layouts/Layout.astro";
+const canonicalUrl = "https://muyapp.com/diseno-grafico-up";
+const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"¿Cuánto dura Diseño Gráfico en UP?","acceptedAnswer":{"@type":"Answer","text":"La carrera dura 4 años (8 cuatrimestres) y entrega título de Licenciado en Diseño Gráfico."}},
+  {"@type":"Question","name":"¿Qué software se enseña?","acceptedAnswer":{"@type":"Answer","text":"Adobe (Illustrator, Photoshop, InDesign, After Effects, Premiere), Figma, herramientas de IA como Midjourney y DALL-E, y software 3D introductorio."}},
+  {"@type":"Question","name":"¿UP o FADU para Diseño Gráfico?","acceptedAnswer":{"@type":"Answer","text":"FADU es más teórica y proyectual (y gratis). UP es más intensiva, con taller más fuerte y vinculación directa con el mundo laboral. Si querés algo rápido y práctico, UP; si querés lo más tradicional y profundo, FADU."}}
+]};
+---
+<Layout title="Diseño Gráfico en UP: plan, software, salida laboral" description="Licenciatura en Diseño Gráfico en Universidad de Palermo: 4 años, taller intensivo, software estándar de la industria y bolsa de trabajo." url={canonicalUrl}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16"><div class="mx-auto max-w-4xl px-6"><h1 class="text-4xl font-bold text-neutral-900 md:text-5xl">Diseño Gráfico en UP</h1><p class="mt-5 text-lg text-neutral-700">Una de las carreras insignia de UP. Taller intensivo, equipamiento profesional y vinculación directa con el mercado.</p></div></section>
+    <section class="bg-white py-14"><div class="mx-auto max-w-4xl px-6 space-y-8">
+      <div><h2 class="text-2xl font-bold text-neutral-900">Datos clave</h2><ul class="mt-4 space-y-2 text-neutral-700"><li>• Duración: 4 años (8 cuatrimestres)</li><li>• Título: Licenciado/a en Diseño Gráfico</li><li>• Facultad: Diseño y Comunicación</li><li>• Modalidad: presencial (hay opciones a distancia para materias teóricas)</li><li>• Costo: $500.000-$700.000 ARS/mes aprox (verificá en palermo.edu)</li></ul></div>
+      <div><h2 class="text-2xl font-bold text-neutral-900">Qué vas a aprender</h2><p class="mt-3 text-neutral-700">Fundamentos del lenguaje visual, tipografía, color, composición, identidad de marca, editorial, UI/UX, diseño digital, motion graphics, dirección de arte, estrategia visual. Software estándar (Adobe + Figma) + herramientas de IA.</p></div>
+      <div><h2 class="text-2xl font-bold text-neutral-900">Salida laboral</h2><p class="mt-3 text-neutral-700">Diseñador junior en estudio ($600.000-$1.000.000 ARS); dirección de arte ($1.500.000+); freelance con cartera propia (ingresos variables, con exterior en dólares $1.500-$4.000 USD/mes). Perfiles en demanda: UI/UX, motion, branding, 3D.</p></div>
+      <div class="border-t border-neutral-200 pt-8"><h3 class="text-lg font-bold text-neutral-900">Relacionado</h3><div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><a href="/estudiar-diseno-grafico-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Diseño Gráfico en Argentina →</a><a href="/universidad/up" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UP en Muy App →</a><a href="/mejores-carreras-up" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Mejores carreras UP →</a></div></div>
+    </div></section>
+  </main>
+</Layout>
