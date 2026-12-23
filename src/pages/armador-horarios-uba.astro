@@ -1,5 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import ShareButtons from "@/components/shared/ShareButtons.astro";
 
 const canonicalUrl = "https://muyapp.com/armador-horarios-uba";
 
@@ -74,9 +75,10 @@ const faqSchema = {
         </div>
 
         <div class="mt-6 flex flex-wrap items-center gap-3">
-          <button type="button" id="btn-share" class="rounded-lg border border-[#EB5E29] text-[#EB5E29] text-sm font-semibold px-4 py-2 hover:bg-orange-50">Compartir por WhatsApp</button>
+          <button type="button" id="btn-share" class="rounded-lg border border-[#EB5E29] text-[#EB5E29] text-sm font-semibold px-4 py-2 hover:bg-orange-50">Compartir mi horario</button>
           <button type="button" id="btn-print" class="rounded-lg border border-neutral-300 text-neutral-700 text-sm font-semibold px-4 py-2 hover:bg-neutral-50">Imprimir / PDF</button>
-          <span class="text-xs text-neutral-500 ml-auto">Tu horario se guarda automáticamente en tu navegador.</span>
+          <ShareButtons titulo="Armador de horarios UBA" texto="Armá tu cronograma semanal con detección de superposiciones" />
+          <span class="text-xs text-neutral-500 ml-auto">Se guarda automáticamente.</span>
         </div>
       </div>
     </section>

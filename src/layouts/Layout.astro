@@ -12,6 +12,7 @@ import FacultyInitializer from '@/components/FacultyInitializer';
 import ContentLoader from '@/components/shared/ContentLoader';
 import GoogleAnalytics from '@/components/shared/GoogleAnalytics.astro';
 import SmartAppBanner from '@/components/shared/SmartAppBanner.astro';
+import NewsletterPopup from '@/components/shared/NewsletterPopup.astro';
 
 interface Props {
     title: string;
@@ -31,6 +32,11 @@ const { title, description, url, image, hideCreateOpinionBtn = false } = Astro.p
         <meta name="viewport" content="width=device-width" />
         <link rel="icon" type="image/png" href="/new-logo.png" />
         <link rel="apple-touch-icon" href="/new-logo.png" />
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="application-name" content="Muy App" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="Muy App" />
         <link rel="alternate" type="application/rss+xml" title="Muy App — Blog UBA" href="https://muyapp.com/feed.xml" />
         <!-- Performance: preconnect a dominios críticos para acelerar LCP -->
         <link rel="preconnect" href="https://api.muyapp.com" crossorigin />
@@ -126,6 +132,7 @@ const { title, description, url, image, hideCreateOpinionBtn = false } = Astro.p
         </ContentLoader>
         <SiteMapFooter />
         <SmartAppBanner />
+        <NewsletterPopup />
         <script is:inline>
           // Service Worker: cache first para assets estáticos. Mejora LCP en visitas repetidas.
           if ('serviceWorker' in navigator) {

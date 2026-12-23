@@ -1,5 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import ShareButtons from "@/components/shared/ShareButtons.astro";
 
 const canonicalUrl = "https://muyapp.com/calculadora-promedio-uba";
 
@@ -62,8 +63,11 @@ const faqSchema = {
             </div>
           </div>
 
-          <div class="mt-5 flex items-center justify-between gap-3">
-            <button type="button" id="btn-share" class="rounded-lg border border-[#EB5E29] text-[#EB5E29] text-sm font-semibold px-4 py-2 hover:bg-orange-50">Compartir por WhatsApp</button>
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button type="button" id="btn-share" class="rounded-lg border border-[#EB5E29] text-[#EB5E29] text-sm font-semibold px-4 py-2 hover:bg-orange-50">Compartir mi promedio</button>
+              <ShareButtons titulo="Calculadora de promedio UBA" texto="Calculá tu promedio con y sin aplazos, y qué nota necesitás para subir" />
+            </div>
             <button type="button" id="btn-clear" class="text-sm text-neutral-500 hover:text-neutral-900">Limpiar todo</button>
           </div>
         </div>

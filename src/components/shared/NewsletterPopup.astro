@@ -1,0 +1,98 @@
+---
+/**
+ * Popup de newsletter no agresivo.
+ * - Aparece a los 30s de scroll o 60s de permanencia.
+ * - 1 vez cada 30 días por navegador.
+ * - Dismisseable con X o ESC.
+ * - Captura al endpoint /api/newsletter (puente al backend).
+ */
+---
+
+<div id="nl-popup" class="hidden fixed bottom-4 right-4 z-40 w-[calc(100%-2rem)] sm:w-96 rounded-2xl bg-white shadow-2xl border border-neutral-200" style="transition: transform 0.3s ease, opacity 0.3s ease;">
+  <button type="button" id="nl-close" aria-label="Cerrar" class="absolute top-2 right-2 w-8 h-8 flex items-center justify-center text-neutral-400 hover:text-neutral-900 text-xl">×</button>
+  <div class="p-5">
+    <div class="flex items-center gap-3">
+      <div class="shrink-0 w-10 h-10 rounded-xl bg-[#EB5E29] flex items-center justify-center text-white font-bold">M</div>
+      <div>
+        <div class="font-bold text-neutral-900">Suscribite a Muy</div>
+        <div class="text-xs text-neutral-500">Sin spam. Cuando lanzamos algo nuevo.</div>
+      </div>
+    </div>
+    <form id="nl-form" class="mt-4 flex gap-2">
+      <input id="nl-email" name="email" type="email" required placeholder="tu@mail.com" class="flex-1 rounded-lg border border-neutral-300 px-3 py-2 text-sm" />
+      <button type="submit" class="shrink-0 rounded-lg bg-[#EB5E29] text-white text-sm font-semibold px-4 py-2 hover:bg-[#D85A30]">Sumarme</button>
+    </form>
+    <p id="nl-msg" class="mt-2 text-xs hidden"></p>
+    <p class="mt-3 text-[11px] text-neutral-400">Te vamos a avisar cuando abramos Muy para otras universidades y cuando saquemos herramientas nuevas.</p>
+  </div>
+</div>
+
+<script is:inline>
+  (function() {
+    try {
+      const closed = localStorage.getItem('nl-closed-at');
+      const subscribed = localStorage.getItem('nl-subscribed');
+      if (subscribed) return;
+      if (closed && (Date.now() - parseInt(closed, 10)) < 30 * 24 * 3600 * 1000) return;
+      // No mostrar en WebView de la app
+      if (/MuyApp|FaduApp/i.test(navigator.userAgent || '')) return;
+
+      const el = document.getElementById('nl-popup');
+      if (!el) return;
+
+      let shown = false;
+      function show() {
+        if (shown) return;
+        shown = true;
+        el.classList.remove('hidden');
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        requestAnimationFrame(() => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        });
+      }
+      function hide(remember) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        setTimeout(() => { el.classList.add('hidden'); }, 300);
+        if (remember) { try { localStorage.setItem('nl-closed-at', Date.now().toString()); } catch {} }
+      }
+
+      // Triggers: scroll > 70% o 60s
+      let scrolled70 = false;
+      window.addEventListener('scroll', () => {
+        if (scrolled70) return;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = h > 0 ? window.scrollY / h : 0;
+        if (pct > 0.7) { scrolled70 = true; show(); }
+      }, { passive: true });
+      setTimeout(show, 60000);
+
+      document.getElementById('nl-close').addEventListener('click', () => hide(true));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !el.classList.contains('hidden')) hide(true); });
+
+      document.getElementById('nl-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('nl-email').value.trim();
+        const msg = document.getElementById('nl-msg');
+        msg.classList.remove('hidden');
+        msg.className = 'mt-2 text-xs text-neutral-600';
+        msg.textContent = 'Guardando...';
+        try {
+          const r = await fetch('/api/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, source: 'popup', path: location.pathname }) });
+          if (r.ok) {
+            msg.className = 'mt-2 text-xs text-emerald-700 font-medium';
+            msg.textContent = '¡Listo! Te sumamos a la lista.';
+            try { localStorage.setItem('nl-subscribed', '1'); } catch {}
+            if (typeof gtag === 'function') gtag('event', 'newsletter_signup', { source: 'popup' });
+            setTimeout(() => hide(false), 2000);
+          } else { throw new Error('backend'); }
+        } catch (err) {
+          msg.className = 'mt-2 text-xs text-amber-700';
+          msg.textContent = 'No se pudo guardar. Intentá de nuevo.';
+        }
+      });
+    } catch (e) {}
+  })();
+</script>

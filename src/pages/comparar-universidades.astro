@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import { UNIVERSIDADES } from "@/data/universidades";
 import UniLogo from "@/components/shared/UniLogo.astro";
+import ShareButtons from "@/components/shared/ShareButtons.astro";
 
 const canonicalUrl = "https://muyapp.com/comparar-universidades";
 
@@ -49,9 +50,12 @@ const ordenadas = [...UNIVERSIDADES].sort((a, b) => {
 
         <div id="tabla-wrap" class="mt-8"></div>
 
-        <div class="mt-8 flex items-center justify-between gap-3">
-          <button type="button" id="btn-share" class="rounded-lg border border-[#EB5E29] text-[#EB5E29] text-sm font-semibold px-4 py-2 hover:bg-orange-50">Compartir por WhatsApp</button>
-          <a href="/universidades" class="text-sm text-neutral-500 hover:text-neutral-900">Ver todas las universidades →</a>
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button type="button" id="btn-share" class="rounded-lg border border-[#EB5E29] text-[#EB5E29] text-sm font-semibold px-4 py-2 hover:bg-orange-50">Compartir esta comparación</button>
+            <ShareButtons titulo="Comparar universidades" texto="Elegí 2 unis y mirá la comparación completa lado a lado" />
+          </div>
+          <a href="/universidades" class="text-sm text-neutral-500 hover:text-neutral-900">Ver todas →</a>
         </div>
       </div>
     </section>

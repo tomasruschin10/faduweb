@@ -1,0 +1,38 @@
+{
+  "name": "Muy App — UBA",
+  "short_name": "Muy App",
+  "description": "Opiniones de cátedras, correlativas, materias y comunidad para estudiantes de la UBA.",
+  "lang": "es-AR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#EB5E29",
+  "icons": [
+    { "src": "/new-logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/new-logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/new-logo.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "categories": ["education", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Calculadora de promedio",
+      "short_name": "Promedio",
+      "url": "/calculadora-promedio-uba",
+      "icons": [{ "src": "/new-logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Armador de horarios",
+      "short_name": "Horarios",
+      "url": "/armador-horarios-uba",
+      "icons": [{ "src": "/new-logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Comparar universidades",
+      "short_name": "Comparar",
+      "url": "/comparar-universidades",
+      "icons": [{ "src": "/new-logo.png", "sizes": "192x192" }]
+    }
+  ]
+}

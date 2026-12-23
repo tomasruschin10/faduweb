@@ -1,0 +1,14 @@
+---
+import PanelLayout from "@/layouts/PanelLayout.astro";
+import HistoriasView from "@/components/panel/HistoriasView";
+---
+
+<PanelLayout title="Historias — Muy App">
+  <div class="mx-auto max-w-4xl px-4 py-8">
+    <h1 class="text-2xl font-bold text-neutral-900 mb-1">Historias de la UBA</h1>
+    <p class="text-sm text-neutral-500 mb-6">
+      Historias que mandaron estudiantes y graduados. Las que publiques aparecen en /mi-historia-uba.
+    </p>
+    <HistoriasView client:load />
+  </div>
+</PanelLayout>
