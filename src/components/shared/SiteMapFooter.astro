@@ -1,8 +1,8 @@
 ---
 /**
- * Mapa del sitio en el footer: facultades + materias más consultadas.
- * Sirve para que Google llegue a todas las páginas importantes desde
- * cualquier página del sitio (links internos).
+ * Mapa del sitio compacto: secciones colapsables en mobile, columnas en desktop.
+ * No es un dump de links — está curado: solo los enlaces de más valor.
+ * Las secciones secundarias se abren con un <details> para no saturar la vista.
  */
 import { FACULTY_SLUGS, slugify } from "@/lib/faculty-slug";
 import { fetchAllSubjects } from "@/lib/ssr-api";
@@ -20,7 +20,7 @@ try {
       seen.add(k);
       return true;
     })
-    .slice(0, 24)
+    .slice(0, 12)
     .map((s) => ({ id: s.id, name: s.name }));
 } catch {
   topSubjects = [];
@@ -28,168 +28,134 @@ try {
 ---
 
 <section class="border-t border-neutral-200 bg-neutral-50 mt-12">
-  <div class="mx-auto max-w-6xl px-6 py-10 grid gap-10 md:grid-cols-[1fr_2fr_1fr]">
-    <div>
-      <h2 class="text-sm font-semibold text-neutral-900">Facultades</h2>
-      <ul class="mt-3 space-y-1.5 text-sm text-neutral-600">
-        {FACULTY_SLUGS.map((f) => (
-          <li><a href={`/facultad/${f.slug}`} class="hover:text-[#EB5E29]">{f.shortName}</a></li>
-        ))}
-      </ul>
+  <div class="mx-auto max-w-6xl px-6 py-10">
+    <!-- Columnas principales: curadas, siempre visibles -->
+    <div class="grid gap-8 md:grid-cols-4">
+
+      <!-- Herramientas (lo más valioso) -->
+      <div>
+        <h2 class="text-xs font-semibold text-neutral-500 uppercase tracking-wider">Herramientas</h2>
+        <ul class="mt-3 space-y-1.5 text-sm text-neutral-700">
+          <li><a href="/calculadora-promedio-uba" class="hover:text-[#EB5E29]">Calculadora de promedio</a></li>
+          <li><a href="/armador-horarios-uba" class="hover:text-[#EB5E29]">Armador de horarios</a></li>
+          <li><a href="/comparar-universidades" class="hover:text-[#EB5E29]">Comparar universidades</a></li>
+          <li><a href="/uba-o-privada" class="hover:text-[#EB5E29]">¿UBA o privada?</a></li>
+          <li><a href="/que-carrera-uba" class="hover:text-[#EB5E29]">Quiz carrera UBA</a></li>
+          <li><a href="/cv-estudiante-uba" class="hover:text-[#EB5E29]">Generador de CV</a></li>
+          <li><a href="/costo-total-privada" class="hover:text-[#EB5E29]">Costo de privada</a></li>
+          <li><a href="/sueldos-carreras-argentina" class="hover:text-[#EB5E29]">Sueldos por carrera</a></li>
+        </ul>
+      </div>
+
+      <!-- UBA -->
+      <div>
+        <h2 class="text-xs font-semibold text-neutral-500 uppercase tracking-wider">UBA</h2>
+        <ul class="mt-3 space-y-1.5 text-sm text-neutral-700">
+          <li><a href="/como-anotarse-uba" class="hover:text-[#EB5E29]">Cómo anotarse</a></li>
+          <li><a href="/cbc" class="hover:text-[#EB5E29]">Guía del CBC</a></li>
+          <li><a href="/preguntas-frecuentes-uba" class="hover:text-[#EB5E29]">FAQ UBA</a></li>
+          <li><a href="/stats-uba" class="hover:text-[#EB5E29]">La UBA en números</a></li>
+          <li><a href="/mejores-catedras-uba" class="hover:text-[#EB5E29]">Mejores cátedras</a></li>
+          <li><a href="/plan-de-estudios" class="hover:text-[#EB5E29]">Planes de estudio</a></li>
+          <li><a href="/facultades" class="hover:text-[#EB5E29]">Todas las facultades</a></li>
+        </ul>
+      </div>
+
+      <!-- Universidades -->
+      <div>
+        <h2 class="text-xs font-semibold text-neutral-500 uppercase tracking-wider">Universidades</h2>
+        <ul class="mt-3 space-y-1.5 text-sm text-neutral-700">
+          <li><a href="/universidades" class="hover:text-[#EB5E29]">Todas las universidades</a></li>
+          <li><a href="/ranking-universidades-argentina-2027" class="hover:text-[#EB5E29]">Ranking 2027</a></li>
+          <li><a href="/universidad/uba" class="hover:text-[#EB5E29]">UBA</a></li>
+          <li><a href="/universidad/utn" class="hover:text-[#EB5E29]">UTN</a></li>
+          <li><a href="/universidad/unlp" class="hover:text-[#EB5E29]">UNLP</a></li>
+          <li><a href="/universidad/unc" class="hover:text-[#EB5E29]">UNC</a></li>
+          <li><a href="/universidad/up" class="hover:text-[#EB5E29]">UP</a></li>
+          <li><a href="/universidad/uade" class="hover:text-[#EB5E29]">UADE</a></li>
+        </ul>
+      </div>
+
+      <!-- Muy App -->
+      <div>
+        <h2 class="text-xs font-semibold text-neutral-500 uppercase tracking-wider">Muy App</h2>
+        <ul class="mt-3 space-y-1.5 text-sm text-neutral-700">
+          <li><a href="/sobre-muy-app" class="hover:text-[#EB5E29]">Qué es Muy</a></li>
+          <li><a href="/ofertas" class="hover:text-[#EB5E29]">Ofertas laborales</a></li>
+          <li><a href="/descuentos" class="hover:text-[#EB5E29]">Descuentos</a></li>
+          <li><a href="/blog" class="hover:text-[#EB5E29]">Blog</a></li>
+          <li><a href="/mi-historia-uba" class="hover:text-[#EB5E29]">Historias UBA</a></li>
+          <li><a href="/download" class="hover:text-[#EB5E29]">Bajar la app</a></li>
+          <li><a href="/publicita" class="hover:text-[#EB5E29]">Publicitá en Muy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Más secciones en acordeones para no saturar -->
+    <div class="mt-8 border-t border-neutral-200 pt-6 grid gap-3 md:grid-cols-3">
+      <details class="group">
+        <summary class="cursor-pointer list-none flex items-center justify-between text-sm font-medium text-neutral-700 hover:text-[#EB5E29]">
+          <span>Guías por carrera</span>
+          <span class="text-neutral-400 group-open:rotate-45 transition">+</span>
+        </summary>
+        <ul class="mt-3 space-y-1 text-sm text-neutral-600 pl-1">
+          <li><a href="/estudiar-medicina-argentina" class="hover:text-[#EB5E29]">Medicina</a></li>
+          <li><a href="/estudiar-ingenieria-informatica-argentina" class="hover:text-[#EB5E29]">Ing. informática</a></li>
+          <li><a href="/estudiar-arquitectura-argentina" class="hover:text-[#EB5E29]">Arquitectura</a></li>
+          <li><a href="/estudiar-abogacia-argentina" class="hover:text-[#EB5E29]">Abogacía</a></li>
+          <li><a href="/estudiar-psicologia-argentina" class="hover:text-[#EB5E29]">Psicología</a></li>
+          <li><a href="/estudiar-contador-publico-argentina" class="hover:text-[#EB5E29]">Contador</a></li>
+          <li><a href="/estudiar-enfermeria-argentina" class="hover:text-[#EB5E29]">Enfermería</a></li>
+          <li><a href="/estudiar-nutricion-argentina" class="hover:text-[#EB5E29]">Nutrición</a></li>
+          <li><a href="/estudiar-marketing-argentina" class="hover:text-[#EB5E29]">Marketing</a></li>
+          <li><a href="/estudiar-diseno-grafico-argentina" class="hover:text-[#EB5E29]">Diseño gráfico</a></li>
+          <li><a href="/estudiar-veterinaria-argentina" class="hover:text-[#EB5E29]">Veterinaria</a></li>
+        </ul>
+      </details>
+
+      <details class="group">
+        <summary class="cursor-pointer list-none flex items-center justify-between text-sm font-medium text-neutral-700 hover:text-[#EB5E29]">
+          <span>Comparadores</span>
+          <span class="text-neutral-400 group-open:rotate-45 transition">+</span>
+        </summary>
+        <ul class="mt-3 space-y-1 text-sm text-neutral-600 pl-1">
+          <li><a href="/uba-vs-utn" class="hover:text-[#EB5E29]">UBA vs UTN</a></li>
+          <li><a href="/uba-vs-uca" class="hover:text-[#EB5E29]">UBA vs UCA</a></li>
+          <li><a href="/uba-vs-uade" class="hover:text-[#EB5E29]">UBA vs UADE</a></li>
+          <li><a href="/uba-vs-up" class="hover:text-[#EB5E29]">UBA vs UP</a></li>
+          <li><a href="/uba-vs-unlp" class="hover:text-[#EB5E29]">UBA vs UNLP</a></li>
+          <li><a href="/up-vs-uade" class="hover:text-[#EB5E29]">UP vs UADE</a></li>
+          <li><a href="/uca-vs-uade" class="hover:text-[#EB5E29]">UCA vs UADE</a></li>
+          <li><a href="/austral-vs-ditella" class="hover:text-[#EB5E29]">Austral vs Di Tella</a></li>
+          <li><a href="/itba-vs-ingenieria-uba" class="hover:text-[#EB5E29]">ITBA vs FIUBA</a></li>
+        </ul>
+      </details>
+
+      <details class="group">
+        <summary class="cursor-pointer list-none flex items-center justify-between text-sm font-medium text-neutral-700 hover:text-[#EB5E29]">
+          <span>Facultades UBA</span>
+          <span class="text-neutral-400 group-open:rotate-45 transition">+</span>
+        </summary>
+        <ul class="mt-3 space-y-1 text-sm text-neutral-600 pl-1">
+          {FACULTY_SLUGS.map((f) => (
+            <li><a href={`/facultad/${f.slug}`} class="hover:text-[#EB5E29]">{f.shortName}</a></li>
+          ))}
+        </ul>
+      </details>
     </div>
 
     {topSubjects.length > 0 && (
-      <div>
-        <h2 class="text-sm font-semibold text-neutral-900">Materias más consultadas</h2>
-        <ul class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-neutral-600">
+      <details class="mt-4 group">
+        <summary class="cursor-pointer list-none flex items-center justify-between text-sm font-medium text-neutral-700 hover:text-[#EB5E29]">
+          <span>Materias más consultadas</span>
+          <span class="text-neutral-400 group-open:rotate-45 transition">+</span>
+        </summary>
+        <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-neutral-600">
           {topSubjects.map((s) => (
-            <li><a href={`/materia/${s.id}/${slugify(s.name)}`} class="hover:text-[#EB5E29]">Opiniones de {s.name}</a></li>
+            <a href={`/materia/${s.id}/${slugify(s.name)}`} class="hover:text-[#EB5E29]">{s.name}</a>
           ))}
-        </ul>
-      </div>
+        </div>
+      </details>
     )}
-
-    <div>
-      <h2 class="text-sm font-semibold text-neutral-900">Herramientas</h2>
-      <ul class="mt-3 space-y-1.5 text-sm text-neutral-600">
-        <li><a href="/calculadora-promedio-uba" class="hover:text-[#EB5E29]">Calculadora de promedio UBA</a></li>
-        <li><a href="/comparar-universidades" class="hover:text-[#EB5E29]">Comparar universidades</a></li>
-        <li><a href="/sueldos-carreras-argentina" class="hover:text-[#EB5E29]">Sueldos por carrera</a></li>
-        <li><a href="/uba-o-privada" class="hover:text-[#EB5E29]">Simulador: ¿UBA o privada?</a></li>
-        <li><a href="/armador-horarios-uba" class="hover:text-[#EB5E29]">Armador de horarios</a></li>
-        <li><a href="/mi-historia-uba" class="hover:text-[#EB5E29]">Historias de la UBA</a></li>
-        <li><a href="/que-carrera-uba" class="hover:text-[#EB5E29]">Quiz: ¿qué carrera UBA?</a></li>
-        <li><a href="/costo-total-privada" class="hover:text-[#EB5E29]">Calculadora costo privada</a></li>
-        <li><a href="/cv-estudiante-uba" class="hover:text-[#EB5E29]">Generador de CV</a></li>
-        <li><a href="/preguntas-frecuentes-uba" class="hover:text-[#EB5E29]">FAQ UBA</a></li>
-        <li><a href="/stats-uba" class="hover:text-[#EB5E29]">Stats UBA</a></li>
-      </ul>
-      <h2 class="mt-5 text-sm font-semibold text-neutral-900">Guías completas</h2>
-      <ul class="mt-3 space-y-1.5 text-sm text-neutral-600">
-        <li><a href="/guia-medicina-uba-completa" class="hover:text-[#EB5E29]">Medicina UBA · guía</a></li>
-        <li><a href="/guia-arquitectura-uba-completa" class="hover:text-[#EB5E29]">Arquitectura FADU · guía</a></li>
-        <li><a href="/guia-ingenieria-sistemas-uba-completa" class="hover:text-[#EB5E29]">Ing. Informática FIUBA · guía</a></li>
-      </ul>
-      <h2 class="mt-5 text-sm font-semibold text-neutral-900">Guías UBA</h2>
-      <ul class="mt-3 space-y-1.5 text-sm text-neutral-600">
-        <li><a href="/cbc" class="hover:text-[#EB5E29]">CBC UBA — guía completa</a></li>
-        <li><a href="/como-anotarse-uba" class="hover:text-[#EB5E29]">Cómo anotarse UBA</a></li>
-        <li><a href="/inscripcion-uba-2027" class="hover:text-[#EB5E29]">Inscripción 2027</a></li>
-        <li><a href="/siu-fadu" class="hover:text-[#EB5E29]">SIU-Guaraní FADU</a></li>
-        <li><a href="/final-libre-uba" class="hover:text-[#EB5E29]">Final libre UBA</a></li>
-        <li><a href="/recursar-materia-uba" class="hover:text-[#EB5E29]">Recursar materia UBA</a></li>
-        <li><a href="/materias-mas-dificiles-uba" class="hover:text-[#EB5E29]">Materias más difíciles UBA</a></li>
-        <li><a href="/convalidaciones-uba" class="hover:text-[#EB5E29]">Convalidaciones UBA</a></li>
-        <li><a href="/uba-es-gratis" class="hover:text-[#EB5E29]">¿La UBA es gratis?</a></li>
-        <li><a href="/como-estudiar-uba" class="hover:text-[#EB5E29]">Cómo estudiar en la UBA</a></li>
-        <li><a href="/que-carrera-uba" class="hover:text-[#EB5E29]">Quiz: ¿qué carrera UBA te conviene?</a></li>
-        <li><a href="/mejores-catedras-uba" class="hover:text-[#EB5E29]">Mejores cátedras UBA</a></li>
-        <li><a href="/jerga-uba" class="hover:text-[#EB5E29]">Diccionario y jerga UBA</a></li>
-        <li><a href="/sobre-muy-app" class="hover:text-[#EB5E29]">Qué es Muy App</a></li>
-        <li><a href="/carreras-cortas-uba" class="hover:text-[#EB5E29]">Carreras cortas UBA</a></li>
-        <li><a href="/carreras-nocturnas-uba" class="hover:text-[#EB5E29]">Carreras nocturnas UBA</a></li>
-        <li><a href="/beca-sarmiento-uba" class="hover:text-[#EB5E29]">Beca Sarmiento UBA</a></li>
-        <li><a href="/pasantias-uba" class="hover:text-[#EB5E29]">Pasantías UBA</a></li>
-      </ul>
-      <h2 class="mt-5 text-sm font-semibold text-neutral-900">Otras universidades</h2>
-      <ul class="mt-3 space-y-1.5 text-sm text-neutral-600">
-        <li><a href="/universidades" class="hover:text-[#EB5E29]">Ver todas las universidades</a></li>
-        <li><a href="/universidad/utn" class="hover:text-[#EB5E29]">UTN</a></li>
-        <li><a href="/universidad/unlp" class="hover:text-[#EB5E29]">UNLP</a></li>
-        <li><a href="/universidad/unc" class="hover:text-[#EB5E29]">UNC</a></li>
-        <li><a href="/universidad/up" class="hover:text-[#EB5E29]">Universidad de Palermo</a></li>
-        <li><a href="/universidad/uade" class="hover:text-[#EB5E29]">UADE</a></li>
-      </ul>
-      <h2 class="mt-5 text-sm font-semibold text-neutral-900">Comparadores y guías</h2>
-      <ul class="mt-3 space-y-1.5 text-sm text-neutral-600">
-        <li><a href="/ranking-universidades-argentina-2027" class="hover:text-[#EB5E29]">Ranking universidades 2027</a></li>
-        <li><a href="/uba-vs-utn" class="hover:text-[#EB5E29]">UBA vs UTN</a></li>
-        <li><a href="/uba-vs-uca" class="hover:text-[#EB5E29]">UBA vs UCA</a></li>
-        <li><a href="/uba-vs-uade" class="hover:text-[#EB5E29]">UBA vs UADE</a></li>
-        <li><a href="/uba-vs-up" class="hover:text-[#EB5E29]">UBA vs UP</a></li>
-        <li><a href="/uba-vs-unlp" class="hover:text-[#EB5E29]">UBA vs UNLP</a></li>
-        <li><a href="/itba-vs-ingenieria-uba" class="hover:text-[#EB5E29]">ITBA vs FIUBA</a></li>
-        <li><a href="/austral-vs-ditella" class="hover:text-[#EB5E29]">Austral vs Di Tella</a></li>
-        <li><a href="/up-vs-uca" class="hover:text-[#EB5E29]">UP vs UCA</a></li>
-        <li><a href="/up-vs-uade" class="hover:text-[#EB5E29]">UP vs UADE</a></li>
-        <li><a href="/estudiar-medicina-argentina" class="hover:text-[#EB5E29]">Estudiar Medicina</a></li>
-        <li><a href="/estudiar-ingenieria-informatica-argentina" class="hover:text-[#EB5E29]">Estudiar Ing. Informática</a></li>
-        <li><a href="/estudiar-arquitectura-argentina" class="hover:text-[#EB5E29]">Estudiar Arquitectura</a></li>
-        <li><a href="/estudiar-contador-publico-argentina" class="hover:text-[#EB5E29]">Estudiar Contador Público</a></li>
-        <li><a href="/estudiar-abogacia-argentina" class="hover:text-[#EB5E29]">Estudiar Abogacía</a></li>
-        <li><a href="/estudiar-psicologia-argentina" class="hover:text-[#EB5E29]">Estudiar Psicología</a></li>
-        <li><a href="/estudiar-diseno-grafico-argentina" class="hover:text-[#EB5E29]">Estudiar Diseño Gráfico</a></li>
-        <li><a href="/plan-de-estudios" class="hover:text-[#EB5E29]">Planes de estudio</a></li>
-        <li><a href="/rankings/catedras-mejor-y-peor-2027" class="hover:text-[#EB5E29]">Ranking de cátedras</a></li>
-        <li><a href="/facultades" class="hover:text-[#EB5E29]">Todas las facultades</a></li>
-        <li><a href="/blog" class="hover:text-[#EB5E29]">Blog</a></li>
-      </ul>
-      <h2 class="mt-5 text-sm font-semibold text-neutral-900">Guías UNLP</h2>
-      <ul class="mt-3 space-y-1.5 text-sm text-neutral-600">
-        <li><a href="/como-anotarse-unlp" class="hover:text-[#EB5E29]">Cómo anotarse UNLP</a></li>
-        <li><a href="/mejores-carreras-unlp" class="hover:text-[#EB5E29]">Mejores carreras UNLP</a></li>
-        <li><a href="/sedes-unlp" class="hover:text-[#EB5E29]">Sedes UNLP</a></li>
-        <li><a href="/ingreso-unlp" class="hover:text-[#EB5E29]">Ingreso a UNLP</a></li>
-        <li><a href="/medicina-unlp" class="hover:text-[#EB5E29]">Medicina UNLP</a></li>
-        <li><a href="/finales-unlp" class="hover:text-[#EB5E29]">Finales UNLP</a></li>
-      </ul>
-      <h2 class="mt-5 text-sm font-semibold text-neutral-900">Guías UP</h2>
-      <ul class="mt-3 space-y-1.5 text-sm text-neutral-600">
-        <li><a href="/como-anotarse-up" class="hover:text-[#EB5E29]">Cómo anotarse UP</a></li>
-        <li><a href="/mejores-carreras-up" class="hover:text-[#EB5E29]">Mejores carreras UP</a></li>
-        <li><a href="/sedes-up" class="hover:text-[#EB5E29]">Sedes UP</a></li>
-        <li><a href="/ingreso-up" class="hover:text-[#EB5E29]">Ingreso a UP</a></li>
-        <li><a href="/diseno-grafico-up" class="hover:text-[#EB5E29]">Diseño Gráfico UP</a></li>
-        <li><a href="/finales-up" class="hover:text-[#EB5E29]">Finales UP</a></li>
-      </ul>
-      <h2 class="mt-5 text-sm font-semibold text-neutral-900">Guías UCA</h2>
-      <ul class="mt-3 space-y-1.5 text-sm text-neutral-600">
-        <li><a href="/como-anotarse-uca" class="hover:text-[#EB5E29]">Cómo anotarse UCA</a></li>
-        <li><a href="/mejores-carreras-uca" class="hover:text-[#EB5E29]">Mejores carreras UCA</a></li>
-        <li><a href="/sedes-uca" class="hover:text-[#EB5E29]">Sedes UCA</a></li>
-        <li><a href="/derecho-uca" class="hover:text-[#EB5E29]">Derecho UCA</a></li>
-        <li><a href="/becas-uca" class="hover:text-[#EB5E29]">Becas UCA</a></li>
-        <li><a href="/finales-uca" class="hover:text-[#EB5E29]">Finales UCA</a></li>
-      </ul>
-      <h2 class="mt-5 text-sm font-semibold text-neutral-900">Guías UADE</h2>
-      <ul class="mt-3 space-y-1.5 text-sm text-neutral-600">
-        <li><a href="/como-anotarse-uade" class="hover:text-[#EB5E29]">Cómo anotarse UADE</a></li>
-        <li><a href="/mejores-carreras-uade" class="hover:text-[#EB5E29]">Mejores carreras UADE</a></li>
-        <li><a href="/sedes-uade" class="hover:text-[#EB5E29]">Sedes UADE</a></li>
-        <li><a href="/administracion-uade" class="hover:text-[#EB5E29]">Administración UADE</a></li>
-        <li><a href="/becas-uade" class="hover:text-[#EB5E29]">Becas UADE</a></li>
-        <li><a href="/finales-uade" class="hover:text-[#EB5E29]">Finales UADE</a></li>
-      </ul>
-      <h2 class="mt-5 text-sm font-semibold text-neutral-900">Guías UNC</h2>
-      <ul class="mt-3 space-y-1.5 text-sm text-neutral-600">
-        <li><a href="/como-anotarse-unc" class="hover:text-[#EB5E29]">Cómo anotarse UNC</a></li>
-        <li><a href="/mejores-carreras-unc" class="hover:text-[#EB5E29]">Mejores carreras UNC</a></li>
-        <li><a href="/ciudad-universitaria-unc" class="hover:text-[#EB5E29]">Ciudad Universitaria</a></li>
-        <li><a href="/medicina-unc" class="hover:text-[#EB5E29]">Medicina UNC</a></li>
-        <li><a href="/ingreso-unc" class="hover:text-[#EB5E29]">Ingreso UNC</a></li>
-        <li><a href="/finales-unc" class="hover:text-[#EB5E29]">Finales UNC</a></li>
-      </ul>
-      <h2 class="mt-5 text-sm font-semibold text-neutral-900">Carreras (dónde estudiar)</h2>
-      <ul class="mt-3 space-y-1.5 text-sm text-neutral-600">
-        <li><a href="/estudiar-medicina-argentina" class="hover:text-[#EB5E29]">Medicina</a></li>
-        <li><a href="/estudiar-ingenieria-informatica-argentina" class="hover:text-[#EB5E29]">Ingeniería informática</a></li>
-        <li><a href="/estudiar-abogacia-argentina" class="hover:text-[#EB5E29]">Abogacía</a></li>
-        <li><a href="/estudiar-psicologia-argentina" class="hover:text-[#EB5E29]">Psicología</a></li>
-        <li><a href="/estudiar-diseno-grafico-argentina" class="hover:text-[#EB5E29]">Diseño Gráfico</a></li>
-        <li><a href="/estudiar-arquitectura-argentina" class="hover:text-[#EB5E29]">Arquitectura</a></li>
-        <li><a href="/estudiar-contador-publico-argentina" class="hover:text-[#EB5E29]">Contador Público</a></li>
-        <li><a href="/estudiar-enfermeria-argentina" class="hover:text-[#EB5E29]">Enfermería</a></li>
-        <li><a href="/estudiar-nutricion-argentina" class="hover:text-[#EB5E29]">Nutrición</a></li>
-        <li><a href="/estudiar-marketing-argentina" class="hover:text-[#EB5E29]">Marketing</a></li>
-        <li><a href="/estudiar-veterinaria-argentina" class="hover:text-[#EB5E29]">Veterinaria</a></li>
-      </ul>
-      <h2 class="mt-5 text-sm font-semibold text-neutral-900">Muy App</h2>
-      <ul class="mt-3 space-y-1.5 text-sm text-neutral-600">
-        <li><a href="/ofertas" class="hover:text-[#EB5E29]">Ofertas laborales</a></li>
-        <li><a href="/descuentos" class="hover:text-[#EB5E29]">Descuentos</a></li>
-        <li><a href="/planificador" class="hover:text-[#EB5E29]">Planificador</a></li>
-        <li><a href="/publicita" class="hover:text-[#EB5E29]">Publicitá en Muy</a></li>
-      </ul>
-    </div>
   </div>
 </section>
