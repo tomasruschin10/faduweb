@@ -80,22 +80,43 @@ const jsonLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "Course",
   "name": subject.name,
-  "description": `Opiniones y cátedras de ${subject.name} en la UBA`,
+  "description": subject.ai_summary?.trim() || `Opiniones de estudiantes y cátedras de ${subject.name} en la UBA`,
   "url": canonicalUrl,
   "provider": {
-    "@type": "Organization",
+    "@type": "CollegeOrUniversity",
     "name": "Universidad de Buenos Aires",
+    "sameAs": "https://www.uba.ar",
     "url": "https://www.uba.ar",
   },
-  ...(opinions.length > 0 && {
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingCount": opinions.length,
-      "bestRating": 10,
-      "worstRating": 1,
-    },
+  ...(career && {
+    "educationalCredentialAwarded": career.name,
   }),
+  "hasCourseInstance": chairs.slice(0, 10).map((chair) => ({
+    "@type": "CourseInstance",
+    "name": `${subject.name} - Cátedra ${chair}`,
+    "courseMode": "onsite",
+    "instructor": { "@type": "Person", "name": chair },
+  })),
 };
+
+// Review schema por opinión (texto libre, sin rating inventado).
+// Muestra las opiniones como testimonios reales en resultados de búsqueda.
+const reviewJsonLd = opinions.length > 0 ? opinions.slice(0, 20).map((op) => ({
+  "@context": "https://schema.org",
+  "@type": "Review",
+  "itemReviewed": {
+    "@type": "Course",
+    "name": subject.name,
+    "url": canonicalUrl,
+  },
+  "author": {
+    "@type": "Person",
+    "name": op.student?.anonymous ? "Estudiante UBA" : (op.student?.name || "Estudiante UBA"),
+  },
+  "datePublished": op.created_at,
+  "name": op.title || `Opinión sobre ${subject.name}`,
+  "reviewBody": op.description,
+})) : [];
 
 // FAQPage JSON-LD — autogenerado desde datos reales de la materia.
 // Impacto SEO: cada página de materia tiene FAQ único indexable.
@@ -196,6 +217,9 @@ const breadcrumbJsonLd = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} slot="head" />
+  {reviewJsonLd.map((r) => (
+    <script type="application/ld+json" set:html={JSON.stringify(r)} slot="head" />
+  ))}
   {/* Nota SEO: antes había noindex cuando opCount===0, pero eso sacaba del
       índice a materias como ICSE (nombre real, carrera, correlativas),
       ahí Google igual puede rankear. Dejamos que indexe todas las materias

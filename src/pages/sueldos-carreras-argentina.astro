@@ -1,0 +1,116 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { SUELDOS, CATEGORIAS } from "@/data/sueldos";
+
+const canonicalUrl = "https://muyapp.com/sueldos-carreras-argentina";
+
+function arsFmt(n: number) {
+  return "$" + n.toLocaleString("es-AR");
+}
+
+// Ordenar por el sueldo senior_max descendente para que los mejor pagos aparezcan primero
+const ordenados = [...SUELDOS].sort((a, b) => b.senior_max - a.senior_max);
+
+const carrerasPorCategoria: Record<string, typeof SUELDOS> = {};
+for (const s of ordenados) {
+  if (!carrerasPorCategoria[s.categoria]) carrerasPorCategoria[s.categoria] = [];
+  carrerasPorCategoria[s.categoria].push(s);
+}
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Cuál es la carrera mejor paga en Argentina?", "acceptedAnswer": { "@type": "Answer", "text": "Las carreras con mayor techo son Abogacía en estudios top, Medicina en especialidades premium (anestesiología, cirugía cardiovascular), Ingeniería en Sistemas (sobre todo con remoto para exterior) y Economía en consultoría o banca." } },
+    { "@type": "Question", "name": "¿Cuánto gana un recién recibido en Argentina?", "acceptedAnswer": { "@type": "Answer", "text": "Depende mucho de la carrera. Un recién recibido puede ganar entre $600.000 y $1.500.000 ARS mensuales según el rubro. Las carreras técnicas (Ingeniería, Sistemas) pagan más desde el inicio." } },
+    { "@type": "Question", "name": "¿Qué carreras pagan en dólares?", "acceptedAnswer": { "@type": "Answer", "text": "Ingeniería en Sistemas, Diseño UI/UX, Marketing Digital con clientes de exterior, consultoría (Big 4) y algunas posiciones de Economía/Finanzas en multinacionales. Trabajar remoto para empresas en USA/Europa es la ruta más común." } }
+  ],
+};
+---
+
+<Layout
+  title="Cuánto gana cada carrera en Argentina 2027: sueldos reales"
+  description="Sueldos estimados por carrera en Argentina 2027: medicina, ingeniería, abogacía, contador, diseño, marketing, enfermería, psicología y más. Junior, SSR y senior."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-12 md:py-16">
+      <div class="mx-auto max-w-5xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía de sueldos 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Cuánto gana cada carrera en Argentina</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">Rangos reales de sueldo mensual por carrera, por nivel (junior, semi-senior, senior) y por exterior en dólares. Datos conservadores basados en mercado real de diciembre 2026.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-10">
+      <div class="mx-auto max-w-5xl px-6 space-y-10">
+        {Object.entries(carrerasPorCategoria).map(([cat, carreras]) => (
+          <div>
+            <h2 class="text-2xl font-bold text-neutral-900">{cat}</h2>
+            <div class="mt-5 space-y-4">
+              {carreras.map((c) => (
+                <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                      <h3 class="text-xl font-bold text-neutral-900">{c.carrera}</h3>
+                    </div>
+                    {c.exterior_usd_max && (
+                      <span class="shrink-0 rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-xs font-semibold">USD exterior</span>
+                    )}
+                  </div>
+                  <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                    <div class="rounded-lg bg-neutral-50 border border-neutral-200 p-3">
+                      <div class="text-xs font-medium text-neutral-600 uppercase tracking-wide">Junior (0-2 años)</div>
+                      <div class="mt-1 text-sm font-bold text-neutral-900">{arsFmt(c.junior_min)}<span class="text-neutral-500 font-normal"> — </span>{arsFmt(c.junior_max)}</div>
+                      <div class="text-xs text-neutral-500 mt-0.5">ARS/mes</div>
+                    </div>
+                    <div class="rounded-lg bg-orange-50 border border-orange-200 p-3">
+                      <div class="text-xs font-medium text-neutral-600 uppercase tracking-wide">Semi-senior (3-5 años)</div>
+                      <div class="mt-1 text-sm font-bold text-neutral-900">{arsFmt(c.ssr_min)}<span class="text-neutral-500 font-normal"> — </span>{arsFmt(c.ssr_max)}</div>
+                      <div class="text-xs text-neutral-500 mt-0.5">ARS/mes</div>
+                    </div>
+                    <div class="rounded-lg bg-[#EB5E29] bg-opacity-10 border border-[#EB5E29] border-opacity-30 p-3">
+                      <div class="text-xs font-medium text-neutral-600 uppercase tracking-wide">Senior (5+ años)</div>
+                      <div class="mt-1 text-sm font-bold text-neutral-900">{arsFmt(c.senior_min)}<span class="text-neutral-500 font-normal"> — </span>{arsFmt(c.senior_max)}</div>
+                      <div class="text-xs text-neutral-500 mt-0.5">ARS/mes</div>
+                    </div>
+                  </div>
+                  {c.exterior_usd_max && (
+                    <div class="mt-3 rounded-lg bg-emerald-50 border border-emerald-200 p-3">
+                      <div class="text-xs font-medium text-emerald-700 uppercase tracking-wide">Remoto para exterior</div>
+                      <div class="mt-1 text-sm font-bold text-emerald-900">USD {c.exterior_usd_min?.toLocaleString("en-US")} — {c.exterior_usd_max.toLocaleString("en-US")}/mes</div>
+                    </div>
+                  )}
+                  <p class="mt-3 text-sm text-neutral-600">{c.notas}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-5">
+          <h3 class="font-bold text-amber-900">Importante</h3>
+          <p class="mt-2 text-sm text-neutral-800">Estos son <strong>rangos estimados</strong> basados en portales de empleo, encuestas del mercado argentino y referencias públicas de diciembre 2026. No son promesas ni mínimos garantizados. El sueldo real depende de la empresa, la ciudad, los años de experiencia, el inglés, el sector (público vs privado) y otros factores.</p>
+          <p class="mt-2 text-sm text-neutral-800">La inflación argentina es alta: estos valores se actualizan cada pocos meses. Verificá con <a href="#" class="text-[#EB5E29] font-medium">LinkedIn Salary</a>, <a href="#" class="text-[#EB5E29] font-medium">Glassdoor</a> o publicaciones de empleo activas.</p>
+        </div>
+
+        <div class="border-t border-neutral-200 pt-8">
+          <h3 class="text-lg font-bold text-neutral-900">Guías de carrera</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/estudiar-medicina-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Medicina →</a>
+            <a href="/estudiar-ingenieria-informatica-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ingeniería informática →</a>
+            <a href="/estudiar-abogacia-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Abogacía →</a>
+            <a href="/estudiar-contador-publico-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Contador Público →</a>
+            <a href="/estudiar-marketing-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Marketing →</a>
+            <a href="/estudiar-enfermeria-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Enfermería →</a>
+            <a href="/estudiar-nutricion-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Nutrición →</a>
+            <a href="/estudiar-arquitectura-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Arquitectura →</a>
+            <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz: ¿qué carrera? →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -137,6 +137,7 @@ export const GET: APIRoute = async () => {
     // Herramientas interactivas (contenido único)
     { loc: `${SITE}/calculadora-promedio-uba`, changefreq: "monthly", priority: 0.98 },
     { loc: `${SITE}/comparar-universidades`, changefreq: "weekly", priority: 0.95 },
+    { loc: `${SITE}/sueldos-carreras-argentina`, changefreq: "monthly", priority: 0.98 },
   ];
 
   // Landings por universidad (Argentina + LatAm)

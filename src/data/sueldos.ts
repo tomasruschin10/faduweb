@@ -1,0 +1,130 @@
+// Estimaciones conservadoras de sueldos por carrera en Argentina 2027.
+// Datos basados en portales de empleo, referencias del mercado y encuestas públicas.
+// NO son promesas, son estimaciones.
+
+export type SueldoCarrera = {
+  slug: string;
+  carrera: string;
+  categoria: string;
+  // Sueldos en ARS por mes, al año de recibido
+  junior_min: number;
+  junior_max: number;
+  ssr_min: number;
+  ssr_max: number;
+  senior_min: number;
+  senior_max: number;
+  // Exterior/remoto en USD/mes
+  exterior_usd_min?: number;
+  exterior_usd_max?: number;
+  notas: string;
+};
+
+export const SUELDOS: SueldoCarrera[] = [
+  { slug: "medicina", carrera: "Médico/a", categoria: "Salud",
+    junior_min: 900000, junior_max: 1400000,
+    ssr_min: 1600000, ssr_max: 2800000,
+    senior_min: 2500000, senior_max: 6000000,
+    notas: "Residencia médica obligatoria (3-5 años). Especialidades mejor pagas: anestesiología, cirugía cardiovascular, dermatología." },
+  { slug: "enfermeria", carrera: "Lic. en Enfermería", categoria: "Salud",
+    junior_min: 700000, junior_max: 1100000,
+    ssr_min: 1100000, ssr_max: 1700000,
+    senior_min: 1700000, senior_max: 2800000,
+    exterior_usd_min: 1500, exterior_usd_max: 2800,
+    notas: "Demanda altísima. Se puede trabajar en exterior con convalidación (España, Alemania, Canadá)." },
+  { slug: "psicologia", carrera: "Lic. en Psicología", categoria: "Salud",
+    junior_min: 600000, junior_max: 900000,
+    ssr_min: 900000, ssr_max: 1800000,
+    senior_min: 1800000, senior_max: 4000000,
+    notas: "Depende mucho de si trabajás en hospital, institución, o consultorio propio. Consultorio propio con buena cartera puede duplicar." },
+  { slug: "nutricion", carrera: "Lic. en Nutrición", categoria: "Salud",
+    junior_min: 700000, junior_max: 1100000,
+    ssr_min: 1100000, ssr_max: 1800000,
+    senior_min: 1500000, senior_max: 3500000,
+    notas: "Consultorio propio y nutrición deportiva son los caminos con mayor upside." },
+  { slug: "odontologia", carrera: "Odontólogo/a", categoria: "Salud",
+    junior_min: 800000, junior_max: 1300000,
+    ssr_min: 1500000, ssr_max: 2500000,
+    senior_min: 2500000, senior_max: 5000000,
+    notas: "Consultorio propio es la norma. Inversión inicial alta en equipamiento." },
+  { slug: "veterinaria", carrera: "Veterinario/a", categoria: "Salud",
+    junior_min: 900000, junior_max: 1600000,
+    ssr_min: 1600000, ssr_max: 2500000,
+    senior_min: 2500000, senior_max: 4500000,
+    notas: "Veterinaria rural / grandes animales: mejor paga. Ciudad: cartera lenta pero sostenida." },
+  { slug: "ingenieria-sistemas", carrera: "Ing. en Sistemas / Software", categoria: "Tecnología",
+    junior_min: 1200000, junior_max: 2000000,
+    ssr_min: 2000000, ssr_max: 3500000,
+    senior_min: 3500000, senior_max: 7000000,
+    exterior_usd_min: 2500, exterior_usd_max: 8000,
+    notas: "Sueldos en USD muy frecuentes. Posiciones remotas desde LatAm hacia USA/Europa pagan entre $3k y $8k USD." },
+  { slug: "ingenieria-civil", carrera: "Ing. Civil", categoria: "Ingeniería",
+    junior_min: 1000000, junior_max: 1600000,
+    ssr_min: 1600000, ssr_max: 2600000,
+    senior_min: 2500000, senior_max: 4500000,
+    notas: "Depende mucho del ciclo de construcción. Obra pública o privada grande son los mejores sectores." },
+  { slug: "ingenieria-industrial", carrera: "Ing. Industrial", categoria: "Ingeniería",
+    junior_min: 1100000, junior_max: 1800000,
+    ssr_min: 1800000, ssr_max: 3000000,
+    senior_min: 3000000, senior_max: 5500000,
+    notas: "Perfil muy demandado por consultoras (Big 4), industria automotriz y FMCG." },
+  { slug: "ingenieria-electronica", carrera: "Ing. Electrónica", categoria: "Ingeniería",
+    junior_min: 1100000, junior_max: 1900000,
+    ssr_min: 1900000, ssr_max: 3200000,
+    senior_min: 3000000, senior_max: 5500000,
+    exterior_usd_min: 2200, exterior_usd_max: 6000,
+    notas: "Hardware, embedded, IoT, telecomunicaciones. Buena demanda en exterior." },
+  { slug: "arquitectura", carrera: "Arquitecto/a", categoria: "Diseño/Arquitectura",
+    junior_min: 700000, junior_max: 1200000,
+    ssr_min: 1200000, ssr_max: 2200000,
+    senior_min: 2200000, senior_max: 4500000,
+    notas: "BIM manager y visualización 3D son los perfiles mejor pagos. Estudio propio: upside pero ciclo largo." },
+  { slug: "diseno-grafico", carrera: "Lic. en Diseño Gráfico", categoria: "Diseño/Arquitectura",
+    junior_min: 600000, junior_max: 1000000,
+    ssr_min: 1000000, ssr_max: 1700000,
+    senior_min: 1700000, senior_max: 3500000,
+    exterior_usd_min: 1500, exterior_usd_max: 4000,
+    notas: "UI/UX y motion pagan 2x más que gráfico tradicional. Freelance con exterior es la ruta más rentable." },
+  { slug: "contador", carrera: "Contador/a Público", categoria: "Economía y Negocios",
+    junior_min: 800000, junior_max: 1300000,
+    ssr_min: 1400000, ssr_max: 2400000,
+    senior_min: 2400000, senior_max: 5000000,
+    notas: "Big 4 (Deloitte, EY, KPMG, PwC): curva de aprendizaje rápida, con sueldos indexados a USD en seniors." },
+  { slug: "administracion", carrera: "Lic. en Administración", categoria: "Economía y Negocios",
+    junior_min: 800000, junior_max: 1300000,
+    ssr_min: 1300000, ssr_max: 2300000,
+    senior_min: 2300000, senior_max: 5500000,
+    notas: "Trainee programs de multinacionales son la ruta más rápida al senior management." },
+  { slug: "economia", carrera: "Lic. en Economía", categoria: "Economía y Negocios",
+    junior_min: 1000000, junior_max: 1700000,
+    ssr_min: 1700000, ssr_max: 3000000,
+    senior_min: 3000000, senior_max: 7000000,
+    notas: "Consultoría (McKinsey, BCG), banca y research pagan muy bien. Dólar frecuente." },
+  { slug: "marketing", carrera: "Lic. en Marketing", categoria: "Economía y Negocios",
+    junior_min: 700000, junior_max: 1300000,
+    ssr_min: 1300000, ssr_max: 2500000,
+    senior_min: 2500000, senior_max: 4500000,
+    exterior_usd_min: 2000, exterior_usd_max: 5000,
+    notas: "Growth y performance pagan más que marketing tradicional. Freelance con exterior es muy común." },
+  { slug: "comercio-internacional", carrera: "Lic. en Comercio Internacional", categoria: "Economía y Negocios",
+    junior_min: 800000, junior_max: 1300000,
+    ssr_min: 1300000, ssr_max: 2200000,
+    senior_min: 2200000, senior_max: 4000000,
+    notas: "Comex y logística internacional son los mejores caminos. Inglés es imprescindible." },
+  { slug: "abogacia", carrera: "Abogado/a", categoria: "Humanidades y Derecho",
+    junior_min: 900000, junior_max: 1500000,
+    ssr_min: 1500000, ssr_max: 3000000,
+    senior_min: 3000000, senior_max: 8000000,
+    notas: "Estudios top (Marval, Bruchou): sueldos top con dólar. Ejercicio independiente: variable según cartera." },
+  { slug: "comunicacion", carrera: "Lic. en Comunicación", categoria: "Humanidades y Derecho",
+    junior_min: 600000, junior_max: 1000000,
+    ssr_min: 1000000, ssr_max: 1800000,
+    senior_min: 1800000, senior_max: 3500000,
+    notas: "RRPP, contenido y producción audiovisual son los mejores caminos. Marca personal importa mucho." },
+  { slug: "periodismo", carrera: "Periodismo", categoria: "Humanidades y Derecho",
+    junior_min: 550000, junior_max: 900000,
+    ssr_min: 900000, ssr_max: 1500000,
+    senior_min: 1500000, senior_max: 3000000,
+    notas: "Prensa tradicional paga menos. Medios digitales independientes, podcasting y newsletters pueden escalar." },
+];
+
+export const CATEGORIAS = Array.from(new Set(SUELDOS.map((s) => s.categoria)));

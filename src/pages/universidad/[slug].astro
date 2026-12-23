@@ -25,16 +25,36 @@ const metaCumplida = count >= TARGET;
 
 const eduSchema = {
   "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
+  "@type": uni.tipo === "nacional" || uni.tipo === "privada" || uni.tipo === "provincial" ? "CollegeOrUniversity" : "EducationalOrganization",
   "name": uni.nombre,
   "alternateName": uni.sigla,
   "url": uni.web_oficial,
+  "logo": `https://muyapp.com/universidades/${uni.slug}.png`,
+  "image": `https://muyapp.com/universidades/${uni.slug}.png`,
+  "description": uni.descripcion,
   "address": {
     "@type": "PostalAddress",
     "addressLocality": uni.ciudad,
     "addressCountry": uni.pais,
   },
   "foundingDate": uni.anio_fundacion?.toString(),
+  "numberOfStudents": uni.alumnos_aprox,
+  "department": (uni.carreras_destacadas || []).map((c) => ({
+    "@type": "EducationalOccupationalProgram",
+    "name": c,
+    "educationalProgramMode": "full-time",
+  })),
+  "sameAs": [uni.web_oficial].filter(Boolean),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Muy App", "item": "https://muyapp.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Universidades", "item": "https://muyapp.com/universidades" },
+    { "@type": "ListItem", "position": 3, "name": uni.sigla, "item": canonicalUrl },
+  ],
 };
 
 const faqSchema = {
@@ -100,6 +120,7 @@ const tgLink = `https://t.me/share/url?url=${shareUrlEnc}&text=${shareText}`;
 >
   <script type="application/ld+json" set:html={JSON.stringify(eduSchema)} slot="head" />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} slot="head" />
 
   <main class="bg-white">
     <!-- HERO -->
