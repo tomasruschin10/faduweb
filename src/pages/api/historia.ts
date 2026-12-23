@@ -1,10 +1,9 @@
 import type { APIRoute } from "astro";
+import { PUBLIC_API_BASE } from "@/lib/ssr-api";
 
 export const prerender = false;
 
-// Endpoint liviano de UGC. Loguea las historias a stdout (DigitalOcean las captura)
-// y manda un mail a muyfadu@gmail.com. Cuando esté listo, se puede migrar al backend
-// de fadu-api para persistir en base y moderar desde el panel.
+// Pasarela al backend fadu-api. El backend maneja persistencia, moderación y mails.
 export const POST: APIRoute = async ({ request }) => {
   try {
     const data = await request.json();
@@ -12,25 +11,19 @@ export const POST: APIRoute = async ({ request }) => {
     if (!nombre || !carrera || !email || !historia) {
       return new Response(JSON.stringify({ error: "faltan campos" }), { status: 400 });
     }
-    // Log estructurado para captura automática
-    console.log("[historia-ugc]", JSON.stringify({
-      ts: new Date().toISOString(),
-      nombre, carrera, facultad, email, publicar,
-      historia: String(historia).slice(0, 2000),
-    }));
-
-    // Forward al backend si está disponible
-    const apiBase = process.env.PUBLIC_API_BASE || "https://api.muyapp.com";
-    try {
-      await fetch(`${apiBase}/public/historia`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      }).catch(() => {});
-    } catch {}
-
+    const r = await fetch(`${PUBLIC_API_BASE}/historia`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nombre, carrera, facultad, email, historia, publicar }),
+    });
+    if (!r.ok) {
+      const errBody = await r.text().catch(() => "");
+      console.error("[historia] backend error", r.status, errBody);
+      return new Response(JSON.stringify({ error: "backend" }), { status: 502 });
+    }
     return new Response(JSON.stringify({ ok: true }), { status: 200 });
   } catch (e) {
+    console.error("[historia] fetch error", e);
     return new Response(JSON.stringify({ error: "invalid" }), { status: 400 });
   }
 };

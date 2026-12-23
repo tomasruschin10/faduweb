@@ -610,3 +610,26 @@ export async function fetchAllWaitlistCounts(): Promise<Record<string, number>> 
     return {};
   }
 }
+
+// ── Historias UGC (sección /mi-historia-uba) ─────────────────────────────────
+
+export type Historia = {
+  id: number;
+  nombre: string;
+  carrera: string;
+  facultad: string | null;
+  historia: string;
+  created_at: string;
+};
+
+export async function fetchHistoriasPublicadas(): Promise<Historia[]> {
+  try {
+    const url = `${API_BASE}/historia`;
+    const res = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return (data?.items ?? []) as Historia[];
+  } catch {
+    return [];
+  }
+}

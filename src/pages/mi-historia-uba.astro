@@ -1,11 +1,15 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import { fetchHistoriasPublicadas } from "@/lib/ssr-api";
+
+// SSR para traer historias aprobadas en vivo.
+export const prerender = false;
 
 const canonicalUrl = "https://muyapp.com/mi-historia-uba";
 
-// Las historias se van a mostrar acá cuando lleguen y Tomás apruebe su publicación.
-// Por ahora, vacío. Nada inventado.
-const HISTORIAS: { nombre: string; carrera: string; facultad: string; cita: string }[] = [];
+// Historias reales traídas del backend. Solo aparecen las que Tomás aprobó
+// desde el panel admin. Si no hay, se muestra el empty state.
+const HISTORIAS = await fetchHistoriasPublicadas();
 ---
 
 <Layout
@@ -32,8 +36,8 @@ const HISTORIAS: { nombre: string; carrera: string; facultad: string; cita: stri
                   <div class="shrink-0 w-12 h-12 rounded-full bg-[#EB5E29] text-white flex items-center justify-center font-bold text-lg">{h.nombre.charAt(0)}</div>
                   <div class="flex-1 min-w-0">
                     <div class="font-bold text-neutral-900">{h.nombre}</div>
-                    <div class="text-sm text-neutral-500">{h.carrera} · {h.facultad}</div>
-                    <p class="mt-3 text-neutral-700 italic">"{h.cita}"</p>
+                    <div class="text-sm text-neutral-500">{h.carrera}{h.facultad ? " · " + h.facultad : ""}</div>
+                    <p class="mt-3 text-neutral-700 whitespace-pre-wrap">{h.historia}</p>
                   </div>
                 </div>
               </article>
