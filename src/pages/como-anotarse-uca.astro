@@ -1,0 +1,21 @@
+---
+import Layout from "@/layouts/Layout.astro";
+const canonicalUrl = "https://muyapp.com/como-anotarse-uca";
+const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"¿UCA tiene examen de ingreso?","acceptedAnswer":{"@type":"Answer","text":"No tiene examen eliminatorio en la mayoría de las carreras. Sí hay un curso introductorio y entrevista con la facultad correspondiente. Medicina y Psicología tienen cupo y evaluación."}},
+  {"@type":"Question","name":"¿Cuánto cuesta estudiar en UCA 2027?","acceptedAnswer":{"@type":"Answer","text":"La cuota mensual está entre $800.000 y $1.200.000 ARS según carrera (2027 aprox). Hay 10 cuotas más matrícula anual. Verificá valores actualizados en uca.edu.ar."}},
+  {"@type":"Question","name":"¿Hay que ser católico para estudiar en UCA?","acceptedAnswer":{"@type":"Answer","text":"No. UCA recibe estudiantes de cualquier credo. Sí tiene materias obligatorias de formación católica pero no exige adhesión religiosa."}}
+]};
+---
+<Layout title="Cómo anotarse en UCA 2027: inscripción paso a paso" description="Inscripción UCA 2027: requisitos, costos, entrevistas, cupos y cómo elegir carrera en la Universidad Católica Argentina." url={canonicalUrl}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16"><div class="mx-auto max-w-4xl px-6"><h1 class="text-4xl font-bold text-neutral-900 md:text-5xl">Cómo anotarse en UCA 2027</h1><p class="mt-5 text-lg text-neutral-700">La Universidad Católica Argentina tiene sedes en Buenos Aires, Rosario, Mendoza y Paraná. Te explicamos cómo inscribirte.</p></div></section>
+    <section class="bg-white py-14"><div class="mx-auto max-w-4xl px-6 space-y-8">
+      <div><h2 class="text-2xl font-bold text-neutral-900">Pasos de inscripción</h2><ol class="mt-4 space-y-3 list-decimal pl-5 text-neutral-700"><li><strong>Preinscripción online</strong> en uca.edu.ar: elegís carrera y sede.</li><li><strong>Entrevista</strong> con la facultad: orientativa, no eliminatoria en la mayoría.</li><li><strong>Documentación</strong>: DNI, título secundario (o constancia), 2 fotos 4x4.</li><li><strong>Pago de matrícula anual</strong>: asegura el cupo.</li><li><strong>Curso de ingreso</strong>: 4-6 semanas en febrero. Nivelatorio.</li></ol></div>
+      <div class="rounded-xl bg-red-50 border border-red-200 p-5"><h2 class="text-xl font-bold text-red-900">Carreras con cupo</h2><p class="mt-2 text-neutral-800">Medicina, Psicología y algunas otras tienen cupo limitado + evaluación. Enterate temprano porque las fechas de inscripción son más estrictas.</p></div>
+      <div class="rounded-xl bg-neutral-50 border border-neutral-200 p-5"><h2 class="text-xl font-bold text-neutral-900">Carreras destacadas</h2><p class="mt-2 text-neutral-700">UCA es fuerte en Derecho, Ciencias Políticas, Economía, Filosofía, Psicología, Comunicación, Música Sacra y carreras humanísticas en general.</p></div>
+      <div class="border-t border-neutral-200 pt-8"><h3 class="text-lg font-bold text-neutral-900">Más sobre UCA</h3><div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><a href="/universidad/uca" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UCA en Muy App →</a><a href="/mejores-carreras-uca" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Mejores carreras UCA →</a><a href="/uca-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UCA vs UADE →</a></div></div>
+    </div></section>
+  </main>
+</Layout>

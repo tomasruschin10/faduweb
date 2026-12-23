@@ -103,6 +103,20 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/up-vs-uca`, changefreq: "monthly", priority: 0.8 },
     { loc: `${SITE}/estudiar-arquitectura-argentina`, changefreq: "monthly", priority: 0.9 },
     { loc: `${SITE}/estudiar-contador-publico-argentina`, changefreq: "monthly", priority: 0.9 },
+    // UCA
+    { loc: `${SITE}/como-anotarse-uca`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/mejores-carreras-uca`, changefreq: "monthly", priority: 0.85 },
+    { loc: `${SITE}/sedes-uca`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/derecho-uca`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/becas-uca`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/finales-uca`, changefreq: "monthly", priority: 0.75 },
+    // UADE
+    { loc: `${SITE}/como-anotarse-uade`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/mejores-carreras-uade`, changefreq: "monthly", priority: 0.85 },
+    { loc: `${SITE}/sedes-uade`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/administracion-uade`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/becas-uade`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/finales-uade`, changefreq: "monthly", priority: 0.75 },
   ];
 
   // Landings por universidad (Argentina + LatAm)

@@ -1,0 +1,21 @@
+---
+import Layout from "@/layouts/Layout.astro";
+const canonicalUrl = "https://muyapp.com/derecho-uca";
+const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"¿Cuánto dura Abogacía en UCA?","acceptedAnswer":{"@type":"Answer","text":"La carrera dura 5 años (10 cuatrimestres). Entrega título de Abogado/a."}},
+  {"@type":"Question","name":"¿Vale la pena UCA para Derecho?","acceptedAnswer":{"@type":"Answer","text":"Es una de las facultades más prestigiosas del país en Derecho. Estudios jurídicos tradicionales valoran mucho el título. El costo es alto pero la red de contactos y las pasantías son fuertes."}},
+  {"@type":"Question","name":"¿UBA o UCA para Abogacía?","acceptedAnswer":{"@type":"Answer","text":"UBA (Derecho) es gratis y masiva, con más diversidad y prestigio académico. UCA es paga pero tiene seguimiento personalizado, perfil más profesional, redes con estudios grandes."}}
+]};
+---
+<Layout title="Derecho (Abogacía) en UCA: plan, duración, salida laboral" description="Abogacía en Universidad Católica Argentina: 5 años, formación clásica, pasantías en estudios de prestigio y perfil profesional." url={canonicalUrl}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16"><div class="mx-auto max-w-4xl px-6"><h1 class="text-4xl font-bold text-neutral-900 md:text-5xl">Derecho (Abogacía) en UCA</h1><p class="mt-5 text-lg text-neutral-700">La facultad de Derecho de UCA es una de las más reconocidas del país. Formación clásica y red fuerte con estudios de prestigio.</p></div></section>
+    <section class="bg-white py-14"><div class="mx-auto max-w-4xl px-6 space-y-8">
+      <div><h2 class="text-2xl font-bold text-neutral-900">Datos clave</h2><ul class="mt-4 space-y-2 text-neutral-700"><li>• Duración: 5 años (10 cuatrimestres)</li><li>• Título: Abogado/a</li><li>• Facultad: Derecho (Puerto Madero + Rosario)</li><li>• Modalidad: presencial, turno mañana o tarde-noche</li><li>• Costo: $800.000-$1.200.000 ARS/mes (verificá valores actuales)</li></ul></div>
+      <div><h2 class="text-2xl font-bold text-neutral-900">Qué vas a estudiar</h2><p class="mt-3 text-neutral-700">Derecho Civil, Penal, Comercial, Laboral, Administrativo, Internacional Público y Privado, Procesal, Constitucional, Tributario, Filosofía del Derecho. Práctica profesional desde los últimos años.</p></div>
+      <div><h2 class="text-2xl font-bold text-neutral-900">Salida laboral</h2><p class="mt-3 text-neutral-700">Estudios jurídicos (Marval, Bruchou, Beccar Varela, Allende & Brea), litigación propia, departamentos legales corporativos, Poder Judicial, docencia. Junior en estudio top: $1.200.000-$2.000.000 ARS/mes + bonus. Con ejercicio independiente, ingresos variables según cartera.</p></div>
+      <div class="border-t border-neutral-200 pt-8"><h3 class="text-lg font-bold text-neutral-900">Relacionado</h3><div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><a href="/estudiar-abogacia-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Abogacía en Argentina →</a><a href="/universidad/uca" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UCA →</a><a href="/mejores-carreras-uca" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Mejores carreras UCA →</a></div></div>
+    </div></section>
+  </main>
+</Layout>

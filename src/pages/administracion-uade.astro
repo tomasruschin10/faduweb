@@ -1,0 +1,21 @@
+---
+import Layout from "@/layouts/Layout.astro";
+const canonicalUrl = "https://muyapp.com/administracion-uade";
+const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"¿Cuánto dura Administración en UADE?","acceptedAnswer":{"@type":"Answer","text":"Dura 4 años (8 cuatrimestres). Mucho más corta que la UBA (5 años)."}},
+  {"@type":"Question","name":"¿Vale la pena UADE para Administración?","acceptedAnswer":{"@type":"Answer","text":"Sí, especialmente si valorás terminar rápido con perfil práctico y red de empresas. UADE tiene mucha vinculación con el sector privado."}},
+  {"@type":"Question","name":"¿UADE o UBA para Administración?","acceptedAnswer":{"@type":"Answer","text":"UBA es gratis, más larga y teórica (5 años). UADE es paga, más corta (4 años) y con más perfil práctico. Depende de tus prioridades."}}
+]};
+---
+<Layout title="Administración de Empresas en UADE: plan y salida laboral" description="Licenciatura en Administración de Empresas en UADE: 4 años, formación práctica, bolsa de trabajo y perfil ejecutivo." url={canonicalUrl}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16"><div class="mx-auto max-w-4xl px-6"><h1 class="text-4xl font-bold text-neutral-900 md:text-5xl">Administración de Empresas en UADE</h1><p class="mt-5 text-lg text-neutral-700">La carrera insignia de UADE. 4 años, perfil práctico y vinculación directa con empresas.</p></div></section>
+    <section class="bg-white py-14"><div class="mx-auto max-w-4xl px-6 space-y-8">
+      <div><h2 class="text-2xl font-bold text-neutral-900">Datos clave</h2><ul class="mt-4 space-y-2 text-neutral-700"><li>• Duración: 4 años (8 cuatrimestres)</li><li>• Título: Licenciado/a en Administración de Empresas</li><li>• Facultad: UADE Business School</li><li>• Modalidad: presencial, online o blended</li><li>• Costo: $500.000-$700.000 ARS/mes aprox (verificá valores actuales)</li></ul></div>
+      <div><h2 class="text-2xl font-bold text-neutral-900">Qué vas a aprender</h2><p class="mt-3 text-neutral-700">Fundamentos de management, contabilidad, finanzas, marketing, operaciones, recursos humanos, estrategia, emprendedurismo. Trabajo con casos reales y pasantías desde los últimos años.</p></div>
+      <div><h2 class="text-2xl font-bold text-neutral-900">Salida laboral</h2><p class="mt-3 text-neutral-700">Trainee en multinacional ($800.000-$1.300.000 ARS inicio); posiciones de analista y jefe en 3-5 años; consultoría; emprendimiento propio. Carreras típicas: supply chain, finanzas, operaciones, comercial, HR.</p></div>
+      <div class="border-t border-neutral-200 pt-8"><h3 class="text-lg font-bold text-neutral-900">Relacionado</h3><div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><a href="/estudiar-contador-publico-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Contador Público →</a><a href="/universidad/uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UADE →</a><a href="/mejores-carreras-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Mejores carreras UADE →</a></div></div>
+    </div></section>
+  </main>
+</Layout>

@@ -1,0 +1,23 @@
+---
+import Layout from "@/layouts/Layout.astro";
+const canonicalUrl = "https://muyapp.com/mejores-carreras-uade";
+const carreras = [
+  { n: "Administración de Empresas", d: "4 años", nota: "Carrera insignia de UADE. Fuerte vinculación con el mundo empresarial y pasantías." },
+  { n: "Contador Público", d: "4 años", nota: "Mucho más corta que en UBA. Perfil práctico, alta demanda." },
+  { n: "Marketing", d: "4 años", nota: "UADE tiene muy buena carrera de Marketing, con casos reales y labs digitales." },
+  { n: "Ingeniería en Sistemas", d: "4 años", nota: "Cursada intensiva. Laboratorios con equipamiento profesional." },
+  { n: "Diseño Multimedial", d: "4 años", nota: "Carrera híbrida: arte + tecnología. UADE es pionera en diseño digital." },
+  { n: "Comunicación y Marketing Digital", d: "4 años", nota: "Carrera nueva, muy demandada. Foco en performance y contenido." },
+  { n: "Comercio Internacional", d: "4 años", nota: "Enfoque práctico con casos reales. Buena opción para quienes buscan rol global." },
+  { n: "Economía", d: "4 años", nota: "Carrera más corta que en UBA. Fuerte en análisis aplicado y finanzas." },
+];
+---
+<Layout title="Mejores carreras de UADE 2027" description="Las 8 carreras más fuertes de UADE: Administración, Contador, Marketing, Sistemas, Diseño Multimedial, Marketing Digital, Comercio Internacional y Economía." url={canonicalUrl}>
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16"><div class="mx-auto max-w-4xl px-6"><h1 class="text-4xl font-bold text-neutral-900 md:text-5xl">Mejores carreras de UADE</h1><p class="mt-5 text-lg text-neutral-700">Las carreras más demandadas y con mejor salida laboral de la Universidad Argentina de la Empresa.</p></div></section>
+    <section class="bg-white py-14"><div class="mx-auto max-w-4xl px-6 space-y-5">
+      {carreras.map((c, i) => (<div class="rounded-xl border border-neutral-200 bg-white p-5"><div class="flex items-start gap-3"><span class="rounded-full bg-[#EB5E29] text-white text-sm font-bold w-8 h-8 flex items-center justify-center shrink-0">{i+1}</span><div><h2 class="text-xl font-bold text-neutral-900">{c.n}</h2><p class="text-sm text-neutral-500 mt-1">{c.d}</p><p class="text-neutral-700 mt-2">{c.nota}</p></div></div></div>))}
+      <div class="border-t border-neutral-200 pt-8"><h3 class="text-lg font-bold text-neutral-900">Más sobre UADE</h3><div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><a href="/universidad/uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UADE en Muy App →</a><a href="/como-anotarse-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Cómo anotarse →</a><a href="/up-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UP vs UADE →</a></div></div>
+    </div></section>
+  </main>
+</Layout>
