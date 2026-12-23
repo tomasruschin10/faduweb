@@ -1,0 +1,64 @@
+---
+/**
+ * CTA "Abrir en la app". Intenta un deep link via scheme custom,
+ * si no está instalada, fallback al store después de 1.5s.
+ */
+interface Props {
+  path?: string; // path dentro de la app (ej: /materia/123)
+  label?: string;
+  className?: string;
+}
+const { path = "/", label = "Abrir en la app", className = "" } = Astro.props as Props;
+---
+
+<a
+  data-deeplink
+  data-path={path}
+  href="#"
+  class={`inline-flex items-center gap-2 rounded-lg bg-black text-white text-sm font-semibold px-4 py-2 hover:bg-neutral-800 ${className}`}
+>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01 7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+  {label}
+</a>
+
+<script is:inline>
+  (function() {
+    document.querySelectorAll('[data-deeplink]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const ua = navigator.userAgent || '';
+        const isIOS = /iPhone|iPad|iPod/i.test(ua);
+        const isAndroid = /Android/i.test(ua);
+        const path = btn.getAttribute('data-path') || '/';
+
+        if (!isIOS && !isAndroid) {
+          // Desktop: mostrar modal de QR o simplemente ir al store
+          window.open('https://muyapp.com/download', '_blank');
+          return;
+        }
+
+        const scheme = 'muyapp://' + path.replace(/^\//, '');
+        const storeUrl = isIOS
+          ? 'https://apps.apple.com/ar/app/id1642521024'
+          : 'https://play.google.com/store/apps/details?id=dev.millionsolutions.faduapp';
+
+        // Intentar deep link
+        const start = Date.now();
+        window.location.href = scheme;
+
+        // Fallback al store si no abrió la app
+        setTimeout(() => {
+          if (Date.now() - start < 2000 && !document.hidden) {
+            window.location.href = storeUrl;
+          }
+        }, 1500);
+
+        try {
+          if (typeof gtag === 'function') {
+            gtag('event', 'deeplink_click', { path, platform: isIOS ? 'ios' : 'android' });
+          }
+        } catch (e) {}
+      });
+    });
+  })();
+</script>

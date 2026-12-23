@@ -32,6 +32,14 @@ const { title, description, url, image, hideCreateOpinionBtn = false } = Astro.p
         <link rel="icon" type="image/png" href="/new-logo.png" />
         <link rel="apple-touch-icon" href="/new-logo.png" />
         <link rel="alternate" type="application/rss+xml" title="Muy App — Blog UBA" href="https://muyapp.com/feed.xml" />
+        <!-- Performance: preconnect a dominios críticos para acelerar LCP -->
+        <link rel="preconnect" href="https://api.muyapp.com" crossorigin />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://datafa.st" />
+        <!-- Theme color para la barra del browser mobile -->
+        <meta name="theme-color" content="#EB5E29" />
+        <!-- Robots meta por defecto; overrideable por página -->
+        <meta name="robots" content="index, follow, max-image-preview:large" />
         <!-- <meta name="generator" content={Astro.generator} /> -->
         
         <GoogleAnalytics />
@@ -118,6 +126,14 @@ const { title, description, url, image, hideCreateOpinionBtn = false } = Astro.p
         </ContentLoader>
         <SiteMapFooter />
         <SmartAppBanner />
+        <script is:inline>
+          // Service Worker: cache first para assets estáticos. Mejora LCP en visitas repetidas.
+          if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+              navigator.serviceWorker.register('/sw.js').catch(function() {});
+            });
+          }
+        </script>
         <footer class="border-t border-neutral-200 bg-white py-6">
           <div class="mx-auto max-w-6xl px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-neutral-500">
             <span>© {new Date().getFullYear()} Muy App — 20 mil estudiantes de las 13 facultades de la UBA. Hecha por estudiantes, para estudiantes.</span>

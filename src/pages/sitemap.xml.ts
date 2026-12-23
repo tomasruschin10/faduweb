@@ -139,6 +139,8 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/comparar-universidades`, changefreq: "weekly", priority: 0.95 },
     { loc: `${SITE}/sueldos-carreras-argentina`, changefreq: "monthly", priority: 0.98 },
     { loc: `${SITE}/uba-o-privada`, changefreq: "monthly", priority: 0.98 },
+    { loc: `${SITE}/armador-horarios-uba`, changefreq: "monthly", priority: 0.98 },
+    { loc: `${SITE}/mi-historia-uba`, changefreq: "weekly", priority: 0.9 },
   ];
 
   // Landings por universidad (Argentina + LatAm)
