@@ -1,0 +1,26 @@
+---
+import Layout from "@/layouts/Layout.astro";
+const canonicalUrl = "https://muyapp.com/estudiar-enfermeria-argentina";
+const universidades = [
+  { sigla: "UBA", nombre: "Universidad de Buenos Aires", tipo: "Pública", ciudad: "CABA", dura: "5 años (Lic.) / 3 años (Técnico)", slug: "uba", nota: "Carrera con alta demanda en hospitales de CABA. Tramo técnico + licenciatura." },
+  { sigla: "UNLP", nombre: "Universidad Nacional de La Plata", tipo: "Pública", ciudad: "La Plata", dura: "5 años (Lic.)", slug: "unlp", nota: "Escuela de Enfermería con tradición y perfil clínico fuerte." },
+  { sigla: "UNC", nombre: "Universidad Nacional de Córdoba", tipo: "Pública", ciudad: "Córdoba", dura: "5 años (Lic.)", slug: "unc", nota: "Escuela de Enfermería dependiente de Ciencias Médicas. Ingreso con cupo." },
+  { sigla: "UCA", nombre: "Universidad Católica Argentina", tipo: "Privada", ciudad: "CABA", dura: "4 años (Lic.)", slug: "uca", nota: "Escuela de Enfermería con enfoque humanista." },
+  { sigla: "UBA-Hospitales", nombre: "Escuelas de hospitales (Italiano, Británico, Alemán)", tipo: "Privada", ciudad: "CABA", dura: "3-4 años", slug: "uba", nota: "Carreras técnicas con fuerte inserción laboral directa." },
+];
+---
+<Layout title="Dónde estudiar Enfermería en Argentina 2027" description="Guía para estudiar Enfermería en Argentina: UBA, UNLP, UNC, UCA y hospitales. Salida laboral enorme, demanda constante." url={canonicalUrl}>
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24"><div class="mx-auto max-w-4xl px-6"><p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Guía 2027</p><h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Estudiar Enfermería en Argentina</h1><p class="mt-5 text-lg text-neutral-700 max-w-3xl">Una de las profesiones con <strong>más demanda</strong> del país. Argentina tiene déficit grave de enfermería. Garantía de trabajo.</p></div></section>
+    <section class="bg-white py-14"><div class="mx-auto max-w-5xl px-6 space-y-10">
+      <div class="grid gap-4 md:grid-cols-2">{universidades.map((u) => (<a href={`/universidad/${u.slug}`} class="group block rounded-xl border border-neutral-200 bg-white p-5 transition hover:border-[#EB5E29] hover:shadow-md"><div class="flex items-start justify-between gap-3"><div class="min-w-0 flex-1"><h2 class="text-xl font-bold text-neutral-900 group-hover:text-[#EB5E29]">{u.sigla}</h2><p class="text-sm text-neutral-600">{u.nombre}</p></div><span class="shrink-0 rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700">{u.tipo}</span></div><div class="mt-3 flex items-center gap-4 text-xs text-neutral-500"><span>{u.ciudad}</span><span>{u.dura}</span></div><p class="mt-3 text-sm text-neutral-700">{u.nota}</p></a>))}</div>
+      <div class="rounded-2xl bg-neutral-50 p-6 border border-neutral-200">
+        <h2 class="text-2xl font-bold text-neutral-900">Salida laboral</h2>
+        <p class="mt-3 text-neutral-700">Enfermería es la carrera con <strong>menor desempleo</strong> de Argentina. OMS recomienda 8 enfermeros cada 1 médico; en Argentina es casi 1:1 (déficit enorme). Trabajás en hospitales públicos, clínicas privadas, geriátricos, home care, educación, salud ocupacional. Con licenciatura podés acceder a cargos de gestión. También existe demanda para emigrar (España, Alemania, Canadá reconocen el título con adaptaciones).</p>
+        <p class="mt-3 text-neutral-700"><strong>Sueldos 2027 (aprox)</strong>: Auxiliar $600.000-$900.000 ARS/mes · Lic. Enfermería $900.000-$1.600.000 ARS/mes · Jefa de servicio $1.800.000+ · Exterior (España): €1.500-€2.200 netos.</p>
+      </div>
+      <div><h2 class="text-2xl font-bold text-neutral-900">Dos títulos</h2><p class="mt-3 text-neutral-700">La mayoría de las facultades ofrecen <strong>tramos</strong>: Auxiliar (1-2 años), Enfermero/a (3 años) y Licenciado/a en Enfermería (5 años). Podés trabajar desde el primer tramo e ir progresando mientras seguís estudiando.</p></div>
+      <div class="border-t border-neutral-200 pt-8"><h3 class="text-lg font-bold text-neutral-900">Enlaces relacionados</h3><div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><a href="/estudiar-medicina-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Medicina →</a><a href="/estudiar-nutricion-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Nutrición →</a><a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking 2027 →</a></div></div>
+    </div></section>
+  </main>
+</Layout>

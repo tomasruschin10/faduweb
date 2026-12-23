@@ -122,6 +122,18 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/uba-vs-uade`, changefreq: "monthly", priority: 0.9 },
     { loc: `${SITE}/uba-vs-up`, changefreq: "monthly", priority: 0.9 },
     { loc: `${SITE}/uba-vs-unlp`, changefreq: "monthly", priority: 0.9 },
+    // UNC
+    { loc: `${SITE}/como-anotarse-unc`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/mejores-carreras-unc`, changefreq: "monthly", priority: 0.85 },
+    { loc: `${SITE}/ciudad-universitaria-unc`, changefreq: "monthly", priority: 0.8 },
+    { loc: `${SITE}/medicina-unc`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/ingreso-unc`, changefreq: "monthly", priority: 0.85 },
+    { loc: `${SITE}/finales-unc`, changefreq: "monthly", priority: 0.75 },
+    // Hubs por carrera (alto volumen)
+    { loc: `${SITE}/estudiar-enfermeria-argentina`, changefreq: "monthly", priority: 0.95 },
+    { loc: `${SITE}/estudiar-nutricion-argentina`, changefreq: "monthly", priority: 0.95 },
+    { loc: `${SITE}/estudiar-marketing-argentina`, changefreq: "monthly", priority: 0.95 },
+    { loc: `${SITE}/estudiar-veterinaria-argentina`, changefreq: "monthly", priority: 0.9 },
   ];
 
   // Landings por universidad (Argentina + LatAm)

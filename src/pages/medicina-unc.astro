@@ -1,0 +1,21 @@
+---
+import Layout from "@/layouts/Layout.astro";
+const canonicalUrl = "https://muyapp.com/medicina-unc";
+const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"¿Cuánto dura Medicina en UNC?","acceptedAnswer":{"@type":"Answer","text":"La carrera dura 6 años, con prácticas rotativas y un año final de internado en hospitales escuela."}},
+  {"@type":"Question","name":"¿Es muy difícil el ingreso a Medicina UNC?","acceptedAnswer":{"@type":"Answer","text":"Sí. El ingreso es eliminatorio con exámenes en Biología, Química, Física e Introducción a la Medicina. Hay cupo limitado."}},
+  {"@type":"Question","name":"¿Es gratuita Medicina UNC?","acceptedAnswer":{"@type":"Answer","text":"Sí. Al ser universidad nacional pública, es totalmente gratuita."}}
+]};
+---
+<Layout title="Medicina en UNC: duración, ingreso eliminatorio y hospitales" description="Carrera de Medicina en Universidad Nacional de Córdoba: 6 años, ingreso con cupo, hospitales escuela y qué esperar." url={canonicalUrl}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16"><div class="mx-auto max-w-4xl px-6"><h1 class="text-4xl font-bold text-neutral-900 md:text-5xl">Medicina en UNC</h1><p class="mt-5 text-lg text-neutral-700">Una de las facultades de Medicina más antiguas y prestigiosas de Argentina. Fundada en 1877.</p></div></section>
+    <section class="bg-white py-14"><div class="mx-auto max-w-4xl px-6 space-y-8">
+      <div><h2 class="text-2xl font-bold text-neutral-900">Datos clave</h2><ul class="mt-4 space-y-2 text-neutral-700"><li>• Duración: 6 años (incluye internado rotatorio)</li><li>• Título: Médico/a</li><li>• Facultad: Ciencias Médicas (Haya de la Torre, Córdoba Capital)</li><li>• Costo: gratuita</li><li>• Hospital escuela: Hospital Nacional de Clínicas (Córdoba)</li></ul></div>
+      <div><h2 class="text-2xl font-bold text-neutral-900">Ingreso</h2><p class="mt-3 text-neutral-700">El ingreso incluye el Curso de Nivelación Médico con evaluaciones eliminatorias en 4 asignaturas: Biología Celular, Química Médica, Física Biomédica e Introducción a la Medicina. Hay cupo (varía cada año, suele estar entre 400-600 ingresantes).</p><p class="mt-3 text-neutral-700">Se recomienda prepararse con antelación: hay cursos preparatorios privados y materiales de los centros de estudiantes.</p></div>
+      <div><h2 class="text-2xl font-bold text-neutral-900">Residencias</h2><p class="mt-3 text-neutral-700">Al terminar hacés el Examen Único de Residencias Médicas. UNC tiene buen ranking histórico. Residencias disponibles en Córdoba y resto del país. Especialidades top: Clínica Médica, Pediatría, Cirugía, Tocoginecología, Medicina Familiar.</p></div>
+      <div class="border-t border-neutral-200 pt-8"><h3 class="text-lg font-bold text-neutral-900">Relacionado</h3><div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><a href="/estudiar-medicina-argentina" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Medicina en Argentina →</a><a href="/universidad/unc" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UNC →</a><a href="/mejores-carreras-unc" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Mejores carreras UNC →</a></div></div>
+    </div></section>
+  </main>
+</Layout>
