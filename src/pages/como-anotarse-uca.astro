@@ -1,6 +1,13 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 const canonicalUrl = "https://muyapp.com/como-anotarse-uca";
+const howToSchema = {"@context":"https://schema.org","@type":"HowTo","name":"Cómo anotarse en UCA 2027","description":"Pasos para inscribirte en la Universidad Católica Argentina.","step":[
+  {"@type":"HowToStep","name":"Preinscripción online","text":"uca.edu.ar: elegís carrera y sede (Buenos Aires, Rosario, Mendoza, Paraná)."},
+  {"@type":"HowToStep","name":"Entrevista con la facultad","text":"Orientativa, no eliminatoria en la mayoría."},
+  {"@type":"HowToStep","name":"Documentación","text":"DNI, título secundario, 2 fotos 4x4."},
+  {"@type":"HowToStep","name":"Pago de matrícula","text":"Asegura el cupo."},
+  {"@type":"HowToStep","name":"Curso de ingreso","text":"4-6 semanas en febrero. Nivelatorio."}
+]};
 const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"¿UCA tiene examen de ingreso?","acceptedAnswer":{"@type":"Answer","text":"No tiene examen eliminatorio en la mayoría de las carreras. Sí hay un curso introductorio y entrevista con la facultad correspondiente. Medicina y Psicología tienen cupo y evaluación."}},
   {"@type":"Question","name":"¿Cuánto cuesta estudiar en UCA 2027?","acceptedAnswer":{"@type":"Answer","text":"La cuota mensual está entre $800.000 y $1.200.000 ARS según carrera (2027 aprox). Hay 10 cuotas más matrícula anual. Verificá valores actualizados en uca.edu.ar."}},
@@ -9,6 +16,7 @@ const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity
 ---
 <Layout title="Cómo anotarse en UCA 2027: inscripción paso a paso" description="Inscripción UCA 2027: requisitos, costos, entrevistas, cupos y cómo elegir carrera en la Universidad Católica Argentina." url={canonicalUrl}>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} slot="head" />
   <main class="bg-white">
     <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16"><div class="mx-auto max-w-4xl px-6"><h1 class="text-4xl font-bold text-neutral-900 md:text-5xl">Cómo anotarse en UCA 2027</h1><p class="mt-5 text-lg text-neutral-700">La Universidad Católica Argentina tiene sedes en Buenos Aires, Rosario, Mendoza y Paraná. Te explicamos cómo inscribirte.</p></div></section>
     <section class="bg-white py-14"><div class="mx-auto max-w-4xl px-6 space-y-8">

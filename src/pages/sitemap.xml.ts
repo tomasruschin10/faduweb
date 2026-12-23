@@ -134,6 +134,9 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/estudiar-nutricion-argentina`, changefreq: "monthly", priority: 0.95 },
     { loc: `${SITE}/estudiar-marketing-argentina`, changefreq: "monthly", priority: 0.95 },
     { loc: `${SITE}/estudiar-veterinaria-argentina`, changefreq: "monthly", priority: 0.9 },
+    // Herramientas interactivas (contenido único)
+    { loc: `${SITE}/calculadora-promedio-uba`, changefreq: "monthly", priority: 0.98 },
+    { loc: `${SITE}/comparar-universidades`, changefreq: "weekly", priority: 0.95 },
   ];
 
   // Landings por universidad (Argentina + LatAm)

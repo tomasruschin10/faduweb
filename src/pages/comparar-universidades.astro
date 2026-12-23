@@ -1,0 +1,170 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { UNIVERSIDADES } from "@/data/universidades";
+import UniLogo from "@/components/shared/UniLogo.astro";
+
+const canonicalUrl = "https://muyapp.com/comparar-universidades";
+
+// Ordenar: Argentina primero, luego internacionales
+const ordenadas = [...UNIVERSIDADES].sort((a, b) => {
+  if (a.pais === "Argentina" && b.pais !== "Argentina") return -1;
+  if (a.pais !== "Argentina" && b.pais === "Argentina") return 1;
+  return a.sigla.localeCompare(b.sigla);
+});
+---
+
+<Layout
+  title="Comparar universidades en Argentina 2027: herramienta interactiva"
+  description="Elegí 2 universidades y mirá la comparación lado a lado: costo, duración, carreras, perfil y sedes. UBA, UNLP, UNC, UCA, UADE, UP, UTN y más."
+  url={canonicalUrl}
+>
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-12 md:py-16">
+      <div class="mx-auto max-w-5xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Herramienta interactiva</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">Comparar universidades</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">Elegí dos universidades del dropdown y mirá la comparación completa: costo, duración, carreras, perfil y sedes.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-10">
+      <div class="mx-auto max-w-5xl px-6">
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl border-2 border-[#EB5E29] bg-white p-5">
+            <label class="text-xs font-semibold text-[#EB5E29] uppercase tracking-wide">Universidad A</label>
+            <select id="sel-a" class="mt-2 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-base font-medium">
+              {ordenadas.map((u) => (<option value={u.slug}>{u.sigla} — {u.nombre}</option>))}
+            </select>
+            <div id="card-a" class="mt-4"></div>
+          </div>
+          <div class="rounded-2xl border-2 border-neutral-200 bg-white p-5">
+            <label class="text-xs font-semibold text-neutral-500 uppercase tracking-wide">Universidad B</label>
+            <select id="sel-b" class="mt-2 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-base font-medium">
+              {ordenadas.map((u) => (<option value={u.slug}>{u.sigla} — {u.nombre}</option>))}
+            </select>
+            <div id="card-b" class="mt-4"></div>
+          </div>
+        </div>
+
+        <div id="tabla-wrap" class="mt-8"></div>
+
+        <div class="mt-8 flex items-center justify-between gap-3">
+          <button type="button" id="btn-share" class="rounded-lg border border-[#EB5E29] text-[#EB5E29] text-sm font-semibold px-4 py-2 hover:bg-orange-50">Compartir por WhatsApp</button>
+          <a href="/universidades" class="text-sm text-neutral-500 hover:text-neutral-900">Ver todas las universidades →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-neutral-50 py-10 mt-12">
+      <div class="mx-auto max-w-5xl px-6">
+        <h2 class="text-2xl font-bold text-neutral-900">Comparaciones más buscadas</h2>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="/uba-vs-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UTN →</a>
+          <a href="/uba-vs-uca" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UCA →</a>
+          <a href="/uba-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UADE →</a>
+          <a href="/uba-vs-unlp" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UNLP →</a>
+          <a href="/uba-vs-up" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UP →</a>
+          <a href="/up-vs-uca" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UP vs UCA →</a>
+          <a href="/up-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UP vs UADE →</a>
+          <a href="/uca-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UCA vs UADE →</a>
+          <a href="/austral-vs-ditella" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Austral vs Di Tella →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline define:vars={{ unisData: ordenadas }}>
+    const UNIS = unisData;
+    const byslug = Object.fromEntries(UNIS.map((u) => [u.slug, u]));
+
+    const selA = document.getElementById('sel-a');
+    const selB = document.getElementById('sel-b');
+    const cardA = document.getElementById('card-a');
+    const cardB = document.getElementById('card-b');
+    const tabla = document.getElementById('tabla-wrap');
+
+    // Default: UBA vs UTN
+    if (byslug['uba']) selA.value = 'uba';
+    if (byslug['utn']) selB.value = 'utn';
+
+    function cardHtml(u) {
+      if (!u) return '';
+      const carreras = (u.carreras_destacadas || []).slice(0, 4).join(', ');
+      return `
+        <div class="flex items-center gap-3">
+          <div style="width:48px;height:48px;border-radius:10px;background:${u.color};display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:14px;">${u.sigla.slice(0,4)}</div>
+          <div class="min-w-0">
+            <div class="font-bold text-neutral-900">${u.sigla}</div>
+            <div class="text-xs text-neutral-500 truncate">${u.nombre}</div>
+          </div>
+        </div>
+        <p class="mt-3 text-sm text-neutral-700 line-clamp-3">${u.descripcion || ''}</p>
+        ${carreras ? `<p class="mt-2 text-xs text-neutral-500"><strong>Fuerte en:</strong> ${carreras}</p>` : ''}
+        <a href="/universidad/${u.slug}" class="mt-3 inline-block text-sm text-[#EB5E29] font-medium hover:underline">Ver ficha completa →</a>
+      `;
+    }
+
+    function tablaHtml(a, b) {
+      if (!a || !b) return '';
+      if (a.slug === b.slug) return '<div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-900">Elegí dos universidades distintas para compararlas.</div>';
+      const rows = [
+        ['Tipo', a.tipo, b.tipo],
+        ['País', a.pais, b.pais],
+        ['Ciudad', a.ciudad, b.ciudad],
+        ['Alumnos (aprox)', a.alumnos_aprox, b.alumnos_aprox],
+        ['Año de fundación', a.anio_fundacion || '—', b.anio_fundacion || '—'],
+        ['Sedes', a.sedes || a.ciudad, b.sedes || b.ciudad],
+        ['Carreras destacadas', (a.carreras_destacadas || []).join(', '), (b.carreras_destacadas || []).join(', ')],
+        ['Costo', a.tipo === 'nacional' || a.tipo === 'provincial' ? 'Gratuita' : 'Arancelada', b.tipo === 'nacional' || b.tipo === 'provincial' ? 'Gratuita' : 'Arancelada'],
+      ];
+      return `
+        <h2 class="text-2xl font-bold text-neutral-900">Comparación directa</h2>
+        <div class="mt-4 overflow-x-auto rounded-xl border border-neutral-200">
+          <table class="w-full text-sm">
+            <thead class="bg-neutral-50"><tr><th class="px-4 py-3 text-left font-semibold">Criterio</th><th class="px-4 py-3 text-left font-semibold">${a.sigla}</th><th class="px-4 py-3 text-left font-semibold">${b.sigla}</th></tr></thead>
+            <tbody class="divide-y divide-neutral-100">
+              ${rows.map(([k,x,y]) => `<tr><td class="px-4 py-3 font-medium text-neutral-900">${k}</td><td class="px-4 py-3 text-neutral-700">${x}</td><td class="px-4 py-3 text-neutral-700">${y}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <a href="/universidad/${a.slug}" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ver ${a.sigla} completo →</a>
+          <a href="/universidad/${b.slug}" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ver ${b.sigla} completo →</a>
+        </div>
+      `;
+    }
+
+    function render() {
+      const a = byslug[selA.value];
+      const b = byslug[selB.value];
+      cardA.innerHTML = cardHtml(a);
+      cardB.innerHTML = cardHtml(b);
+      tabla.innerHTML = tablaHtml(a, b);
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('a', selA.value);
+        url.searchParams.set('b', selB.value);
+        window.history.replaceState({}, '', url);
+      } catch {}
+    }
+
+    try {
+      const url = new URL(window.location.href);
+      const a = url.searchParams.get('a');
+      const b = url.searchParams.get('b');
+      if (a && byslug[a]) selA.value = a;
+      if (b && byslug[b]) selB.value = b;
+    } catch {}
+
+    selA.addEventListener('change', render);
+    selB.addEventListener('change', render);
+    document.getElementById('btn-share').addEventListener('click', () => {
+      const a = byslug[selA.value]; const b = byslug[selB.value];
+      if (!a || !b) return;
+      const txt = `Comparación ${a.sigla} vs ${b.sigla}: https://muyapp.com/comparar-universidades?a=${a.slug}&b=${b.slug}`;
+      window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+    });
+
+    render();
+  </script>
+</Layout>

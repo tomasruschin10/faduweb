@@ -1,6 +1,12 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 const canonicalUrl = "https://muyapp.com/como-anotarse-up";
+const howToSchema = {"@context":"https://schema.org","@type":"HowTo","name":"Cómo anotarse en UP 2027","description":"Pasos para inscribirte en la Universidad de Palermo.","step":[
+  {"@type":"HowToStep","name":"Preinscripción online","text":"palermo.edu: elegís carrera, modalidad y turno."},
+  {"@type":"HowToStep","name":"Entrevista vocacional","text":"Breve, con orientación. No eliminatoria."},
+  {"@type":"HowToStep","name":"Documentación","text":"DNI, título secundario, 2 fotos 4x4, analítico parcial si estás terminando el secundario."},
+  {"@type":"HowToStep","name":"Curso de ingreso","text":"3-5 semanas. Nivelatorio, no eliminatorio. Cohortes de febrero y agosto."}
+]};
 const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"¿Tiene examen de ingreso UP?","acceptedAnswer":{"@type":"Answer","text":"No tiene examen eliminatorio. Hay entrevista y curso de ingreso introductorio, pero no es selectivo en la mayoría de las carreras."}},
   {"@type":"Question","name":"¿Cuánto sale UP 2027?","acceptedAnswer":{"@type":"Answer","text":"El arancel mensual está entre $500.000 y $700.000 ARS según carrera (aprox. 2027), más matrícula anual. Consultá siempre valores actualizados en palermo.edu."}},
@@ -9,6 +15,7 @@ const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity
 ---
 <Layout title="Cómo anotarse en UP (Universidad de Palermo) 2027" description="Inscripción UP 2027: pasos, costos, carreras, becas y qué esperar del proceso de ingreso." url={canonicalUrl}>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} slot="head" />
   <main class="bg-white">
     <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16"><div class="mx-auto max-w-4xl px-6"><h1 class="text-4xl font-bold text-neutral-900 md:text-5xl">Cómo anotarse en UP 2027</h1><p class="mt-5 text-lg text-neutral-700">UP tiene 100+ carreras de grado y posgrado. El ingreso es simple: no hay examen eliminatorio en la mayoría.</p></div></section>
     <section class="bg-white py-14"><div class="mx-auto max-w-4xl px-6 space-y-8">

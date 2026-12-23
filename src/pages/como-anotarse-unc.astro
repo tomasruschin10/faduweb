@@ -1,6 +1,12 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 const canonicalUrl = "https://muyapp.com/como-anotarse-unc";
+const howToSchema = {"@context":"https://schema.org","@type":"HowTo","name":"Cómo anotarse en la UNC 2027","description":"Pasos para inscribirte en la Universidad Nacional de Córdoba.","step":[
+  {"@type":"HowToStep","name":"Preinscripción online","text":"preinscripciones.unc.edu.ar entre septiembre y diciembre del año previo."},
+  {"@type":"HowToStep","name":"Confirmación presencial","text":"DNI, título secundario (o constancia), fotocarnet, partida de nacimiento, en la facultad elegida."},
+  {"@type":"HowToStep","name":"CINE","text":"Ciclo de Introducción a la Educación Superior. 4-8 semanas en febrero/marzo."},
+  {"@type":"HowToStep","name":"Inicio de cursada","text":"Marzo/abril. Eliminatorio en Medicina, Odontología y Enfermería; nivelatorio en el resto."}
+]};
 const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"¿Cuándo abre la inscripción en UNC?","acceptedAnswer":{"@type":"Answer","text":"La preinscripción al ciclo lectivo suele abrir entre septiembre y octubre del año previo, en el portal preinscripciones.unc.edu.ar."}},
   {"@type":"Question","name":"¿UNC es gratuita?","acceptedAnswer":{"@type":"Answer","text":"Sí. Es universidad pública nacional. El grado es totalmente gratuito, incluso para extranjeros con residencia."}},
@@ -9,6 +15,7 @@ const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity
 ---
 <Layout title="Cómo anotarse en UNC 2027: inscripción y CINE" description="Inscripción UNC 2027 paso a paso: preinscripción, documentación, ingreso (CINE) y qué facultades tienen eliminatorio." url={canonicalUrl}>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} slot="head" />
   <main class="bg-white">
     <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16"><div class="mx-auto max-w-4xl px-6"><h1 class="text-4xl font-bold text-neutral-900 md:text-5xl">Cómo anotarse en UNC 2027</h1><p class="mt-5 text-lg text-neutral-700">La Universidad Nacional de Córdoba es la más antigua del país (1613) y la segunda más grande. 15 facultades y 100+ carreras.</p></div></section>
     <section class="bg-white py-14"><div class="mx-auto max-w-4xl px-6 space-y-8">

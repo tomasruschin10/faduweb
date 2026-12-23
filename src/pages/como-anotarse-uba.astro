@@ -2,6 +2,19 @@
 import Layout from "@/layouts/Layout.astro";
 
 const canonicalUrl = "https://muyapp.com/como-anotarse-uba";
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Cómo anotarse en la UBA 2027",
+  "description": "Pasos para inscribirte en la Universidad de Buenos Aires: preinscripción online, documentación, CBC e inicio de cursada.",
+  "totalTime": "PT30M",
+  "step": [
+    { "@type": "HowToStep", "name": "Preinscripción online", "text": "Entrás a inscripcion.uba.ar entre octubre y diciembre. Elegís carrera y sede del CBC." },
+    { "@type": "HowToStep", "name": "Entrega de documentación", "text": "DNI, título secundario (o constancia en trámite), partida de nacimiento, foto 4x4." },
+    { "@type": "HowToStep", "name": "Confirmación del CBC", "text": "Elegís comisiones del CBC y confirmás la asistencia a tu facultad asignada." },
+    { "@type": "HowToStep", "name": "Inicio de cursada", "text": "El ciclo arranca en marzo/abril. Hacés 6 materias del CBC distribuidas en 2 cuatrimestres." }
+  ]
+};
 const seoTitle = "Cómo anotarse a la UBA 2027 — Guía paso a paso | Muy App";
 const seoDesc = "Guía actualizada para inscribirte a la UBA: requisitos, documentación, fechas, cómo elegir carrera y el paso a paso del CBC. Sin vueltas.";
 
@@ -36,6 +49,7 @@ const faqJsonLd = {
 <Layout title={seoTitle} description={seoDesc} url={canonicalUrl} hideCreateOpinionBtn={true}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
   <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} slot="head" />
 
   <main class="mx-auto max-w-3xl px-4 py-8">
     <header class="mb-8">
