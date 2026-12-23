@@ -1,0 +1,46 @@
+---
+import Layout from "@/layouts/Layout.astro";
+const canonicalUrl = "https://muyapp.com/uba-vs-uade";
+const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"¿UBA o UADE para Contador?","acceptedAnswer":{"@type":"Answer","text":"UBA (FCE) es la más tradicional, prestigiosa y gratis. UADE es más corta (4 años vs 5) y con perfil más práctico. UBA abre más puertas en lo corporativo clásico; UADE es más rápida."}},
+  {"@type":"Question","name":"¿UADE o UBA para trabajar antes?","acceptedAnswer":{"@type":"Answer","text":"UADE es más corta y tiene mucho vínculo con empresas, lo que ayuda a conseguir pasantías rápido. Pero UBA también permite trabajar mientras estudiás y tiene bolsa de trabajo propia."}},
+  {"@type":"Question","name":"¿Vale la pena pagar UADE?","acceptedAnswer":{"@type":"Answer","text":"Depende. Si valorás terminar en 4 años, estructura más empresarial y clases más chicas, UADE. Si priorizás no gastar y tener un título con mayor prestigio académico, UBA."}}
+]};
+const tabla = [
+  { criterio: "Tipo", a: "Pública nacional", b: "Privada" },
+  { criterio: "Costo", a: "Gratis", b: "$500.000-$750.000 ARS/mes" },
+  { criterio: "Duración promedio", a: "5-6 años", b: "4 años (varias carreras)" },
+  { criterio: "Alumnos", a: "400.000+", b: "40.000+" },
+  { criterio: "Prestigio académico", a: "Altísimo", b: "Medio-alto (muy fuerte en negocios)" },
+  { criterio: "Perfil", a: "Académico, diverso, politizado", b: "Empresarial, pragmático" },
+  { criterio: "Modalidad", a: "Presencial (mayormente)", b: "Presencial, online o blended" },
+  { criterio: "Sedes", a: "CABA (varias)", b: "Monserrat + Belgrano + Pinamar + online" },
+];
+---
+<Layout title="UBA vs UADE 2027: cuál conviene — comparación directa" description="Comparación entre UBA y UADE: costo, duración, perfil, carreras fuertes y cuál conviene según tu caso." url={canonicalUrl}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24"><div class="mx-auto max-w-4xl px-6"><p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Comparación 2027</p><h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">UBA vs UADE</h1><p class="mt-5 text-lg text-neutral-700 max-w-3xl">La pública gigante y gratuita vs la privada de perfil empresarial. Comparamos para ayudarte a decidir.</p></div></section>
+    <section class="bg-white py-14"><div class="mx-auto max-w-4xl px-6 space-y-12">
+      <div class="grid gap-5 md:grid-cols-2">
+        <div class="rounded-2xl border-2 border-[#EB5E29] bg-white p-6"><h2 class="text-2xl font-bold text-neutral-900">UBA</h2><p class="mt-1 text-sm text-neutral-600">Universidad de Buenos Aires</p><p class="mt-4 text-neutral-700">Pública, gratuita, 400k alumnos. La más prestigiosa del país y una de las mejores de Latinoamérica.</p></div>
+        <div class="rounded-2xl border-2 border-neutral-200 bg-white p-6"><h2 class="text-2xl font-bold text-neutral-900">UADE</h2><p class="mt-1 text-sm text-neutral-600">Universidad Argentina de la Empresa</p><p class="mt-4 text-neutral-700">Privada con enfoque empresarial. Cuatrimestral intensiva. Mucha vinculación con el sector privado.</p></div>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold text-neutral-900">Comparación directa</h2>
+        <div class="mt-6 overflow-x-auto rounded-xl border border-neutral-200"><table class="w-full text-sm"><thead class="bg-neutral-50"><tr><th class="px-4 py-3 text-left font-semibold">Criterio</th><th class="px-4 py-3 text-left font-semibold">UBA</th><th class="px-4 py-3 text-left font-semibold">UADE</th></tr></thead><tbody class="divide-y divide-neutral-100">{tabla.map((r) => (<tr><td class="px-4 py-3 font-medium text-neutral-900">{r.criterio}</td><td class="px-4 py-3 text-neutral-700">{r.a}</td><td class="px-4 py-3 text-neutral-700">{r.b}</td></tr>))}</tbody></table></div>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold text-neutral-900">Cuál elegir</h2>
+        <div class="mt-4 space-y-3">
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Contador, Administración, Marketing</strong>: UADE es más corta (4 años) y práctica. UBA es gratis, más larga y con prestigio tradicional.</div>
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Economía</strong>: UBA tiene más tradición. UADE se enfoca más en aplicación.</div>
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Vivís en el interior y querés online</strong>: UADE tiene modalidad 100% online con título válido.</div>
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Trabajar mientras estudiás</strong>: UADE tiene menos carga horaria y más flexibilidad. UBA te exige más presencia.</div>
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">No podés pagar</strong>: UBA sin dudar.</div>
+        </div>
+      </div>
+      <div class="border-t border-neutral-200 pt-8"><h3 class="text-lg font-bold text-neutral-900">Más comparaciones</h3><div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><a href="/uba-vs-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UTN →</a><a href="/uba-vs-uca" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UCA →</a><a href="/up-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UP vs UADE →</a><a href="/uca-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UCA vs UADE →</a><a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking 2027 →</a></div></div>
+    </div></section>
+  </main>
+</Layout>

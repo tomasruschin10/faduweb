@@ -117,6 +117,11 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/administracion-uade`, changefreq: "monthly", priority: 0.9 },
     { loc: `${SITE}/becas-uade`, changefreq: "monthly", priority: 0.8 },
     { loc: `${SITE}/finales-uade`, changefreq: "monthly", priority: 0.75 },
+    // Comparadores UBA vs privadas / UNLP
+    { loc: `${SITE}/uba-vs-uca`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/uba-vs-uade`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/uba-vs-up`, changefreq: "monthly", priority: 0.9 },
+    { loc: `${SITE}/uba-vs-unlp`, changefreq: "monthly", priority: 0.9 },
   ];
 
   // Landings por universidad (Argentina + LatAm)

@@ -1,0 +1,46 @@
+---
+import Layout from "@/layouts/Layout.astro";
+const canonicalUrl = "https://muyapp.com/uba-vs-uca";
+const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"¿UBA o UCA para Derecho?","acceptedAnswer":{"@type":"Answer","text":"UBA Derecho tiene prestigio académico fuerte y es gratis. UCA tiene seguimiento personalizado y más contacto con estudios de prestigio desde temprano. Ambas tienen buen nombre en el mercado."}},
+  {"@type":"Question","name":"¿Vale la pena pagar UCA si existe la UBA?","acceptedAnswer":{"@type":"Answer","text":"Depende. UBA ofrece diversidad, prestigio y cero costo. UCA ofrece calendario más corto, seguimiento personalizado y networking con sectores tradicionales. Si valorás el acompañamiento y podés pagarlo, UCA. Si valorás experiencia universitaria más amplia, UBA."}},
+  {"@type":"Question","name":"¿Qué dura más, UBA o UCA?","acceptedAnswer":{"@type":"Answer","text":"UBA suele ser más larga en papel (5-6 años) pero depende del ritmo. UCA es cuatrimestral intensiva con cronograma predecible de 5 años."}}
+]};
+const tabla = [
+  { criterio: "Tipo", a: "Pública nacional", b: "Privada católica" },
+  { criterio: "Costo", a: "Gratis", b: "$800.000-$1.200.000 ARS/mes" },
+  { criterio: "Fundación", a: "1821", b: "1958" },
+  { criterio: "Alumnos", a: "400.000+", b: "25.000+" },
+  { criterio: "Prestigio académico", a: "Altísimo (top Latinoamérica)", b: "Alto (muy valorado por sector privado)" },
+  { criterio: "Duración promedio", a: "5-6 años (varía mucho)", b: "5 años (cronograma estable)" },
+  { criterio: "Clima", a: "Masivo, diverso, político", b: "Personalizado, tradicional" },
+  { criterio: "Sedes", a: "Buenos Aires", b: "Buenos Aires + Rosario + Mendoza + Paraná" },
+];
+---
+<Layout title="UBA vs UCA 2027: cuál conviene — comparación directa" description="Comparación entre Universidad de Buenos Aires y UCA: costos, duración, prestigio, carreras fuertes y cuál conviene según tu caso." url={canonicalUrl}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-16 md:py-24"><div class="mx-auto max-w-4xl px-6"><p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Comparación 2027</p><h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">UBA vs UCA</h1><p class="mt-5 text-lg text-neutral-700 max-w-3xl">La pública más grande del país vs la privada católica tradicional. Comparamos para ayudarte a decidir.</p></div></section>
+    <section class="bg-white py-14"><div class="mx-auto max-w-4xl px-6 space-y-12">
+      <div class="grid gap-5 md:grid-cols-2">
+        <div class="rounded-2xl border-2 border-[#EB5E29] bg-white p-6"><h2 class="text-2xl font-bold text-neutral-900">UBA</h2><p class="mt-1 text-sm text-neutral-600">Universidad de Buenos Aires</p><p class="mt-4 text-neutral-700">Pública, gratuita, masiva. La universidad más grande y prestigiosa del país. Diversa en perfiles y enfoques.</p></div>
+        <div class="rounded-2xl border-2 border-neutral-200 bg-white p-6"><h2 class="text-2xl font-bold text-neutral-900">UCA</h2><p class="mt-1 text-sm text-neutral-600">Universidad Católica Argentina</p><p class="mt-4 text-neutral-700">Privada católica. Seguimiento personalizado, perfil humanista, networking fuerte en sectores tradicionales.</p></div>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold text-neutral-900">Comparación directa</h2>
+        <div class="mt-6 overflow-x-auto rounded-xl border border-neutral-200"><table class="w-full text-sm"><thead class="bg-neutral-50"><tr><th class="px-4 py-3 text-left font-semibold">Criterio</th><th class="px-4 py-3 text-left font-semibold">UBA</th><th class="px-4 py-3 text-left font-semibold">UCA</th></tr></thead><tbody class="divide-y divide-neutral-100">{tabla.map((r) => (<tr><td class="px-4 py-3 font-medium text-neutral-900">{r.criterio}</td><td class="px-4 py-3 text-neutral-700">{r.a}</td><td class="px-4 py-3 text-neutral-700">{r.b}</td></tr>))}</tbody></table></div>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold text-neutral-900">Cuál elegir</h2>
+        <div class="mt-4 space-y-3">
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Derecho</strong>: UBA tiene prestigio académico más fuerte. UCA tiene mejor networking con estudios y sectores tradicionales.</div>
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Filosofía o Letras</strong>: UCA es referencia histórica. UBA tiene más diversidad.</div>
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Economía</strong>: UBA tiene más tradición ortodoxa. UCA está muy vinculada al sector privado.</div>
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">No podés pagar</strong>: UBA sin dudar. Es gratis y tiene nivel superior.</div>
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4"><strong class="text-neutral-900">Necesitás acompañamiento</strong>: UCA tiene clases más chicas y seguimiento.</div>
+        </div>
+      </div>
+      <div class="border-t border-neutral-200 pt-8"><h3 class="text-lg font-bold text-neutral-900">Más comparaciones</h3><div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><a href="/uba-vs-utn" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UTN →</a><a href="/uba-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UADE →</a><a href="/up-vs-uca" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UP vs UCA →</a><a href="/uca-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UCA vs UADE →</a><a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking 2027 →</a></div></div>
+    </div></section>
+  </main>
+</Layout>
