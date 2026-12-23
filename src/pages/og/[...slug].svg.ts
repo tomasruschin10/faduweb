@@ -53,6 +53,13 @@ export const GET: APIRoute = ({ params }) => {
     carrera: "CARRERA UBA · MUY APP",
     materia: "MATERIA UBA · MUY APP",
     facultad: "FACULTAD UBA · MUY APP",
+    universidad: "UNIVERSIDAD · MUY APP",
+    herramienta: "HERRAMIENTA GRATIS · MUY APP",
+    calculadora: "CALCULADORA · MUY APP",
+    simulador: "SIMULADOR · MUY APP",
+    comparador: "COMPARADOR · MUY APP",
+    ranking: "RANKING · MUY APP",
+    carrera_hub: "GUÍA DE CARRERA · MUY APP",
     pagina: "MUY APP · UBA",
   };
   const label = typeLabel[type] ?? typeLabel.pagina;
