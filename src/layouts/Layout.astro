@@ -11,6 +11,7 @@ import AppMetaTags from '@/components/shared/AppMetaTags.astro';
 import FacultyInitializer from '@/components/FacultyInitializer';
 import ContentLoader from '@/components/shared/ContentLoader';
 import GoogleAnalytics from '@/components/shared/GoogleAnalytics.astro';
+import SmartAppBanner from '@/components/shared/SmartAppBanner.astro';
 
 interface Props {
     title: string;
@@ -116,6 +117,7 @@ const { title, description, url, image, hideCreateOpinionBtn = false } = Astro.p
             <slot />
         </ContentLoader>
         <SiteMapFooter />
+        <SmartAppBanner />
         <footer class="border-t border-neutral-200 bg-white py-6">
           <div class="mx-auto max-w-6xl px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-neutral-500">
             <span>© {new Date().getFullYear()} Muy App — 20 mil estudiantes de las 13 facultades de la UBA. Hecha por estudiantes, para estudiantes.</span>

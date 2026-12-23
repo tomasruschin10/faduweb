@@ -1,0 +1,258 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const canonicalUrl = "https://muyapp.com/uba-o-privada";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Qué conviene más: UBA o una privada?", "acceptedAnswer": { "@type": "Answer", "text": "Depende de 6 factores principales: presupuesto, tiempo disponible, ciudad, tipo de carrera, tolerancia a clases masivas y si necesitás acompañamiento. UBA es gratis y de altísimo nivel, pero con cursada más larga y masiva. Las privadas son más caras pero suelen tener cronograma más predecible y clases más chicas." } },
+    { "@type": "Question", "name": "¿Las universidades privadas son mejores que la UBA?", "acceptedAnswer": { "@type": "Answer", "text": "No en términos académicos. UBA figura consistentemente entre las mejores universidades de Latinoamérica. Las privadas tienen otras ventajas: menor duración, clases más chicas, más vinculación con empresas." } },
+    { "@type": "Question", "name": "¿Cuánto cuesta estudiar en una privada en Argentina 2027?", "acceptedAnswer": { "@type": "Answer", "text": "Entre $500.000 y $1.200.000 ARS mensuales según universidad y carrera, más matrícula anual. Las más caras (UCA, Austral, Di Tella) están arriba de $1M/mes." } }
+  ],
+};
+---
+
+<Layout
+  title="¿UBA o privada? Simulador 2027: cuál te conviene en 2 minutos"
+  description="Simulador gratuito para decidir entre UBA y una privada. 8 preguntas con lógica real y recomendación personalizada."
+  url={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-orange-50 via-white to-white py-12 md:py-16">
+      <div class="mx-auto max-w-4xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Simulador 2027</p>
+        <h1 class="mt-3 text-4xl font-bold text-neutral-900 md:text-5xl">¿UBA o privada?</h1>
+        <p class="mt-5 text-lg text-neutral-700 max-w-3xl">8 preguntas y te decimos qué te conviene según tu situación real. Con recomendación de 2-3 universidades específicas al final.</p>
+      </div>
+    </section>
+
+    <section class="bg-white py-10">
+      <div class="mx-auto max-w-2xl px-6">
+        <div id="quiz" class="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm"></div>
+      </div>
+    </section>
+
+    <section class="bg-neutral-50 py-10 mt-8">
+      <div class="mx-auto max-w-3xl px-6">
+        <h2 class="text-2xl font-bold text-neutral-900">Guía rápida: UBA vs privada</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-neutral-200 bg-white p-5">
+            <h3 class="font-bold text-neutral-900">UBA — ventajas</h3>
+            <ul class="mt-3 space-y-1.5 text-sm text-neutral-700">
+              <li>• Gratuita</li>
+              <li>• Mejor nivel académico del país</li>
+              <li>• Diversidad total</li>
+              <li>• Reconocimiento internacional</li>
+              <li>• Todas las carreras disponibles</li>
+            </ul>
+          </div>
+          <div class="rounded-xl border border-neutral-200 bg-white p-5">
+            <h3 class="font-bold text-neutral-900">Privada — ventajas</h3>
+            <ul class="mt-3 space-y-1.5 text-sm text-neutral-700">
+              <li>• Cursada más corta (4-5 años)</li>
+              <li>• Clases más chicas, más seguimiento</li>
+              <li>• Cronograma predecible</li>
+              <li>• Vinculación directa con empresas</li>
+              <li>• 2 cohortes por año en varias</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-neutral-200 pt-6">
+          <h3 class="text-lg font-bold text-neutral-900">Comparaciones detalladas</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/uba-vs-uca" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UCA →</a>
+            <a href="/uba-vs-uade" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UADE →</a>
+            <a href="/uba-vs-up" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">UBA vs UP →</a>
+            <a href="/comparar-universidades" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Comparar cualquier 2 →</a>
+            <a href="/ranking-universidades-argentina-2027" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Ranking 2027 →</a>
+            <a href="/que-carrera-uba" class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">Quiz: qué carrera →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    (function() {
+      const PREGUNTAS = [
+        {
+          q: "¿Podés pagar una cuota de $500.000+ por mes durante toda la carrera?",
+          opts: [
+            { t: "No puedo pagar nada", w: { uba: 5, privada: -5 } },
+            { t: "Podría pagar hasta $500.000/mes", w: { uba: 2, privada: 1 } },
+            { t: "Puedo pagar hasta $1.000.000/mes", w: { uba: 0, privada: 3 } },
+            { t: "No es problema el costo", w: { uba: -1, privada: 4 } },
+          ],
+        },
+        {
+          q: "¿Qué carrera querés estudiar?",
+          opts: [
+            { t: "Medicina", w: { uba: 4, privada: -2, recs: ["uba", "unlp", "unc"] } },
+            { t: "Derecho / Abogacía", w: { uba: 3, privada: 2, recs: ["uba", "uca", "udesa"] } },
+            { t: "Ingeniería / Sistemas", w: { uba: 3, privada: 2, recs: ["uba", "utn", "itba"] } },
+            { t: "Diseño / Publicidad / Arquitectura", w: { uba: 2, privada: 3, recs: ["uba", "up", "uade"] } },
+            { t: "Contador / Admin / Economía", w: { uba: 2, privada: 3, recs: ["uba", "uade", "austral"] } },
+            { t: "Psicología / Humanidades", w: { uba: 3, privada: 1, recs: ["uba", "uca", "up"] } },
+            { t: "Marketing / Comercial", w: { uba: 0, privada: 4, recs: ["uade", "up", "uca"] } },
+            { t: "Otra / No estoy seguro", w: { uba: 2, privada: 2 } },
+          ],
+        },
+        {
+          q: "¿En qué ciudad vivís o querés estudiar?",
+          opts: [
+            { t: "CABA / GBA", w: { uba: 3, privada: 2, recs: ["uba", "up", "uade"] } },
+            { t: "La Plata", w: { uba: -2, privada: -2, recs: ["unlp"] } },
+            { t: "Córdoba", w: { uba: -3, privada: 0, recs: ["unc", "ucc"] } },
+            { t: "Rosario / Santa Fe", w: { uba: -1, privada: 0, recs: ["unr", "uca"] } },
+            { t: "Mendoza", w: { uba: -2, privada: 0, recs: ["uncuyo", "uca"] } },
+            { t: "Otro interior del país", w: { uba: -2, privada: 1 } },
+          ],
+        },
+        {
+          q: "¿Querés terminar la carrera lo más rápido posible?",
+          opts: [
+            { t: "Sí, es prioridad terminar en 4-5 años", w: { uba: -2, privada: 4 } },
+            { t: "Me gustaría terminar en tiempo pero no es urgente", w: { uba: 1, privada: 2 } },
+            { t: "No me importa, prefiero tomarme el tiempo que haga falta", w: { uba: 3, privada: -1 } },
+          ],
+        },
+        {
+          q: "¿Qué tipo de clases preferís?",
+          opts: [
+            { t: "Clases chicas, con seguimiento personalizado", w: { uba: -2, privada: 4 } },
+            { t: "Me da lo mismo", w: { uba: 1, privada: 1 } },
+            { t: "Clases grandes, autonomía total, elegir cuándo ir", w: { uba: 4, privada: -2 } },
+          ],
+        },
+        {
+          q: "¿Vas a trabajar mientras estudiás?",
+          opts: [
+            { t: "Sí, jornada completa", w: { uba: 2, privada: 1 } },
+            { t: "Sí, medio tiempo", w: { uba: 2, privada: 2 } },
+            { t: "No, solo estudio", w: { uba: 2, privada: 2 } },
+          ],
+        },
+        {
+          q: "¿Qué valorás más de una universidad?",
+          opts: [
+            { t: "Prestigio académico y nivel de los docentes", w: { uba: 4, privada: 1 } },
+            { t: "Networking con empresas y pasantías", w: { uba: 0, privada: 4 } },
+            { t: "Vida universitaria (centros de estudiantes, extensión, movilizaciones)", w: { uba: 4, privada: -2 } },
+            { t: "Infraestructura, campus moderno, servicios", w: { uba: -2, privada: 4 } },
+          ],
+        },
+        {
+          q: "¿Qué tanto te importa el prestigio / marca de la universidad en tu CV?",
+          opts: [
+            { t: "Mucho, quiero el nombre más fuerte posible", w: { uba: 4, privada: 2 } },
+            { t: "Me importa pero no es lo principal", w: { uba: 2, privada: 2 } },
+            { t: "Nada, me importa aprender", w: { uba: 2, privada: 2 } },
+          ],
+        },
+      ];
+
+      const UNIS = {
+        uba: { nombre: "UBA", url: "/universidad/uba", desc: "La más grande, gratis, prestigio altísimo." },
+        unlp: { nombre: "UNLP", url: "/universidad/unlp", desc: "Pública de La Plata, 17 facultades, gratis." },
+        unc: { nombre: "UNC", url: "/universidad/unc", desc: "Pública de Córdoba, la más antigua del país." },
+        utn: { nombre: "UTN", url: "/universidad/utn", desc: "Pública especializada en ingeniería. 30 regionales." },
+        up: { nombre: "UP", url: "/universidad/up", desc: "Privada líder en Diseño, Publicidad, Arquitectura." },
+        uca: { nombre: "UCA", url: "/universidad/uca", desc: "Privada católica, fuerte en Derecho y Humanidades." },
+        uade: { nombre: "UADE", url: "/universidad/uade", desc: "Privada con perfil empresarial. 4 años, intensivo." },
+        udesa: { nombre: "UdeSA", url: "/universidad/udesa", desc: "Privada top, perfil híbrido negocios + humanidades." },
+        austral: { nombre: "Austral", url: "/universidad/austral", desc: "Privada premium, Business School fuerte." },
+        itba: { nombre: "ITBA", url: "/universidad/itba", desc: "Privada top en Ingeniería y Tecnología." },
+        ucc: { nombre: "UCC", url: "/universidad/ucc", desc: "Universidad Católica de Córdoba." },
+        unr: { nombre: "UNR", url: "/universidad/unr", desc: "Pública de Rosario." },
+        uncuyo: { nombre: "UNCuyo", url: "/universidad/uncuyo", desc: "Pública de Mendoza." },
+      };
+
+      let idx = 0;
+      let score = { uba: 0, privada: 0 };
+      let recs = [];
+      const quizEl = document.getElementById('quiz');
+
+      function render() {
+        if (idx >= PREGUNTAS.length) return result();
+        const p = PREGUNTAS[idx];
+        quizEl.innerHTML = `
+          <div class="flex items-center justify-between mb-5">
+            <span class="text-xs font-semibold text-[#EB5E29]">Pregunta ${idx + 1} de ${PREGUNTAS.length}</span>
+            <span class="text-xs text-neutral-500">${Math.round(((idx) / PREGUNTAS.length) * 100)}%</span>
+          </div>
+          <div class="h-1.5 w-full rounded-full bg-neutral-100 mb-6">
+            <div style="width:${(idx / PREGUNTAS.length) * 100}%" class="h-full rounded-full bg-[#EB5E29] transition-all"></div>
+          </div>
+          <h2 class="text-xl font-bold text-neutral-900">${p.q}</h2>
+          <div class="mt-5 space-y-2">
+            ${p.opts.map((o, i) => `<button data-i="${i}" class="w-full text-left rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 hover:border-[#EB5E29] hover:bg-orange-50">${o.t}</button>`).join('')}
+          </div>
+          ${idx > 0 ? '<button id="back" class="mt-4 text-xs text-neutral-500 hover:text-neutral-900">← Volver</button>' : ''}
+        `;
+        quizEl.querySelectorAll('[data-i]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const i = parseInt(btn.dataset.i, 10);
+            const w = p.opts[i].w;
+            score.uba += (w.uba || 0);
+            score.privada += (w.privada || 0);
+            if (w.recs) recs.push(...w.recs);
+            idx++;
+            render();
+          });
+        });
+        const back = document.getElementById('back');
+        if (back) back.addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+      }
+
+      function result() {
+        const diff = score.uba - score.privada;
+        let veredicto, color, emoji;
+        if (diff >= 8) { veredicto = "Pública gratuita (UBA/UNLP/UNC)"; color = "emerald"; emoji = "🎓"; }
+        else if (diff >= 3) { veredicto = "Más probable pública"; color = "emerald"; emoji = "📘"; }
+        else if (diff > -3) { veredicto = "Depende, ambas son opción válida"; color = "amber"; emoji = "⚖️"; }
+        else if (diff > -8) { veredicto = "Más probable privada"; color = "orange"; emoji = "🏛️"; }
+        else { veredicto = "Universidad privada"; color = "orange"; emoji = "💼"; }
+
+        // Deduplicar recomendaciones y limitar a 3
+        const uniqRecs = Array.from(new Set(recs)).slice(0, 3);
+        const recsHtml = uniqRecs.map((slug) => {
+          const u = UNIS[slug];
+          if (!u) return '';
+          return `<a href="${u.url}" class="block rounded-xl border border-neutral-200 bg-white p-4 hover:border-[#EB5E29]"><div class="font-bold text-neutral-900">${u.nombre}</div><div class="text-sm text-neutral-600 mt-1">${u.desc}</div></a>`;
+        }).join('');
+
+        quizEl.innerHTML = `
+          <div class="text-center">
+            <div class="text-5xl mb-3">${emoji}</div>
+            <h2 class="text-2xl font-bold text-neutral-900">${veredicto}</h2>
+            <p class="mt-2 text-sm text-neutral-600">Basado en tus respuestas</p>
+          </div>
+          ${uniqRecs.length > 0 ? `
+            <div class="mt-6">
+              <h3 class="text-sm font-semibold text-neutral-900">Universidades que mejor encajan con vos:</h3>
+              <div class="mt-3 space-y-2">${recsHtml}</div>
+            </div>
+          ` : ''}
+          <div class="mt-6 border-t border-neutral-200 pt-5 flex items-center gap-3">
+            <button id="share" class="rounded-lg border border-[#EB5E29] text-[#EB5E29] text-sm font-semibold px-4 py-2 hover:bg-orange-50">Compartir por WhatsApp</button>
+            <button id="restart" class="text-sm text-neutral-500 hover:text-neutral-900">Volver a empezar</button>
+          </div>
+        `;
+        document.getElementById('restart').addEventListener('click', () => {
+          idx = 0; score = { uba: 0, privada: 0 }; recs = []; render();
+        });
+        document.getElementById('share').addEventListener('click', () => {
+          const txt = `Según el simulador de Muy App me conviene: ${veredicto}. Probalo acá: https://muyapp.com/uba-o-privada`;
+          window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+        });
+      }
+
+      render();
+    })();
+  </script>
+</Layout>
