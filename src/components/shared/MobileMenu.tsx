@@ -6,6 +6,7 @@ import CreateOpinionButton from "../shared/CreateOpinionButton";
 import AuthButton from "../shared/AuthButton";
 
 const PUBLIC_LINKS = [
+  { label: "Asistente", href: "/asistente" },
   { label: "Opiniones", href: "/mis-opiniones" },
   { label: "Ofertas", href: "/ofertas" },
   { label: "Blog", href: "/blog" },
