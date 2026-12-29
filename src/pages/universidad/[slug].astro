@@ -8,6 +8,12 @@ import { fetchUniversityWaitlistCount, PUBLIC_API_BASE } from "@/lib/ssr-api";
 export const prerender = false;
 
 const { slug } = Astro.params as { slug: string };
+
+// UBA ya es el producto vivo (no una landing de "próximamente"): redirigimos a /facultades.
+if (slug?.toLowerCase() === "uba") {
+  return Astro.redirect("/facultades", 301);
+}
+
 const uni = getUniversidadBySlug(slug);
 
 if (!uni) {
