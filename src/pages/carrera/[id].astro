@@ -5,6 +5,7 @@ import {
   fetchCareerById,
   fetchAllSubjects,
   fetchOpinions,
+  fetchCareersByFaculty,
   type WebOpinion,
   type Subject,
 } from "@/lib/ssr-api";
@@ -46,6 +47,13 @@ for (const s of subjects) {
 const facultySlug = career.faculty_id
   ? getFacultySlugById(career.faculty_id)
   : undefined;
+
+// Carreras hermanas de la misma facultad (interlinking: reparte autoridad)
+const siblingCareers = career.faculty_id
+  ? (await fetchCareersByFaculty(career.faculty_id))
+      .filter((c) => c.id !== career.id && c.name)
+      .slice(0, 12)
+  : [];
 
 const canonicalUrl = `https://muyapp.com/carrera/${career.id}`;
 
@@ -313,6 +321,19 @@ function preview(input: string | null | undefined, max = 160): string {
           </div>
         </div>
       </section>
+    )}
+
+    {siblingCareers.length > 0 && (
+    <section class="border-t border-neutral-100 bg-neutral-50 py-10">
+      <div class="mx-auto max-w-5xl px-6">
+        <h2 class="text-xl font-bold text-neutral-900">Otras carreras{facultySlug ? ` de ${facultySlug.shortName}` : " de la UBA"}</h2>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {siblingCareers.map((c) => (
+            <a href={`/carrera/${c.id}`} class="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-800 transition hover:border-[#EB5E29] hover:text-[#EB5E29]">{c.name} →</a>
+          ))}
+        </div>
+      </div>
+    </section>
     )}
 
     <!-- GUÍAS UBA (interlinking) -->
