@@ -227,6 +227,32 @@ export const GET: APIRoute = async () => {
       console.error("[sitemap] fetchCareersWithCorrelatives failed:", e);
     }
 
+    // CBC por carrera — solo carreras que tienen materias de CBC cargadas.
+    // El label no es uniforme (Ciclo Básico Común / Primer Ciclo - CBC /
+    // Primer Año (CBC) / CBC (o UBA XXI)), por eso el match es por regex.
+    try {
+      const CBC_SITEMAP_RE = /b[a\u00e1]sico com[u\u00fa]n|cbc/i;
+      const careerById = new Map(careers.map((c) => [c.id, c]));
+      const cbcCareerIds = new Set<number>();
+      for (const s of subjects) {
+        const nm = s.subjectCategory?.name || "";
+        if (!CBC_SITEMAP_RE.test(nm)) continue;
+        const cid = s.career_id ?? s.subjectCategory?.career_id ?? null;
+        if (cid != null) cbcCareerIds.add(cid);
+      }
+      for (const cid of cbcCareerIds) {
+        const c = careerById.get(cid);
+        if (!c) continue;
+        entries.push({
+          loc: `${SITE}/cbc/${c.id}/${slugify(c.name)}`,
+          changefreq: "monthly",
+          priority: 0.7,
+        });
+      }
+    } catch (e) {
+      console.error("[sitemap] CBC block failed:", e);
+    }
+
     for (const s of subjects) {
       if (!s.opinionsCount) continue;
       entries.push({
