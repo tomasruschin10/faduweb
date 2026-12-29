@@ -1,7 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { fetchCareerById, fetchCareerPublicSubjects } from "@/lib/ssr-api";
-import { getFacultySlugById, slugify } from "@/lib/faculty-slug";
+import { slugify } from "@/lib/faculty-slug";
 
 const { id } = Astro.params as { id: string; slug: string };
 const careerId = Number(id);
@@ -33,10 +33,6 @@ if (cbcSubjects.length === 0) {
   return new Response("CBC no disponible para esta carrera", { status: 404 });
 }
 
-const facultySlug = career.faculty_id
-  ? getFacultySlugById(career.faculty_id)
-  : undefined;
-const facShort = facultySlug?.shortName ?? "UBA";
 const NEXT_YEAR = new Date().getFullYear() + 1;
 const careerSlug = slugify(career.name);
 const canonicalUrl = `https://muyapp.com/cbc/${career.id}/${careerSlug}`;
@@ -112,8 +108,8 @@ const faqJsonLd = {
       </h1>
       <p class="mt-3 text-lg text-neutral-700">
         Estas son las {cbcSubjects.length} materias que tenés que cursar en el CBC
-        antes de entrar de lleno a {career.name} en {facShort}. Son el primer paso
-        de la carrera.
+        antes de arrancar con la carrera de {career.name} en la UBA. Son el primer
+        paso de todo.
       </p>
     </header>
 
