@@ -1,0 +1,124 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { fetchSubjectRanking, type RankingRow } from "@/lib/ssr-api";
+import { slugify } from "@/lib/faculty-slug";
+
+const canonicalUrl = "https://muyapp.com/materias-mejores-docentes-uba";
+const NEXT_YEAR = new Date().getFullYear() + 1;
+
+const all: RankingRow[] = await fetchSubjectRanking("teachers", 1);
+const robust = all.filter((r) => r.votes >= 15 && r.name);
+const totalRatings = all.reduce((acc, r) => acc + (r.votes || 0), 0);
+const totalMaterias = all.length;
+
+const best = robust.slice(0, 30);
+const hasData = best.length > 0;
+
+const fmt = (n: number) => n.toLocaleString("es-AR");
+const ratingsLabel = totalRatings >= 1000 ? `más de ${Math.floor(totalRatings / 1000)}.000` : `${totalRatings}`;
+
+const seoTitle = hasData
+  ? `Materias con mejores docentes de la UBA ${NEXT_YEAR}: ranking según ${ratingsLabel} calificaciones | Muy App`
+  : `Materias con mejores docentes de la UBA ${NEXT_YEAR} | Muy App`;
+const seoDesc = `Las materias mejor calificadas por sus docentes en la UBA, según ${ratingsLabel} calificaciones reales de estudiantes. Con foco en FADU.`.slice(0, 160);
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "¿Cómo se mide la calidad docente de una materia?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: `Con la calificación del 1 al 5 que los estudiantes dejan en la app sobre los docentes de cada materia al terminar de cursarla. Hoy son ${hasData ? ratingsLabel : "miles de"} calificaciones. El ranking muestra el promedio por materia, con un mínimo de votos para que sea representativo.`,
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿La calidad docente es igual en todas las cátedras?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. Dentro de una misma materia, la cátedra cambia muchísimo la experiencia. Por eso conviene mirar las opiniones de cada cátedra antes de anotarte, no solo el promedio de la materia.",
+      },
+    },
+  ],
+};
+---
+
+<Layout title={seoTitle} description={seoDesc} url={canonicalUrl} hideCreateOpinionBtn={true}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
+  <main class="mx-auto max-w-3xl px-4 py-8">
+    <header class="mb-8">
+      <p class="text-sm font-semibold uppercase tracking-wider text-[#EB5E29]">Ranking {NEXT_YEAR}</p>
+      <h1 class="mt-2 text-3xl font-bold leading-tight text-neutral-900 md:text-4xl">
+        Las materias con mejores docentes de la UBA
+      </h1>
+      {hasData ? (
+        <p class="mt-3 text-lg text-neutral-700">
+          Según <strong>{ratingsLabel} calificaciones de estudiantes</strong> que puntúan,
+          del 1 al 5, la calidad docente de cada materia que cursaron, sobre {fmt(totalMaterias)} materias.
+          Mostramos las que tienen al menos 15 calificaciones para que el promedio sea representativo.
+        </p>
+      ) : (
+        <p class="mt-3 text-lg text-neutral-700">
+          Las materias mejor calificadas por sus docentes en la UBA, según la experiencia de
+          los estudiantes que ya las cursaron.
+        </p>
+      )}
+    </header>
+
+    {hasData && (
+      <>
+        <section class="mb-10">
+          <h2 class="mb-3 text-xl font-semibold text-neutral-900">Las 30 materias con mejores docentes</h2>
+          <div class="overflow-hidden rounded-xl border border-neutral-200">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-neutral-50 text-xs uppercase text-neutral-500">
+                <tr>
+                  <th class="px-3 py-2 font-medium">#</th>
+                  <th class="px-3 py-2 font-medium">Materia</th>
+                  <th class="px-3 py-2 text-right font-medium">Docentes</th>
+                  <th class="px-3 py-2 text-right font-medium">Votos</th>
+                </tr>
+              </thead>
+              <tbody>
+                {best.map((r, i) => (
+                  <tr class="border-t border-neutral-100">
+                    <td class="px-3 py-2 text-neutral-400">{i + 1}</td>
+                    <td class="px-3 py-2">
+                      <a href={`/materia/${r.id}/${slugify(r.name)}`} class="font-medium text-neutral-900 hover:text-[#EB5E29]">{r.name}</a>
+                      {r.faculty && <span class="block text-xs text-neutral-500">{r.faculty}</span>}
+                    </td>
+                    <td class="px-3 py-2 text-right font-semibold text-emerald-600">{r.score.toFixed(2)}<span class="text-xs text-neutral-400">/5</span></td>
+                    <td class="px-3 py-2 text-right text-neutral-500">{r.votes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="mb-10 rounded-xl border border-neutral-200 bg-neutral-50 p-5 text-sm text-neutral-700">
+          <p>
+            <strong>Nota honesta sobre la muestra:</strong> la mayoría de las calificaciones
+            vienen de estudiantes de FADU (Diseño y Arquitectura), que es donde la app tiene
+            más uso. Por eso el ranking es más sólido ahí y lo vamos ampliando a medida que
+            más estudiantes califican. Mostramos solo las materias mejor calificadas.
+          </p>
+        </section>
+      </>
+    )}
+
+    <section class="mb-6 rounded-xl border border-neutral-200 bg-white p-5">
+      <h2 class="mb-2 text-lg font-semibold text-neutral-900">Antes de anotarte, mirá la cátedra</h2>
+      <p class="mb-4 text-neutral-700">La experiencia real depende muchísimo de la cátedra. En Muy App tenés opiniones de estudiantes que ya la cursaron, cátedra por cátedra.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/materias-mas-dificiles-uba" class="inline-flex items-center rounded-full border border-neutral-300 bg-white px-5 py-2.5 font-medium text-neutral-900 hover:bg-neutral-50">Más difíciles →</a>
+        <a href="/materias-mas-caras-uba" class="inline-flex items-center rounded-full border border-neutral-300 bg-white px-5 py-2.5 font-medium text-neutral-900 hover:bg-neutral-50">Más caras →</a>
+        <a href="/materias-mas-practicas-uba" class="inline-flex items-center rounded-full border border-neutral-300 bg-white px-5 py-2.5 font-medium text-neutral-900 hover:bg-neutral-50">Más prácticas →</a>
+        <a href="/download" class="inline-flex items-center rounded-full bg-neutral-900 px-5 py-2.5 font-medium text-white hover:bg-neutral-800">Bajar la app</a>
+      </div>
+    </section>
+  </main>
+</Layout>

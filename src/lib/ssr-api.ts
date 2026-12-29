@@ -661,3 +661,34 @@ export async function fetchDifficultyRanking(min = 5): Promise<DifficultyRow[]> 
     votes: Number(r.votes),
   }));
 }
+
+// ── Ranking genérico de materias por eje de calificación ─────────────────────
+export type RankingRow = {
+  id: number;
+  name: string;
+  faculty_id: number | null;
+  faculty: string | null;
+  score: number;
+  votes: number;
+};
+
+/**
+ * GET /subject/meta/subject-ranking?metric=M&min=N — materias ordenadas por el
+ * promedio del eje M (difficulty | cost | teachers | practical), escala 1-5,
+ * según las calificaciones de estudiantes en la app. Público. [] si falla.
+ */
+export async function fetchSubjectRanking(
+  metric: "difficulty" | "cost" | "teachers" | "practical",
+  min = 5,
+): Promise<RankingRow[]> {
+  const data = await fetchJson<any[]>(`/subject/meta/subject-ranking?metric=${metric}&min=${min}`);
+  if (!Array.isArray(data)) return [];
+  return data.map((r) => ({
+    id: Number(r.id),
+    name: String(r.name ?? ""),
+    faculty_id: r.faculty_id != null ? Number(r.faculty_id) : null,
+    faculty: r.faculty ?? null,
+    score: Number(r.score),
+    votes: Number(r.votes),
+  }));
+}
