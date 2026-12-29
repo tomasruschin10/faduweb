@@ -45,11 +45,18 @@ const AiAsistenteInner: React.FC = () => {
     setLoading(true);
     setError(null);
 
+    const history = turns
+      .flatMap((t) => [
+        { role: "user" as const, content: t.q },
+        { role: "assistant" as const, content: t.a },
+      ])
+      .slice(-6);
+
     try {
       const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message }),
+        body: JSON.stringify({ message, history }),
       });
 
       let body: any = null;
