@@ -633,3 +633,31 @@ export async function fetchHistoriasPublicadas(): Promise<Historia[]> {
     return [];
   }
 }
+
+// ── Ranking de dificultad por materia (calificaciones de user_subjects) ──────
+export type DifficultyRow = {
+  id: number;
+  name: string;
+  faculty_id: number | null;
+  faculty: string | null;
+  difficulty: number;
+  votes: number;
+};
+
+/**
+ * GET /subject/meta/difficulty-ranking?min=N — materias ordenadas por dificultad
+ * (promedio de requirement, escala 1-5) según las calificaciones de estudiantes
+ * en la app. Público. Devuelve [] si el backend no responde.
+ */
+export async function fetchDifficultyRanking(min = 5): Promise<DifficultyRow[]> {
+  const data = await fetchJson<any[]>(`/subject/meta/difficulty-ranking?min=${min}`);
+  if (!Array.isArray(data)) return [];
+  return data.map((r) => ({
+    id: Number(r.id),
+    name: String(r.name ?? ""),
+    faculty_id: r.faculty_id != null ? Number(r.faculty_id) : null,
+    faculty: r.faculty ?? null,
+    difficulty: Number(r.difficulty),
+    votes: Number(r.votes),
+  }));
+}
