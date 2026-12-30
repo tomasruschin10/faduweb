@@ -13,6 +13,7 @@ import {
   type SubjectWithUserData,
 } from "@/services/subject.service";
 import Api from "@/services";
+import PanelAsistente from "@/components/panel/PanelAsistente";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -539,6 +540,8 @@ export default function PanelHomeView() {
         </div>
 
         <AssistantCard msg={assistantMsg} loading={assistantLoading} />
+
+        <PanelAsistente />
 
         <div>
           <p className="text-[11px] font-bold text-[#DA673A] tracking-wide mb-3">
