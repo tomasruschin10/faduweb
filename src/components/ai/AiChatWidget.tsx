@@ -31,9 +31,15 @@ const AiChatWidgetInner: React.FC<Props> = ({ subjectId, subjectName }) => {
 
   const charsLeft = MAX_CHARS - input.length;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const message = input.trim();
+  // Preguntas rápidas: un tap manda la pregunta ya armada sobre esta materia.
+  const quickQuestions: { label: string; message: string }[] = [
+    { label: "¿Qué cátedra me conviene?", message: `¿Qué cátedra de ${subjectName} me conviene?` },
+    { label: "¿Qué tan difícil es?", message: `¿Qué tan difícil es ${subjectName}?` },
+    { label: "¿Qué correlativas tiene?", message: `¿Qué correlativas tiene ${subjectName}?` },
+  ];
+
+  const ask = async (rawMessage: string) => {
+    const message = rawMessage.trim();
     if (!message || loading) return;
 
     setLoading(true);
@@ -70,6 +76,11 @@ const AiChatWidgetInner: React.FC<Props> = ({ subjectId, subjectName }) => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    void ask(input);
   };
 
   if (collapsed) {
@@ -181,6 +192,21 @@ const AiChatWidgetInner: React.FC<Props> = ({ subjectId, subjectName }) => {
           {error}
         </div>
       )}
+
+      {/* Preguntas rápidas */}
+      <div className="mt-4 flex flex-wrap gap-2">
+        {quickQuestions.map((q) => (
+          <button
+            key={q.label}
+            type="button"
+            disabled={loading}
+            onClick={() => void ask(q.message)}
+            className="rounded-full border border-[#EB5E29]/30 bg-[#EB5E29]/5 px-3 py-1.5 text-xs font-medium text-[#EB5E29] transition hover:bg-[#EB5E29]/10 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {q.label}
+          </button>
+        ))}
+      </div>
 
       {/* Form */}
       <form onSubmit={handleSubmit} className="mt-4 space-y-3">
