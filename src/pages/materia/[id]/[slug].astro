@@ -8,6 +8,7 @@ import {
 } from "@/lib/ssr-api";
 import { getFacultySlugById, slugify } from "@/lib/faculty-slug";
 import OpinarButton from "@/components/opinions/OpinarButton";
+import OpinionGate from "@/components/opinions/OpinionGate.astro";
 import AiChatWidget from "@/components/ai/AiChatWidget";
 import CommunityJoinBanner from "@/components/shared/CommunityJoinBanner";
 
@@ -57,6 +58,8 @@ const chairs: string[] = [...professorBySlug.entries()]
 // Solo las primeras 50 para renderizar en la lista de opiniones.
 const opinions = allOpinions.slice(0, 50);
 const opCount = allOpinions.length;
+// Test "das una, ves todas": solo FADU y solo si hay algo que valga la pena destapar.
+const gateOn = career?.faculty_id === 1 && opinions.length >= 5;
 
 // Próxima camada: 2027 (2026 + 1)
 const NEXT_YEAR = new Date().getFullYear() + 1;
@@ -387,8 +390,8 @@ const breadcrumbJsonLd = {
           </div>
         ) : (
           <div class="mt-8 space-y-5">
-            {opinions.map((op: WebOpinion) => (
-              <article class="rounded-2xl border border-neutral-200 bg-white p-6">
+            {opinions.map((op: WebOpinion, i: number) => (
+              <article data-gated={gateOn && i >= 2 ? "" : undefined} class="rounded-2xl border border-neutral-200 bg-white p-6">
                 {op.professor && (
                   <div class="text-xs font-semibold uppercase tracking-wide text-[#EB5E29]">
                     Cátedra: {op.professor}
@@ -407,6 +410,11 @@ const breadcrumbJsonLd = {
                 </div>
               </article>
             ))}
+          </div>
+        )}
+        {gateOn && (
+          <div class="mt-5">
+            <OpinionGate hiddenCount={opinions.length - 2} careerId={careerId} backTo={Astro.url.pathname.replace(/\/$/, "")} />
           </div>
         )}
       </div>

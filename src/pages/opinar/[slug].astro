@@ -1,0 +1,50 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import OpinarView from "@/components/opinions/OpinarView";
+import { getFacultyBySlug } from "@/lib/faculty-slug";
+import { fetchCareerById, fetchCareerPublicSubjects } from "@/lib/ssr-api";
+
+/** Carrera por defecto cuando el link no trae ?carrera=. */
+const MAIN_CAREER: Record<string, number> = { psicologia: 177 };
+
+const { slug } = Astro.params as { slug: string };
+const faculty = getFacultyBySlug(slug);
+const careerId = Number(Astro.url.searchParams.get("carrera")) || MAIN_CAREER[slug];
+if (!faculty || !careerId) return new Response("Página no encontrada", { status: 404 });
+
+const career = await fetchCareerById(careerId);
+if (!career || career.faculty_id !== faculty.id) return new Response("Página no encontrada", { status: 404 });
+
+// Solo se vuelve a una página propia de materia o cátedra.
+const volver = Astro.url.searchParams.get("volver") ?? "";
+const backTo = /^\/(materia|catedra)\/[a-z0-9/-]+$/.test(volver) ? volver : null;
+
+const PLACEHOLDER = /^(a designar|no especificado|no estoy segur.*|c[aá]tedra [uú]nica|[uú]nica|s\/ .*)$/i;
+const subjects = (await fetchCareerPublicSubjects(careerId))
+  .filter((s) => !/^(asignatura )?electiva\b/i.test(s.name))
+  .map((s) => ({
+    id: s.id as number,
+    name: s.name as string,
+    chairs: [...new Set(((s.chairs ?? []) as string[]).map((c) => (c ?? "").trim()))]
+      .filter((c) => c && !PLACEHOLDER.test(c))
+      .sort((a, b) => a.localeCompare(b, "es")),
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name, "es"));
+---
+
+<Layout
+  title={`Contá cómo fue tu cátedra en ${faculty.shortName} UBA | Muy App`}
+  description={`Dejá tu opinión de una cátedra de ${faculty.shortName} UBA y ayudá al que está por elegir.`}
+  url={`https://muyapp.com/opinar/${faculty.slug}`}
+  hideCreateOpinionBtn={true}
+>
+  <meta name="robots" content="noindex" slot="head" />
+  <main class="min-h-[70vh] bg-gradient-to-br from-orange-50 via-white to-orange-50 px-4 py-8 md:py-14">
+    <div class="mx-auto max-w-xl">
+      <p class="text-sm font-semibold text-[#EB5E29]">{career.name} · {faculty.shortName}</p>
+      <h1 class="mt-1 text-3xl font-bold text-neutral-900 md:text-4xl">¿Cómo fue tu cátedra?</h1>
+      <p class="mt-2 text-neutral-600">Tu opinión le sirve al que está por elegir. Es un minuto y sin cuenta.</p>
+      <OpinarView client:load subjects={subjects} source={backTo ? `gate_${faculty.slug}` : `link_${faculty.slug}`} backTo={backTo} />
+    </div>
+  </main>
+</Layout>

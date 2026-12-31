@@ -1,5 +1,6 @@
 import type { User, UserPayload } from "@/interfaces/User";
 import Api from "@/services";
+import { trackSignUp } from "@/lib/conversions";
 
 export async function loginUser(userOrEmail: string, password: string) {
   try {
@@ -25,6 +26,7 @@ export async function validateToken() {
 export async function createUser(payload:UserPayload) {
   try {
     const data = await Api.post<{ token: string; refreshToken: string }>('/auth/register', payload)
+    trackSignUp()
     return data
   } catch (error) {
     throw error;

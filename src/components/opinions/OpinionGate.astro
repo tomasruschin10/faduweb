@@ -1,0 +1,66 @@
+---
+/**
+ * Test "das una, ves todas" (solo FADU). El HTML sale igual para todos, con todas
+ * las opiniones; si al visitante le toca el grupo b, el script esconde desde la
+ * tercera. Las opiniones que se pueden esconder llevan data-gated.
+ */
+interface Props {
+  hiddenCount: number;
+  careerId: number | null;
+  backTo: string;
+}
+const { hiddenCount, careerId, backTo } = Astro.props;
+const params = new URLSearchParams({ volver: backTo });
+if (careerId) params.set('carrera', String(careerId));
+---
+
+<div id="opinion-gate" hidden class="relative -mt-2 rounded-2xl border border-neutral-200 bg-white p-6 text-center shadow-sm md:p-10">
+  <h3 class="text-xl font-bold text-neutral-900 md:text-2xl">
+    {hiddenCount === 1 ? "Queda 1 opinión más" : `Quedan ${hiddenCount} opiniones más`}
+  </h3>
+  <p class="mx-auto mt-2 max-w-md text-neutral-600">
+    Contá cómo fue una cátedra que ya cursaste y ves todas. Va sin tu nombre y sin crear cuenta.
+  </p>
+  <a
+    id="gate-opinar"
+    href={`/opinar/fadu?${params.toString()}`}
+    class="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-[#EB5E29] px-6 py-4 text-base font-semibold text-white transition hover:bg-[#D85A30] sm:w-auto"
+  >
+    Opinar y ver todas
+  </a>
+  <p class="mt-5 text-sm text-neutral-600">
+    ¿Todavía no cursaste?
+    <button id="gate-cuenta" type="button" class="font-semibold text-[#EB5E29] hover:underline">Creá tu cuenta gratis</button>
+  </p>
+</div>
+
+<script>
+  import { openRegisterModal } from '@/stores/modalStore';
+  import { isAuthenticated } from '@/stores/authStore';
+  import { assignGroup, isUnlocked, trackTest, unlockOpinions } from '@/lib/opinion-test';
+
+  const gate = document.getElementById('opinion-gate');
+  if (gate) {
+    const group = assignGroup();
+    trackTest('ver');
+    const gated = document.querySelectorAll<HTMLElement>('[data-gated]');
+    const setLocked = (locked: boolean) => {
+      gate.hidden = !locked;
+      gated.forEach((el) => { el.hidden = locked; });
+    };
+    if (group === 'b' && !isUnlocked()) setLocked(true);
+
+    document.getElementById('gate-opinar')?.addEventListener('click', () => trackTest('toca_opinar'));
+    document.getElementById('gate-cuenta')?.addEventListener('click', () => {
+      trackTest('toca_cuenta');
+      openRegisterModal();
+    });
+    isAuthenticated.subscribe((logged) => {
+      if (!logged || gate.hidden) return;
+      unlockOpinions();
+      setLocked(false);
+    });
+    // Si vuelve con el botón "atrás" después de opinar, la página sale de la caché.
+    window.addEventListener('pageshow', () => { if (!gate.hidden && isUnlocked()) setLocked(false); });
+  }
+</script>

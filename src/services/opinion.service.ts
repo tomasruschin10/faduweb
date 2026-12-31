@@ -1,6 +1,8 @@
 import type { Opinion, OpinionPayload } from "@/interfaces/Opinion";
 import type { PaginatedEp } from "@/interfaces/Response";
 import Api from "@/services";
+import { trackOpinionSent } from "@/lib/conversions";
+import { unlockOpinions } from "@/lib/opinion-test";
 
 export async  function getOpinions(limit: number, page: number, search:string, faculty_id: null | number, career_id?:number, subject_id?:number): Promise<PaginatedEp<Opinion[]>> {
   try {
@@ -36,6 +38,8 @@ export async function getOpinionById(id: number): Promise<Opinion> {
 export async function createOpinion(opinion: OpinionPayload): Promise<Opinion> {
   try {
     const createdOpinion = await Api.post<Opinion>('/opinion/create', opinion);
+    unlockOpinions();
+    trackOpinionSent(opinion.subject_id, true);
     return createdOpinion;
   } catch (error) {
     throw error;
