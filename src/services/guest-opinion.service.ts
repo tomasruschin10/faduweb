@@ -18,6 +18,8 @@ export const sendGuestOpinion = (body: {
   website: string;
 }) => Api.post<{ ok: true }>('guest-opinion', body);
 
+export type OpinionTotals = { pending: number; approved: number; rejected: number };
+export const getOpinionTotals = () => Api.get<OpinionTotals>('guest-opinion/totals');
 export const getPendingOpinions = () => Api.get<PendingOpinion[]>('guest-opinion/pending');
 export const approveOpinion = (id: number) => Api.post(`guest-opinion/${id}/approve`);
 export const rejectOpinion = (id: number) => Api.post(`guest-opinion/${id}/reject`);

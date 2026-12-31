@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { isAuthenticated } from '@/stores/authStore';
 import { openLoginModal } from '@/stores/modalStore';
-import { approveOpinion, getPendingOpinions, rejectOpinion, type PendingOpinion } from '@/services/guest-opinion.service';
+import { approveOpinion, getOpinionTotals, getPendingOpinions, rejectOpinion, type OpinionTotals, type PendingOpinion } from '@/services/guest-opinion.service';
 
 const btn = 'rounded-xl px-5 py-3 text-sm font-semibold transition disabled:opacity-50';
 
@@ -10,6 +10,7 @@ const RevisarView: React.FC = () => {
   const $logged = useStore(isAuthenticated);
   const [mounted, setMounted] = useState(false);
   const [items, setItems] = useState<PendingOpinion[] | null>(null);
+  const [totals, setTotals] = useState<OpinionTotals | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<number | null>(null);
 
@@ -17,6 +18,7 @@ const RevisarView: React.FC = () => {
   useEffect(() => {
     if (!mounted || !$logged) return;
     setError(null);
+    getOpinionTotals().then(setTotals).catch(() => undefined);
     getPendingOpinions().then(setItems).catch((e) =>
       setError(e?.response?.status === 403 ? 'Esta cuenta no tiene permiso para revisar opiniones.' : 'No se pudieron cargar. Recargá la página.'));
   }, [mounted, $logged]);
@@ -27,6 +29,7 @@ const RevisarView: React.FC = () => {
     try {
       await fn(id);
       setItems((prev) => (prev ?? []).filter((i) => i.id !== id));
+      getOpinionTotals().then(setTotals).catch(() => undefined);
     } catch {
       setError('No se pudo guardar. Probá de nuevo.');
     } finally {
@@ -40,6 +43,11 @@ const RevisarView: React.FC = () => {
   }
   return (
     <div className="mt-6 space-y-4">
+      {totals && (
+        <p className="text-sm text-neutral-600">
+          Para revisar: {totals.pending} · Publicadas: {totals.approved} · Descartadas: {totals.rejected}
+        </p>
+      )}
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
       {!items && !error && <p className="text-neutral-500">Cargando…</p>}
       {items?.length === 0 && <p className="text-neutral-600">No hay opiniones para revisar.</p>}

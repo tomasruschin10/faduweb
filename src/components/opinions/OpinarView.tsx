@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { sendGuestOpinion } from '@/services/guest-opinion.service';
 import { trackOpinionSent } from '@/lib/conversions';
 import { unlockOpinions } from '@/lib/opinion-test';
+import { MIN_WORDS, textProblem, wordCount } from '@/lib/opinion-text';
 
 interface SubjectOption {
   id: number;
@@ -16,7 +17,7 @@ interface Props {
 }
 
 const OTHER = '__otra__';
-const MIN_TEXT = 20;
+const NOT_CLEAR = 'No se entiende bien. ¿Lo contás con tus palabras?';
 const input =
   'w-full rounded-xl border border-neutral-200 bg-white px-4 py-3.5 text-base text-neutral-900 placeholder:text-neutral-400 focus:border-[#EB5E29] focus:outline-none';
 const label = 'mb-1.5 block text-sm font-medium text-neutral-700';
@@ -38,10 +39,14 @@ const OpinarView: React.FC<Props> = ({ subjects, source, backTo }) => {
   const mustTypeChair = !!subject && (subject.chairs.length === 0 || chair === OTHER);
   const professor = (mustTypeChair ? otherChair : chair).trim();
 
+  const missing = Math.max(0, MIN_WORDS - wordCount(text));
+
   const problem = (): string | null => {
     if (!subject) return 'Falta elegir la materia';
     if (professor.length < 2) return 'Falta la cátedra';
-    if (text.trim().length < MIN_TEXT) return 'Contanos un poco más, con una o dos frases alcanza';
+    const issue = textProblem(text);
+    if (issue === 'corta') return 'Contá un poco más, con dos o tres frases alcanza';
+    if (issue) return NOT_CLEAR;
     return null;
   };
 
@@ -61,6 +66,7 @@ const OpinarView: React.FC<Props> = ({ subjects, source, backTo }) => {
     } catch (err: any) {
       setError(err?.response?.status === 429
         ? 'Mandaste varias seguidas. Probá de nuevo en un rato.'
+        : err?.response?.data?.message === 'no_se_entiende' ? NOT_CLEAR
         : 'No se pudo mandar. Lo que escribiste sigue acá, probá de nuevo.');
     } finally {
       setSending(false);
@@ -119,10 +125,26 @@ const OpinarView: React.FC<Props> = ({ subjects, source, backTo }) => {
         </div>
       )}
       <div>
-        <label htmlFor="op-text" className={label}>¿Cómo fue?</label>
-        <textarea id="op-text" value={text} rows={5} maxLength={3000} className={input}
-          placeholder="Cómo explican, cómo toman, cuánto hay que leer, si la recomendás"
+        <label htmlFor="op-text" className="mb-1 block text-base font-semibold text-neutral-900">
+          ¿Qué le contarías a un amigo que se va a anotar?
+        </label>
+        <div id="op-help" className="mb-3 text-sm text-neutral-600">
+          <p>Si no sabés por dónde arrancar:</p>
+          <ul className="mt-1 list-disc space-y-0.5 pl-5">
+            <li>¿Cómo son las clases y los docentes?</li>
+            <li>¿Cómo corrigen o toman?</li>
+            <li>¿Cuánto tiempo te llevó por semana?</li>
+            <li>¿Qué te hubiera gustado saber antes?</li>
+          </ul>
+        </div>
+        <textarea id="op-text" value={text} rows={8} maxLength={3000} className={input}
+          placeholder="Con tus palabras, como te salga" aria-describedby="op-help op-count"
           onChange={(e) => { setText(e.target.value); setError(null); }} />
+        <p id="op-count" className="mt-1.5 text-sm text-neutral-500">
+          {missing > 0
+            ? (text.trim() ? `Va bien, ${missing === 1 ? 'falta 1 palabra' : `faltan ${missing} palabras`}` : `Mínimo ${MIN_WORDS} palabras`)
+            : textProblem(text) ? '' : 'Listo. Si te acordás de algo más, sumalo.'}
+        </p>
       </div>
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <input tabIndex={-1} autoComplete="off" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} />
@@ -130,7 +152,7 @@ const OpinarView: React.FC<Props> = ({ subjects, source, backTo }) => {
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
       <button type="submit" disabled={sending} className={primary}>{sending ? 'Mandando…' : 'Mandar mi opinión'}</button>
       <p className="text-xs text-neutral-500">
-        Va sin tu nombre. Al mandarla aceptás los <a href="/terminos" target="_blank" className="underline">Términos</a>.
+        Al mandarla aceptás los <a href="/terminos" target="_blank" className="underline">Términos</a>.
       </p>
     </form>
   );

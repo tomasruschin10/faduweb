@@ -43,7 +43,7 @@ const subjects = (await fetchCareerPublicSubjects(careerId))
     <div class="mx-auto max-w-xl">
       <p class="text-sm font-semibold text-[#EB5E29]">{career.name} · {faculty.shortName}</p>
       <h1 class="mt-1 text-3xl font-bold text-neutral-900 md:text-4xl">¿Cómo fue tu cátedra?</h1>
-      <p class="mt-2 text-neutral-600">Tu opinión le sirve al que está por elegir. Es un minuto y sin cuenta.</p>
+      <p class="mt-2 text-neutral-600">Tu opinión le sirve al que está por elegir. Va sin tu nombre y sin crear cuenta.</p>
       <OpinarView client:load subjects={subjects} source={backTo ? `gate_${faculty.slug}` : `link_${faculty.slug}`} backTo={backTo} />
     </div>
   </main>
